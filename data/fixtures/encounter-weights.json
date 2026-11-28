@@ -1,0 +1,5 @@
+[
+  { "id": "ew-chene-reims", "occurrenceEstimateId": "occ-chene-reims", "collectibleTypeId": "feuille-chene-pedoncule", "poidsLudique": 50, "rareteAffichee": "tres_commun", "estDemo": true, "raisonDemo": "Poids ludique provisoire, non calibré ; à recalculer après audit des sources." },
+  { "id": "ew-merle-orient", "occurrenceEstimateId": "occ-merle-orient", "collectibleTypeId": "plume-merle-noir", "poidsLudique": 30, "rareteAffichee": "commun", "estDemo": true, "raisonDemo": "Poids ludique provisoire, non calibré ; à recalculer après audit des sources." },
+  { "id": "ew-coccinelle-vosges-nord", "occurrenceEstimateId": "occ-coccinelle-vosges-nord", "collectibleTypeId": "insecte-coccinelle-7-points", "poidsLudique": 40, "rareteAffichee": "commun", "estDemo": true, "raisonDemo": "Poids ludique provisoire, non calibré ; à recalculer après audit des sources." }
+]

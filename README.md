@@ -1,0 +1,40 @@
+# L'Atlas des Trouvailles
+
+Jeu navigateur naturaliste de collection, de rangement et de progression incrémentale.
+Projet personnel, en français. Statut : prototype en construction (voir [ROADMAP.md](ROADMAP.md)).
+
+Voir [GAME_DESIGN.md](GAME_DESIGN.md) pour la conception et [CLAUDE.md](CLAUDE.md) pour les
+règles de travail avec Claude Code.
+
+## Zones pilotes (MVP)
+
+Montagne de Reims, Forêt d'Orient, Vosges du Nord (Grand Est). Périmètres non encore vérifiés.
+
+## Structure du dépôt
+
+- `app/` — prototype web (TypeScript + Vite + Svelte).
+- `data/real/` — données naturalistes validées et sourcées. Vide tant que l'audit des
+  sources (TAXREF, INPN/OpenObs, GBIF, Vigie-Nature) n'a pas produit d'entrées vérifiées.
+- `data/fixtures/` — données de démonstration explicitement marquées `estDemo: true`,
+  utilisées uniquement pour prototyper l'UI. Jamais utilisées comme données scientifiques.
+- `data/schema/types.ts` — modèle de données partagé (Source, Zone, Habitat, Taxon,
+  OccurrenceEstimate, EncounterWeight, CollectibleType).
+- `scripts/validate-data.mjs` — valide la séparation real/fixtures, la provenance des
+  données réelles et l'intégrité référentielle.
+
+## Lancement
+
+Prototype web :
+
+```powershell
+cd app
+npm install
+npm run dev
+```
+
+Validation des données (depuis la racine du dépôt) :
+
+```powershell
+npm run data:validate
+npm run data:test
+```

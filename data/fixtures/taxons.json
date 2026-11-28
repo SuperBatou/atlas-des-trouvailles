@@ -1,0 +1,32 @@
+[
+  {
+    "id": "quercus-robur",
+    "nomScientifique": "Quercus robur",
+    "nomFrancais": "Chêne pédonculé",
+    "classification": "Plantae > Fagales > Fagaceae",
+    "codeTaxref": null,
+    "sourceId": "demo-sans-source",
+    "estDemo": true,
+    "raisonDemo": "Taxinomie généralement admise, mais codeTaxref et présence locale non vérifiés via TAXREF/INPN."
+  },
+  {
+    "id": "turdus-merula",
+    "nomScientifique": "Turdus merula",
+    "nomFrancais": "Merle noir",
+    "classification": "Animalia > Passeriformes > Turdidae",
+    "codeTaxref": null,
+    "sourceId": "demo-sans-source",
+    "estDemo": true,
+    "raisonDemo": "Taxinomie généralement admise, mais codeTaxref et présence locale non vérifiés via TAXREF/INPN."
+  },
+  {
+    "id": "coccinella-septempunctata",
+    "nomScientifique": "Coccinella septempunctata",
+    "nomFrancais": "Coccinelle à sept points",
+    "classification": "Animalia > Coleoptera > Coccinellidae",
+    "codeTaxref": null,
+    "sourceId": "demo-sans-source",
+    "estDemo": true,
+    "raisonDemo": "Taxinomie généralement admise, mais codeTaxref et présence locale non vérifiés via TAXREF/INPN."
+  }
+]

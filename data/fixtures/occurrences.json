@@ -1,0 +1,35 @@
+[
+  {
+    "id": "occ-chene-reims",
+    "taxonId": "quercus-robur",
+    "zoneId": "zone-montagne-de-reims",
+    "habitatId": "habitat-sous-bois-reims",
+    "statut": "non_estime",
+    "sourceId": "demo-sans-source",
+    "dateEstimation": "2026-11-28",
+    "estDemo": true,
+    "raisonDemo": "Aucune fréquence réelle attribuée ; statut non_estime respecté, placeholder pour le tirage de prototypage."
+  },
+  {
+    "id": "occ-merle-orient",
+    "taxonId": "turdus-merula",
+    "zoneId": "zone-foret-orient",
+    "habitatId": "habitat-clairiere-orient",
+    "statut": "non_estime",
+    "sourceId": "demo-sans-source",
+    "dateEstimation": "2026-11-28",
+    "estDemo": true,
+    "raisonDemo": "Aucune fréquence réelle attribuée ; statut non_estime respecté, placeholder pour le tirage de prototypage."
+  },
+  {
+    "id": "occ-coccinelle-vosges-nord",
+    "taxonId": "coccinella-septempunctata",
+    "zoneId": "zone-vosges-du-nord",
+    "habitatId": "habitat-mare-vosges-nord",
+    "statut": "non_estime",
+    "sourceId": "demo-sans-source",
+    "dateEstimation": "2026-11-28",
+    "estDemo": true,
+    "raisonDemo": "Aucune fréquence réelle attribuée ; statut non_estime respecté, placeholder pour le tirage de prototypage."
+  }
+]

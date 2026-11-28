@@ -1,0 +1,11 @@
+[
+  {
+    "id": "demo-sans-source",
+    "nom": "Donnée de démonstration (aucune source réelle)",
+    "url": "",
+    "licence": "n/a",
+    "dateConsultation": "2026-11-28",
+    "estDemo": true,
+    "raisonDemo": "Placeholder utilisé par les fixtures tant que l'audit des sources (TAXREF/INPN/GBIF) n'a pas produit de données validées."
+  }
+]

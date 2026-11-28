@@ -1,0 +1,5 @@
+[
+  { "id": "habitat-sous-bois-reims", "zoneId": "zone-montagne-de-reims", "nom": "sous-bois", "estDemo": true, "raisonDemo": "Habitat générique non vérifié pour cette zone précise." },
+  { "id": "habitat-clairiere-orient", "zoneId": "zone-foret-orient", "nom": "clairière", "estDemo": true, "raisonDemo": "Habitat générique non vérifié pour cette zone précise." },
+  { "id": "habitat-mare-vosges-nord", "zoneId": "zone-vosges-du-nord", "nom": "mare forestière", "estDemo": true, "raisonDemo": "Habitat générique non vérifié pour cette zone précise." }
+]

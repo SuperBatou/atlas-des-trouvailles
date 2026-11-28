@@ -1,0 +1,5 @@
+[
+  { "id": "feuille-chene-pedoncule", "taxonId": "quercus-robur", "categorie": "feuille", "nomAffiche": "Feuille de chêne pédonculé", "estDemo": true, "raisonDemo": "Type de trouvaille provisoire pour le prototypage UI." },
+  { "id": "plume-merle-noir", "taxonId": "turdus-merula", "categorie": "plume", "nomAffiche": "Plume de merle noir", "estDemo": true, "raisonDemo": "Type de trouvaille provisoire pour le prototypage UI." },
+  { "id": "insecte-coccinelle-7-points", "taxonId": "coccinella-septempunctata", "categorie": "insecte", "nomAffiche": "Coccinelle à sept points", "estDemo": true, "raisonDemo": "Type de trouvaille provisoire pour le prototypage UI." }
+]

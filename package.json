@@ -1,0 +1,9 @@
+{
+  "name": "atlas-des-trouvailles-data",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data:validate": "node scripts/validate-data.mjs",
+    "data:test": "node --test scripts/*.test.mjs"
+  }
+}
