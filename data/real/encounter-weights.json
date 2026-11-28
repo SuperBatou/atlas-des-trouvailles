@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "id": "ew-quercus-robur-foret-orient",
+    "occurrenceEstimateId": "occ-quercus-robur-foret-orient",
+    "collectibleTypeId": "feuille-chene-pedoncule",
+    "poidsLudique": 50,
+    "rareteAffichee": "tres_commun",
+    "notes": "Poids provisoire pour la tranche P1, non calibré par simulation ; ne reflète pas directement le nombre de signalements du portail."
+  },
+  {
+    "id": "ew-turdus-merula-foret-orient",
+    "occurrenceEstimateId": "occ-turdus-merula-foret-orient",
+    "collectibleTypeId": "plume-merle-noir",
+    "poidsLudique": 30,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire pour la tranche P1, non calibré par simulation ; ne reflète pas directement le nombre de signalements du portail."
+  },
+  {
+    "id": "ew-coccinella-septempunctata-foret-orient",
+    "occurrenceEstimateId": "occ-coccinella-septempunctata-foret-orient",
+    "collectibleTypeId": "insecte-coccinelle-7-points",
+    "poidsLudique": 20,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire pour la tranche P1, non calibré par simulation ; la coccinelle est documentée comme très commune malgré un faible nombre de signalements opportunistes (moins recherchée/rapportée que les oiseaux)."
+  }
+]
