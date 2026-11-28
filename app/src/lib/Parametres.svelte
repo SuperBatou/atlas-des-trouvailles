@@ -1,5 +1,6 @@
 <script lang="ts">
   import { game } from './gameState.svelte';
+  import Icon from './Icon.svelte';
 
   let importFeedback = $state('');
   let fileInput: HTMLInputElement | undefined;
@@ -35,21 +36,65 @@
 </script>
 
 <section class="card">
-  <h2>Sauvegarde</h2>
+  <h2><Icon name="gear" /> Paramètres</h2>
+</section>
+
+<section class="card">
+  <h3><Icon name="download" size={18} /> Sauvegarde</h3>
   <p class="muted">
     La partie est sauvegardée automatiquement dans ce navigateur (localStorage). Exporte un
     fichier pour la garder ou la transférer vers un autre appareil.
   </p>
-  <button onclick={exportSave}>Exporter la sauvegarde</button>
+  <div class="row-wrap">
+    <button onclick={exportSave}><Icon name="download" size={16} /> Exporter la sauvegarde</button>
+  </div>
 
-  <p class="muted" style="margin-top: 12px;">Importer un fichier de sauvegarde :</p>
-  <input type="file" accept="application/json" bind:this={fileInput} onchange={onFileChosen} />
+  <p class="muted" style="margin-top: 14px;">Importer un fichier de sauvegarde :</p>
+  <label class="file-input">
+    <Icon name="upload" size={16} />
+    Choisir un fichier
+    <input type="file" accept="application/json" bind:this={fileInput} onchange={onFileChosen} />
+  </label>
 
-  {#if importFeedback}<p class="muted">{importFeedback}</p>{/if}
+  {#if importFeedback}<p class="feedback">{importFeedback}</p>{/if}
 </section>
 
-<section class="card">
-  <h2>Réinitialisation</h2>
+<section class="card danger">
+  <h3><Icon name="lock" size={18} /> Réinitialisation</h3>
   <p class="muted">Efface toute la progression (argent, collection, doublons, améliorations).</p>
-  <button class="secondary" onclick={resetGame}>Réinitialiser la partie</button>
+  <button class="terre-cuite" onclick={resetGame}>Réinitialiser la partie</button>
 </section>
+
+<style>
+  .file-input {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bleu);
+    color: white;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+  }
+  .file-input:hover {
+    background: var(--bleu-dark);
+  }
+  .file-input input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .feedback {
+    margin-top: 10px;
+    font-family: var(--police-accent);
+    font-size: 1.1rem;
+    color: var(--vert-foret);
+  }
+  .danger {
+    border-color: var(--terre-cuite);
+  }
+</style>

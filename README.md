@@ -26,6 +26,9 @@ prototype P1.
   Paramètres : export/import de la sauvegarde (JSON) et réinitialisation. Boutique :
   sacoche, jumelles (boost ludique de détection des plumes, sans toucher à la science),
   assistants (expéditions simultanées) et auto-vente débloquable des doublons.
+  Identité visuelle : carnet de terrain / cabinet d'histoire naturelle (Fraunces + Nunito
+  Sans + Caveat pour les accents manuscrits, palette vert forêt/ambre/terre cuite/papier
+  chaud, herbier/classeur/boîte visuellement distincts), responsive mobile→desktop.
 - `data/real/` — données naturalistes validées et sourcées (3 espèces, Forêt d'Orient).
 - `data/fixtures/` — données de démonstration explicitement marquées `estDemo: true`,
   utilisées uniquement pour prototyper l'UI. Jamais utilisées comme données scientifiques.

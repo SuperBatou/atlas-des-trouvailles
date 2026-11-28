@@ -1,18 +1,51 @@
 :root {
+  /* Palette — carnet de terrain / cabinet d'histoire naturelle (GAME_DESIGN.md §9) */
   --vert-foret: #2f4a3c;
-  --vert-tendre: #7fa877;
-  --terre-cuite: #c0623f;
+  --vert-foret-dark: #1d2f26;
+  --vert-tendre: #7a9c5e;
+  --vert-tendre-dark: #5c7a44;
+  --terre-cuite: #c1623a;
+  --terre-cuite-dark: #9c4a28;
   --ambre: #d9a441;
+  --ambre-dark: #b07f26;
   --bleu: #3f6c82;
-  --papier: #f6efe2;
-  --papier-fonce: #ece1cb;
-  --texte: #2b2620;
-  --texte-doux: #5c5346;
+  --bleu-dark: #2c4f61;
 
-  font: 17px/150% system-ui, 'Segoe UI', Roboto, sans-serif;
+  --papier: #f3ecdb;
+  --papier-carte: #ebe0c7;
+  --papier-fonce: #ddcfab;
+  --papier-blanc: #fffbf2;
+
+  --texte: #2a241c;
+  --texte-doux: #655a49;
+  --texte-sur-fonce: #f3ecdb;
+
+  --ombre-teinte: 47, 58, 45;
+  --shadow-sm: 0 1px 2px rgba(var(--ombre-teinte), 0.18);
+  --shadow-md: 0 6px 16px -4px rgba(var(--ombre-teinte), 0.28);
+  --shadow-lg: 0 16px 32px -8px rgba(var(--ombre-teinte), 0.32);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+
+  /* Rareté — échelle distincte de l'identité d'écran, jamais la seule indication (libellé toujours présent) */
+  --rarete-tres-commun: #847a68;
+  --rarete-commun: #4c7a44;
+  --rarete-peu-commun: #3f6c82;
+  --rarete-rare: #7a5aa8;
+  --rarete-tres-rare: #b07f26;
+  --rarete-exceptionnel: #b8457f;
+
+  --police-titre: 'Fraunces', Georgia, serif;
+  --police-corps: 'Nunito Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --police-accent: 'Caveat', cursive;
+
+  font: 17px/1.55 var(--police-corps);
   color: var(--texte);
   background: var(--papier);
   color-scheme: light;
+  -webkit-font-smoothing: antialiased;
 }
 
 * {
@@ -21,103 +54,333 @@
 
 body {
   margin: 0;
+  min-height: 100svh;
+  background-color: var(--papier);
+  background-image:
+    radial-gradient(ellipse 900px 500px at 15% -10%, rgba(122, 156, 94, 0.14), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 110% 10%, rgba(217, 164, 65, 0.12), transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  background-attachment: fixed;
 }
 
 #app {
-  max-width: 880px;
+  max-width: 960px;
   margin: 0 auto;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
 }
 
+a {
+  color: var(--bleu-dark);
+}
+
 h1, h2, h3 {
+  font-family: var(--police-titre);
+  font-weight: 600;
   color: var(--vert-foret);
+  margin: 0 0 6px;
+  letter-spacing: 0.1px;
+}
+
+h2 {
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+p {
   margin: 0 0 8px;
 }
 
+/* --- Boutons ----------------------------------------------------------- */
+
 button {
   font: inherit;
+  font-weight: 700;
   cursor: pointer;
   border: none;
-  border-radius: 8px;
-  padding: 8px 14px;
+  border-radius: 999px;
+  padding: 10px 18px;
   background: var(--vert-foret);
-  color: white;
+  color: var(--texte-sur-fonce);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.2;
+}
+
+button:hover:not(:disabled) {
+  background: var(--vert-foret-dark);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 button:disabled {
   background: var(--papier-fonce);
   color: var(--texte-doux);
   cursor: not-allowed;
+  box-shadow: none;
 }
 
 button.secondary {
   background: var(--bleu);
 }
-
-nav.tabs {
-  display: flex;
-  gap: 4px;
-  padding: 10px 16px;
-  background: var(--vert-foret);
+button.secondary:hover:not(:disabled) {
+  background: var(--bleu-dark);
 }
 
-nav.tabs button {
+button.terre-cuite {
+  background: var(--terre-cuite);
+}
+button.terre-cuite:hover:not(:disabled) {
+  background: var(--terre-cuite-dark);
+}
+
+button.ghost {
   background: transparent;
-  color: #e8e2d2;
-  border-radius: 6px 6px 0 0;
-}
-
-nav.tabs button.active {
-  background: var(--papier);
   color: var(--vert-foret);
-  font-weight: 600;
+  box-shadow: none;
+  padding: 8px 12px;
+}
+button.ghost:hover:not(:disabled) {
+  background: rgba(47, 74, 60, 0.08);
+  transform: none;
+  box-shadow: none;
 }
 
-main {
-  flex: 1;
-  padding: 20px 16px 40px;
+:focus-visible {
+  outline: 3px solid var(--ambre);
+  outline-offset: 2px;
 }
 
-.card {
-  background: white;
-  border: 1px solid var(--papier-fonce);
-  border-radius: 10px;
-  padding: 16px;
-  margin-bottom: 14px;
-}
-
-.badge {
-  display: inline-block;
-  font-size: 13px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--ambre);
-  color: #3a2a0a;
-}
-
-.money {
-  font-weight: 600;
-  color: var(--terre-cuite);
-}
-
-.muted {
-  color: var(--texte-doux);
-  font-size: 14px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 12px;
-}
+/* --- Entête et navigation ------------------------------------------------ */
 
 .topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 16px;
-  background: var(--vert-tendre);
+  gap: 12px;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, var(--vert-foret), var(--vert-tendre-dark));
+  color: var(--texte-sur-fonce);
+}
+
+.topbar .wordmark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--police-titre);
+  font-size: 1.3rem;
+  font-weight: 600;
   color: white;
+}
+
+.topbar .wordmark :global(svg) {
+  flex-shrink: 0;
+}
+
+.money-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--ambre);
+  white-space: nowrap;
+}
+
+nav.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 0 10px;
+  background: var(--vert-foret-dark);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+nav.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+nav.tabs button {
+  background: transparent;
+  color: rgba(243, 236, 219, 0.72);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  box-shadow: none;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+nav.tabs button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  transform: none;
+}
+
+nav.tabs button.active {
+  background: var(--papier);
+  color: var(--vert-foret);
+}
+
+main {
+  flex: 1;
+  padding: 22px 20px 48px;
+}
+
+/* --- Cartes et surfaces -------------------------------------------------- */
+
+.card {
+  background: var(--papier-blanc);
+  border: 1px solid var(--papier-fonce);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--ambre);
+  color: #3a2a0a;
+}
+
+.badge.rarete-tres_commun { background: var(--rarete-tres-commun); color: white; }
+.badge.rarete-commun { background: var(--rarete-commun); color: white; }
+.badge.rarete-peu_commun { background: var(--rarete-peu-commun); color: white; }
+.badge.rarete-rare { background: var(--rarete-rare); color: white; }
+.badge.rarete-tres_rare { background: var(--rarete-tres-rare); color: white; }
+.badge.rarete-exceptionnel { background: var(--rarete-exceptionnel); color: white; }
+
+.money {
+  font-weight: 800;
+  color: var(--terre-cuite-dark);
+}
+
+.muted {
+  color: var(--texte-doux);
+  font-size: 0.92rem;
+}
+
+.accent-label {
+  font-family: var(--police-accent);
+  font-size: 1.25rem;
+  color: var(--terre-cuite-dark);
+  line-height: 1;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.row-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+hr.torn {
+  border: none;
+  height: 10px;
+  margin: 4px 0 16px;
+  background:
+    linear-gradient(135deg, transparent 50%, var(--papier) 50%) 0 0 / 14px 10px repeat-x,
+    linear-gradient(-135deg, transparent 50%, var(--papier) 50%) 0 0 / 14px 10px repeat-x;
+  background-color: var(--papier-fonce);
+  opacity: 0.7;
+}
+
+/* --- Animations (respectueuses de prefers-reduced-motion) --------------- */
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.85) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes sparkle-in {
+  0% { opacity: 0; transform: scale(0.6) rotate(-8deg); }
+  60% { opacity: 1; transform: scale(1.08) rotate(3deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.anim-pop {
+  animation: pop-in 0.35s ease both;
+}
+
+.anim-sparkle {
+  animation: sparkle-in 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* --- Responsive ---------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  :root {
+    font-size: 15.5px;
+  }
+  main {
+    padding: 16px 14px 36px;
+  }
+  .topbar {
+    padding: 12px 14px;
+  }
+  .topbar .wordmark {
+    font-size: 1.1rem;
+  }
+  .card {
+    padding: 14px 16px;
+  }
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  nav.tabs button {
+    padding: 9px 11px;
+    font-size: 0.85rem;
+  }
 }
