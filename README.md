@@ -3,8 +3,9 @@
 Jeu navigateur naturaliste de collection, de rangement et de progression incrémentale.
 Projet personnel, en français. Statut : prototype en construction (voir [ROADMAP.md](ROADMAP.md)).
 
-Voir [GAME_DESIGN.md](GAME_DESIGN.md) pour la conception et [CLAUDE.md](CLAUDE.md) pour les
-règles de travail avec Claude Code.
+Voir [GAME_DESIGN.md](GAME_DESIGN.md) pour la conception, [CLAUDE.md](CLAUDE.md) pour les
+règles de travail avec Claude Code, et [CREDITS.md](CREDITS.md) pour l'attribution des
+assets tiers (icônes).
 
 ## Zones pilotes (MVP)
 

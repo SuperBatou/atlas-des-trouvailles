@@ -16,7 +16,7 @@
 
 <div class="grid">
   <section class="card item">
-    <span class="item-icon"><Icon name="map" size={24} /></span>
+    <span class="item-icon"><Icon name="backpack" size={24} /></span>
     <h3>Sacoche de terrain</h3>
     <p class="muted">Niveau {game.upgrades.sacocheLevel} — {game.capacity} trouvailles par expédition</p>
     <button disabled={game.money < nextSacocheCost} onclick={() => game.buySacocheUpgrade()}>
