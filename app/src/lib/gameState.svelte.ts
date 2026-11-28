@@ -6,6 +6,7 @@ import {
   jumellesUpgradeCost,
   assistantCost,
   maxConcurrentExpeditions,
+  AUTO_SELL_UNLOCK_COST,
   duplicateSellPrice,
   weightedDraw,
   applyDetectionBoosts,
@@ -49,7 +50,13 @@ function defaultSaveData(): SaveDataV1 {
     duplicates: {},
     unplaced: [],
     claimed: {},
-    upgrades: { sacocheLevel: 1, jumellesLevel: 0, assistants: 0 },
+    upgrades: {
+      sacocheLevel: 1,
+      jumellesLevel: 0,
+      assistants: 0,
+      autoSellUnlocked: false,
+      autoSellEnabled: false,
+    },
     expeditions: [],
     pendingReveal: null,
     log: [],
@@ -62,7 +69,13 @@ export class GameState {
   duplicates = $state<Record<string, number>>({});
   unplaced = $state<string[]>([]);
   claimed = $state<Record<string, true>>({});
-  upgrades = $state<Upgrades>({ sacocheLevel: 1, jumellesLevel: 0, assistants: 0 });
+  upgrades = $state<Upgrades>({
+    sacocheLevel: 1,
+    jumellesLevel: 0,
+    assistants: 0,
+    autoSellUnlocked: false,
+    autoSellEnabled: false,
+  });
   expeditions = $state<Expedition[]>([]);
   pendingReveal = $state<Draw[] | null>(null);
   log = $state<string[]>([]);
@@ -184,7 +197,8 @@ export class GameState {
   }
 
   // Première trouvaille : part dans la pile "à ranger" (pas encore dans la collection
-  // permanente). Trouvailles suivantes de la même espèce : doublon revendable direct.
+  // permanente). Trouvailles suivantes de la même espèce : doublon revendable direct,
+  // ou vendu immédiatement si l'auto-vente est débloquée et activée.
   // Partagé entre l'ouverture de sacoche (idle) et la recherche manuelle.
   private claimOrDuplicate(collectibleId: string): Draw {
     const isNewDiscovery = !this.claimed[collectibleId];
@@ -195,6 +209,8 @@ export class GameState {
         `Nouvelle découverte : ${collectibleById.get(collectibleId)?.nomAffiche} (à ranger).`,
         ...this.log,
       ].slice(0, 20);
+    } else if (this.upgrades.autoSellUnlocked && this.upgrades.autoSellEnabled) {
+      this.creditSale(collectibleId, 'Doublon vendu automatiquement');
     } else {
       this.duplicates = {
         ...this.duplicates,
@@ -203,6 +219,16 @@ export class GameState {
     }
     this.save();
     return { collectibleId, isNewDiscovery };
+  }
+
+  private creditSale(collectibleId: string, logVerb: string) {
+    const weight = pilotWeights.find((w) => w.collectibleTypeId === collectibleId);
+    const price = duplicateSellPrice(weight?.rareteAffichee ?? 'commun');
+    this.money += price;
+    this.log = [
+      `${logVerb} : ${collectibleById.get(collectibleId)?.nomAffiche} (+${price}).`,
+      ...this.log,
+    ].slice(0, 20);
   }
 
   revealNext(): Draw | null {
@@ -237,14 +263,8 @@ export class GameState {
   sellDuplicate(collectibleId: string) {
     const count = this.duplicates[collectibleId] ?? 0;
     if (count <= 0) return;
-    const weight = pilotWeights.find((w) => w.collectibleTypeId === collectibleId);
-    const price = duplicateSellPrice(weight?.rareteAffichee ?? 'commun');
     this.duplicates = { ...this.duplicates, [collectibleId]: count - 1 };
-    this.money += price;
-    this.log = [
-      `Doublon vendu : ${collectibleById.get(collectibleId)?.nomAffiche} (+${price}).`,
-      ...this.log,
-    ].slice(0, 20);
+    this.creditSale(collectibleId, 'Doublon vendu');
     this.save();
   }
 
@@ -277,6 +297,20 @@ export class GameState {
     this.money -= cost;
     this.upgrades = { ...this.upgrades, assistants: this.upgrades.assistants + 1 };
     this.log = [`Assistant embauché (${this.upgrades.assistants}).`, ...this.log].slice(0, 20);
+    this.save();
+  }
+
+  buyAutoSellUnlock() {
+    if (this.upgrades.autoSellUnlocked || this.money < AUTO_SELL_UNLOCK_COST) return;
+    this.money -= AUTO_SELL_UNLOCK_COST;
+    this.upgrades = { ...this.upgrades, autoSellUnlocked: true, autoSellEnabled: true };
+    this.log = ['Auto-vente des doublons débloquée.', ...this.log].slice(0, 20);
+    this.save();
+  }
+
+  setAutoSellEnabled(enabled: boolean) {
+    if (!this.upgrades.autoSellUnlocked) return;
+    this.upgrades = { ...this.upgrades, autoSellEnabled: enabled };
     this.save();
   }
 }

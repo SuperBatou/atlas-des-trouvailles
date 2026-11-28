@@ -26,6 +26,8 @@ export function maxConcurrentExpeditions(assistants: number): number {
   return 1 + assistants;
 }
 
+export const AUTO_SELL_UNLOCK_COST = 200;
+
 const SELL_PRICE_BY_RARETE: Record<RareteNiveau, number> = {
   tres_commun: 3,
   commun: 5,

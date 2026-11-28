@@ -20,6 +20,9 @@ export interface Upgrades {
   jumellesLevel: number;
   // Nombre d'assistants embauchés : chacun autorise une expédition simultanée de plus.
   assistants: number;
+  // Auto-vente des doublons : débloquée une fois (achat), puis activable/désactivable.
+  autoSellUnlocked: boolean;
+  autoSellEnabled: boolean;
 }
 
 export interface SaveDataV1 {
