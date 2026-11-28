@@ -1,21 +1,22 @@
 # Roadmap — L’Atlas des Trouvailles
 
-Statut : conception. Les étapes ci-dessous sont proposées, pas encore réalisées.
+Statut : prototype P1 jouable. Voir [README.md](README.md) pour lancer l'app et
+[data/AUDIT_SOURCES.md](data/AUDIT_SOURCES.md) pour l'état des données.
 
 ## P0 — Socle et données
-- [ ] Initialiser le dépôt dédié, README, fichiers de conception et commandes de lancement.
-- [ ] Auditer les sources, licences, méthodes de fréquence et géométries.
-- [ ] Choisir une zone pilote, quelques espèces réellement attestées dans les trois catégories, types de trouvailles cohérents, illustrations autorisées et fiches sourcées.
-- [ ] Définir modèle, provenance, statut non estimé et distinction fréquence/détection/poids ludique.
-- [ ] Créer import reproductible et validateurs ; séparer fixtures fictives des données réelles.
+- [x] Initialiser le dépôt dédié, README, fichiers de conception et commandes de lancement.
+- [x] Auditer les sources, licences, méthodes de fréquence et géométries.
+- [x] Choisir une zone pilote, quelques espèces réellement attestées dans les trois catégories, types de trouvailles cohérents, illustrations autorisées et fiches sourcées. (3 espèces, Forêt d'Orient ; illustrations encore à faire)
+- [x] Définir modèle, provenance, statut non estimé et distinction fréquence/détection/poids ludique.
+- [x] Créer import reproductible et validateurs ; séparer fixtures fictives des données réelles. (import encore manuel, pas de scraper automatisé)
 
 ## P1 — Prototype vertical jouable
-- [ ] Définir palette et maquettes carte, scène, inventaire et rangement.
-- [ ] Carte de France, zone pilote, microhabitat, premier mini-jeu d'objets cachés.
-- [ ] Expédition simple, timer, ouverture de sacoche, tirage pondéré, découverte.
-- [ ] Inventaire et rangement (herbier, boîte, classeur), fiche encyclopédique.
-- [ ] Doublon revendable seulement après rangement du premier, boutique (sac, optique, assistant).
-- [ ] Sauvegarde/rechargement et progression hors ligne, import/export.
+- [x] Définir palette et maquettes carte, scène, inventaire et rangement. (palette CSS simple, pas de DA finale)
+- [x] Carte de France, zone pilote, microhabitat, premier mini-jeu d'objets cachés. (carte stylisée non géographique, 1 seule zone jouable)
+- [x] Expédition simple, timer, ouverture de sacoche, tirage pondéré, découverte.
+- [x] Inventaire et rangement (herbier, boîte, classeur), fiche encyclopédique. (glisser-déposer + alternative sélection/clic)
+- [ ] Doublon revendable seulement après rangement du premier, boutique (sac, optique, assistant). (doublons + sac faits ; optique/assistant → P2)
+- [x] Sauvegarde/rechargement et progression hors ligne, import/export.
 
 Critères : boucle entière jouable ; aucune espèce non attestée dans les données validées ; aucune revente de l'unique exemplaire ; pas de double récompense après rechargement ; aucune monnaie négative ; interface utilisable souris et tactile.
 
