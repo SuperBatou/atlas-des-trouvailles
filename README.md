@@ -17,8 +17,10 @@ prototype P1.
 
 - `app/` — prototype web (TypeScript + Vite + Svelte 5). Boucle P1 : expédition idle →
   ouverture de sacoche (tirage pondéré) → rangement automatique du premier exemplaire →
-  doublons revendables → encyclopédie sourcée → boutique (une amélioration). Pas encore
-  de scène de recherche manuelle (objets cachés) ni de rangement par glisser-déposer.
+  doublons revendables → encyclopédie sourcée → boutique (une amélioration). Recherche
+  manuelle : scène à indices (positions aléatoires, leurres sans récompense) pour les 3
+  espèces de la Forêt d'Orient. Pas encore de rangement par glisser-déposer (encore
+  automatique par catégorie).
 - `data/real/` — données naturalistes validées et sourcées (3 espèces, Forêt d'Orient).
 - `data/fixtures/` — données de démonstration explicitement marquées `estDemo: true`,
   utilisées uniquement pour prototyper l'UI. Jamais utilisées comme données scientifiques.

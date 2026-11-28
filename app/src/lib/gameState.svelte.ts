@@ -105,27 +105,40 @@ export class GameState {
     this.save();
   }
 
-  revealNext(): Draw | null {
-    if (!this.pendingReveal || this.pendingReveal.length === 0) return null;
-    const [next, ...rest] = this.pendingReveal;
-    if (!this.placements[next.collectibleId]) {
+  // Rangement automatique du premier exemplaire, doublon sinon ; partagé entre
+  // l'ouverture de sacoche (idle) et la recherche manuelle.
+  private storeOrDuplicate(collectibleId: string): Draw {
+    const isNewDiscovery = !this.placements[collectibleId];
+    if (isNewDiscovery) {
       this.placements = {
         ...this.placements,
-        [next.collectibleId]: { storedAt: new Date().toISOString() },
+        [collectibleId]: { storedAt: new Date().toISOString() },
       };
       this.log = [
-        `Nouvelle découverte rangée : ${collectibleById.get(next.collectibleId)?.nomAffiche}.`,
+        `Nouvelle découverte rangée : ${collectibleById.get(collectibleId)?.nomAffiche}.`,
         ...this.log,
       ].slice(0, 20);
     } else {
       this.duplicates = {
         ...this.duplicates,
-        [next.collectibleId]: (this.duplicates[next.collectibleId] ?? 0) + 1,
+        [collectibleId]: (this.duplicates[collectibleId] ?? 0) + 1,
       };
     }
+    this.save();
+    return { collectibleId, isNewDiscovery };
+  }
+
+  revealNext(): Draw | null {
+    if (!this.pendingReveal || this.pendingReveal.length === 0) return null;
+    const [next, ...rest] = this.pendingReveal;
+    const draw = this.storeOrDuplicate(next.collectibleId);
     this.pendingReveal = rest.length > 0 ? rest : null;
     this.save();
-    return next;
+    return draw;
+  }
+
+  collectManualFind(collectibleId: string): Draw {
+    return this.storeOrDuplicate(collectibleId);
   }
 
   sellDuplicate(collectibleId: string) {
