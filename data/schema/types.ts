@@ -51,6 +51,14 @@ export interface OccurrenceEstimate {
   confiance?: "faible" | "moyenne" | "haute";
   sourceId: string;
   dateEstimation: string;
+  // Indice de signalement opportuniste (ex. portail naturaliste sans protocole
+  // d'effort standardisé) : jamais converti en probabilité de rencontre.
+  indiceSignalement?: {
+    nombreObservations: number;
+    nombreCommunes: number;
+    premiereAnnee: number;
+    derniereAnnee: number;
+  };
 }
 
 export type RareteNiveau =

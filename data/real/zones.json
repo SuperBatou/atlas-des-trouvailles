@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "id": "zone-foret-orient",
+    "nom": "Forêt d'Orient",
+    "region": "Grand Est",
+    "type": "parc naturel régional",
+    "sourceId": "pnr-fo-observatoire"
+  }
+]

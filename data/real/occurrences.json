@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "id": "occ-quercus-robur-foret-orient",
+    "taxonId": "quercus-robur",
+    "zoneId": "zone-foret-orient",
+    "statut": "non_estime",
+    "sourceId": "pnr-fo-obs-quercus-robur",
+    "dateEstimation": "2026-11-28",
+    "indiceSignalement": { "nombreObservations": 212, "nombreCommunes": 37, "premiereAnnee": 1996, "derniereAnnee": 2026 }
+  },
+  {
+    "id": "occ-turdus-merula-foret-orient",
+    "taxonId": "turdus-merula",
+    "zoneId": "zone-foret-orient",
+    "statut": "non_estime",
+    "sourceId": "pnr-fo-obs-turdus-merula",
+    "dateEstimation": "2026-11-28",
+    "indiceSignalement": { "nombreObservations": 3399, "nombreCommunes": 50, "premiereAnnee": 1996, "derniereAnnee": 2026 }
+  },
+  {
+    "id": "occ-coccinella-septempunctata-foret-orient",
+    "taxonId": "coccinella-septempunctata",
+    "zoneId": "zone-foret-orient",
+    "statut": "non_estime",
+    "sourceId": "pnr-fo-obs-coccinella-septempunctata",
+    "dateEstimation": "2026-11-28",
+    "indiceSignalement": { "nombreObservations": 20, "nombreCommunes": 10, "premiereAnnee": 2019, "derniereAnnee": 2025 }
+  }
+]

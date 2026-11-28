@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "id": "pnr-fo-observatoire",
+    "nom": "Observatoire de la Biodiversité du Parc naturel régional de la Forêt d'Orient",
+    "url": "https://biodiversite.pnr-foret-orient.fr/",
+    "licence": "Réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-11-28"
+  },
+  {
+    "id": "pnr-fo-obs-quercus-robur",
+    "nom": "Fiche espèce — Chêne pédonculé (Observatoire de la Biodiversité PNR Forêt d'Orient)",
+    "url": "https://biodiversite.pnr-foret-orient.fr/espece/116759",
+    "licence": "Réutilisation des informations publiques (CRPA art. L321-1 et s.) avec citation de la source et de la date de mise à jour.",
+    "dateConsultation": "2026-11-28"
+  },
+  {
+    "id": "pnr-fo-obs-turdus-merula",
+    "nom": "Fiche espèce — Merle noir (Observatoire de la Biodiversité PNR Forêt d'Orient)",
+    "url": "https://biodiversite.pnr-foret-orient.fr/espece/4117",
+    "licence": "Réutilisation des informations publiques (CRPA art. L321-1 et s.) avec citation de la source et de la date de mise à jour.",
+    "dateConsultation": "2026-11-28"
+  },
+  {
+    "id": "pnr-fo-obs-coccinella-septempunctata",
+    "nom": "Fiche espèce — Coccinelle à 7 points (Observatoire de la Biodiversité PNR Forêt d'Orient)",
+    "url": "https://biodiversite.pnr-foret-orient.fr/espece/11165",
+    "licence": "Réutilisation des informations publiques (CRPA art. L321-1 et s.) avec citation de la source et de la date de mise à jour.",
+    "dateConsultation": "2026-11-28"
+  }
+]

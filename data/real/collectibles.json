@@ -1,1 +1,5 @@
-[]
+[
+  { "id": "feuille-chene-pedoncule", "taxonId": "quercus-robur", "categorie": "feuille", "nomAffiche": "Feuille de chêne pédonculé" },
+  { "id": "plume-merle-noir", "taxonId": "turdus-merula", "categorie": "plume", "nomAffiche": "Plume de merle noir" },
+  { "id": "insecte-coccinelle-7-points", "taxonId": "coccinella-septempunctata", "categorie": "insecte", "nomAffiche": "Coccinelle à 7 points" }
+]
