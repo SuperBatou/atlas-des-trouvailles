@@ -41,7 +41,10 @@ prototype P1.
 
 ## Lancement
 
-Prototype web :
+Double-clique sur [lancer-le-jeu.bat](lancer-le-jeu.bat) à la racine : installe les
+dépendances si besoin, lance le serveur de dev et ouvre le jeu dans le navigateur.
+
+Ou en ligne de commande :
 
 ```powershell
 cd app
