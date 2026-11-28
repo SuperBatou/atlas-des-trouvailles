@@ -25,6 +25,8 @@ export class GameState {
   money = $state(0);
   placements = $state<Record<string, Placement>>({});
   duplicates = $state<Record<string, number>>({});
+  unplaced = $state<string[]>([]);
+  claimed = $state<Record<string, true>>({});
   upgrades = $state<Upgrades>({ sacocheLevel: 1 });
   expedition = $state<Expedition | null>(null);
   pendingReveal = $state<Draw[] | null>(null);
@@ -39,6 +41,8 @@ export class GameState {
       this.money = saved.money;
       this.placements = saved.placements;
       this.duplicates = saved.duplicates;
+      this.unplaced = saved.unplaced ?? [];
+      this.claimed = saved.claimed ?? {};
       this.upgrades = saved.upgrades;
       this.expedition = saved.expedition;
       this.pendingReveal = saved.pendingReveal;
@@ -56,6 +60,8 @@ export class GameState {
       money: this.money,
       placements: this.placements,
       duplicates: this.duplicates,
+      unplaced: this.unplaced,
+      claimed: this.claimed,
       upgrades: this.upgrades,
       expedition: this.expedition,
       pendingReveal: this.pendingReveal,
@@ -99,23 +105,22 @@ export class GameState {
     const draws = weightedDraw(pilotWeights, this.expedition.capacity);
     this.pendingReveal = draws.map((collectibleId) => ({
       collectibleId,
-      isNewDiscovery: !this.placements[collectibleId],
+      isNewDiscovery: !this.claimed[collectibleId],
     }));
     this.expedition = null;
     this.save();
   }
 
-  // Rangement automatique du premier exemplaire, doublon sinon ; partagé entre
-  // l'ouverture de sacoche (idle) et la recherche manuelle.
-  private storeOrDuplicate(collectibleId: string): Draw {
-    const isNewDiscovery = !this.placements[collectibleId];
+  // Première trouvaille : part dans la pile "à ranger" (pas encore dans la collection
+  // permanente). Trouvailles suivantes de la même espèce : doublon revendable direct.
+  // Partagé entre l'ouverture de sacoche (idle) et la recherche manuelle.
+  private claimOrDuplicate(collectibleId: string): Draw {
+    const isNewDiscovery = !this.claimed[collectibleId];
     if (isNewDiscovery) {
-      this.placements = {
-        ...this.placements,
-        [collectibleId]: { storedAt: new Date().toISOString() },
-      };
+      this.claimed = { ...this.claimed, [collectibleId]: true };
+      this.unplaced = [...this.unplaced, collectibleId];
       this.log = [
-        `Nouvelle découverte rangée : ${collectibleById.get(collectibleId)?.nomAffiche}.`,
+        `Nouvelle découverte : ${collectibleById.get(collectibleId)?.nomAffiche} (à ranger).`,
         ...this.log,
       ].slice(0, 20);
     } else {
@@ -131,14 +136,30 @@ export class GameState {
   revealNext(): Draw | null {
     if (!this.pendingReveal || this.pendingReveal.length === 0) return null;
     const [next, ...rest] = this.pendingReveal;
-    const draw = this.storeOrDuplicate(next.collectibleId);
+    const draw = this.claimOrDuplicate(next.collectibleId);
     this.pendingReveal = rest.length > 0 ? rest : null;
     this.save();
     return draw;
   }
 
   collectManualFind(collectibleId: string): Draw {
-    return this.storeOrDuplicate(collectibleId);
+    return this.claimOrDuplicate(collectibleId);
+  }
+
+  // Range physiquement une trouvaille en attente ; valide son entrée encyclopédique.
+  placeItem(collectibleId: string) {
+    const index = this.unplaced.indexOf(collectibleId);
+    if (index === -1) return;
+    this.unplaced = [...this.unplaced.slice(0, index), ...this.unplaced.slice(index + 1)];
+    this.placements = {
+      ...this.placements,
+      [collectibleId]: { storedAt: new Date().toISOString() },
+    };
+    this.log = [
+      `Rangé : ${collectibleById.get(collectibleId)?.nomAffiche}.`,
+      ...this.log,
+    ].slice(0, 20);
+    this.save();
   }
 
   sellDuplicate(collectibleId: string) {

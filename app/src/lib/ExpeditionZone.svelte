@@ -39,6 +39,9 @@
         {#if game.placements[c.id]}
           <strong>{c.nomAffiche}</strong>
           <p class="muted">Rangé · doublons en réserve : {game.duplicates[c.id] ?? 0}</p>
+        {:else if game.claimed[c.id]}
+          <strong>{c.nomAffiche}</strong>
+          <p class="muted">Trouvé, à ranger (onglet Collection)</p>
         {:else}
           <strong>???</strong>
           <p class="muted">Pas encore découvert</p>
@@ -53,7 +56,7 @@
     <h3>Ouverture de la sacoche</h3>
     {#if lastRevealed}
       <p>
-        {lastRevealed.isNewDiscovery ? 'Nouvelle découverte !' : 'Doublon trouvé :'}
+        {lastRevealed.isNewDiscovery ? 'Nouvelle découverte (à ranger) !' : 'Doublon trouvé :'}
         <strong>{collectibleById.get(lastRevealed.collectibleId)?.nomAffiche}</strong>
       </p>
     {:else}

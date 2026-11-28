@@ -26,7 +26,9 @@
 
     const draw = game.collectManualFind(spot.collectibleId!);
     const nom = collectibleById.get(spot.collectibleId!)?.nomAffiche;
-    message = draw.isNewDiscovery ? `Nouvelle découverte ! ${nom}` : `Doublon trouvé : ${nom}`;
+    message = draw.isNewDiscovery
+      ? `Nouvelle découverte (à ranger) ! ${nom}`
+      : `Doublon trouvé : ${nom}`;
   }
 
   function newScene() {

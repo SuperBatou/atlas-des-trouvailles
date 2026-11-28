@@ -19,8 +19,9 @@ prototype P1.
   ouverture de sacoche (tirage pondéré) → rangement automatique du premier exemplaire →
   doublons revendables → encyclopédie sourcée → boutique (une amélioration). Recherche
   manuelle : scène à indices (positions aléatoires, leurres sans récompense) pour les 3
-  espèces de la Forêt d'Orient. Pas encore de rangement par glisser-déposer (encore
-  automatique par catégorie).
+  espèces de la Forêt d'Orient. Rangement par glisser-déposer (ou sélection + clic,
+  alternative accessible) : une trouvaille non rangée n'entre dans l'encyclopédie
+  qu'une fois déposée dans le bon contenant (herbier/classeur/boîte).
 - `data/real/` — données naturalistes validées et sourcées (3 espèces, Forêt d'Orient).
 - `data/fixtures/` — données de démonstration explicitement marquées `estDemo: true`,
   utilisées uniquement pour prototyper l'UI. Jamais utilisées comme données scientifiques.

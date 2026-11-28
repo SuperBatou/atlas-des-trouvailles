@@ -23,6 +23,9 @@ export interface SaveDataV1 {
   money: number;
   placements: Record<string, Placement>;
   duplicates: Record<string, number>;
+  // Trouvailles déjà obtenues (une fois) mais pas encore rangées physiquement.
+  unplaced: string[];
+  claimed: Record<string, true>;
   upgrades: Upgrades;
   expedition: Expedition | null;
   pendingReveal: Draw[] | null;
