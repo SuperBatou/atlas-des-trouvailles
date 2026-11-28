@@ -10,12 +10,27 @@ import type { SaveDataV1, Placement, Expedition, Draw, Upgrades } from './types'
 
 const SAVE_KEY = 'atlas-des-trouvailles-save-v1';
 
+function isValidSaveShape(data: unknown): data is SaveDataV1 {
+  if (!data || typeof data !== 'object') return false;
+  const d = data as Record<string, unknown>;
+  return (
+    d.version === 1 &&
+    typeof d.money === 'number' &&
+    typeof d.placements === 'object' &&
+    typeof d.duplicates === 'object' &&
+    Array.isArray(d.unplaced) &&
+    typeof d.claimed === 'object' &&
+    typeof d.upgrades === 'object' &&
+    Array.isArray(d.log)
+  );
+}
+
 function loadSave(): SaveDataV1 | null {
   try {
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
-    return parsed?.version === 1 ? (parsed as SaveDataV1) : null;
+    return isValidSaveShape(parsed) ? parsed : null;
   } catch {
     return null;
   }
@@ -37,25 +52,27 @@ export class GameState {
 
   constructor() {
     const saved = loadSave();
-    if (saved) {
-      this.money = saved.money;
-      this.placements = saved.placements;
-      this.duplicates = saved.duplicates;
-      this.unplaced = saved.unplaced ?? [];
-      this.claimed = saved.claimed ?? {};
-      this.upgrades = saved.upgrades;
-      this.expedition = saved.expedition;
-      this.pendingReveal = saved.pendingReveal;
-      this.log = saved.log;
-    }
+    if (saved) this.applySave(saved);
   }
 
   tick() {
     this.now = Date.now();
   }
 
-  private save() {
-    const data: SaveDataV1 = {
+  private applySave(saved: SaveDataV1) {
+    this.money = saved.money;
+    this.placements = saved.placements;
+    this.duplicates = saved.duplicates;
+    this.unplaced = saved.unplaced ?? [];
+    this.claimed = saved.claimed ?? {};
+    this.upgrades = saved.upgrades;
+    this.expedition = saved.expedition;
+    this.pendingReveal = saved.pendingReveal;
+    this.log = saved.log;
+  }
+
+  private toSaveData(): SaveDataV1 {
+    return {
       version: 1,
       money: this.money,
       placements: this.placements,
@@ -67,11 +84,49 @@ export class GameState {
       pendingReveal: this.pendingReveal,
       log: this.log,
     };
+  }
+
+  private save() {
     try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+      localStorage.setItem(SAVE_KEY, JSON.stringify(this.toSaveData()));
     } catch {
       // stockage indisponible (navigation privée, quota) : on continue sans persister
     }
+  }
+
+  exportSave(): string {
+    return JSON.stringify(this.toSaveData(), null, 2);
+  }
+
+  importSave(json: string): { ok: true } | { ok: false; error: string } {
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(json);
+    } catch {
+      return { ok: false, error: "Le fichier n'est pas un JSON valide." };
+    }
+    if (!isValidSaveShape(parsed)) {
+      return { ok: false, error: 'Ce fichier ne correspond pas à une sauvegarde reconnue.' };
+    }
+    this.applySave(parsed);
+    this.save();
+    return { ok: true };
+  }
+
+  resetGame() {
+    this.applySave({
+      version: 1,
+      money: 0,
+      placements: {},
+      duplicates: {},
+      unplaced: [],
+      claimed: {},
+      upgrades: { sacocheLevel: 1 },
+      expedition: null,
+      pendingReveal: null,
+      log: [],
+    });
+    this.save();
   }
 
   get capacity(): number {

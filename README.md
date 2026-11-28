@@ -21,7 +21,9 @@ prototype P1.
   manuelle : scène à indices (positions aléatoires, leurres sans récompense) pour les 3
   espèces de la Forêt d'Orient. Rangement par glisser-déposer (ou sélection + clic,
   alternative accessible) : une trouvaille non rangée n'entre dans l'encyclopédie
-  qu'une fois déposée dans le bon contenant (herbier/classeur/boîte).
+  qu'une fois déposée dans le bon contenant (herbier/classeur/boîte). Carte stylisée
+  (Grand Est) avec la Forêt d'Orient jouable et les 2 autres zones en "bientôt".
+  Paramètres : export/import de la sauvegarde (JSON) et réinitialisation.
 - `data/real/` — données naturalistes validées et sourcées (3 espèces, Forêt d'Orient).
 - `data/fixtures/` — données de démonstration explicitement marquées `estDemo: true`,
   utilisées uniquement pour prototyper l'UI. Jamais utilisées comme données scientifiques.
