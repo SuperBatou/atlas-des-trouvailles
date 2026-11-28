@@ -1,4 +1,4 @@
-import { pilotZone, pilotWeights, pilotWeightsWithCategory, collectibleById } from './content';
+import { pilotZone, pilotWeights, pilotWeightsWithCategory, collectibleById, rareteOf } from './content';
 import {
   EXPEDITION_DURATION_MS,
   sacocheCapacity,
@@ -10,6 +10,7 @@ import {
   duplicateSellPrice,
   weightedDraw,
   applyDetectionBoosts,
+  sortByRarityAscending,
 } from './economy';
 import type { SaveDataV1, Placement, Expedition, Draw, Upgrades } from './types';
 
@@ -188,7 +189,10 @@ export class GameState {
     if (!expedition || !this.isExpeditionReady(expedition)) return;
     const weights = applyDetectionBoosts(pilotWeightsWithCategory, this.upgrades.jumellesLevel);
     const draws = weightedDraw(weights, expedition.capacity);
-    this.pendingReveal = draws.map((collectibleId) => ({
+    const sorted = sortByRarityAscending(draws, (collectibleId) => rareteOf(collectibleId));
+    // Ordre façon booster : du plus commun au plus rare, la rareté la plus haute
+    // arrive donc en dernier à la révélation.
+    this.pendingReveal = sorted.map((collectibleId) => ({
       collectibleId,
       isNewDiscovery: !this.claimed[collectibleId],
     }));

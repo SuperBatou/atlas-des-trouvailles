@@ -1,4 +1,12 @@
-import type { Zone, Taxon, CollectibleType, OccurrenceEstimate, EncounterWeight, Source } from '../../../data/schema/types';
+import type {
+  Zone,
+  Taxon,
+  CollectibleType,
+  OccurrenceEstimate,
+  EncounterWeight,
+  Source,
+  RareteNiveau,
+} from '../../../data/schema/types';
 import zonesJson from '@data/zones.json';
 import taxonsJson from '@data/taxons.json';
 import collectiblesJson from '@data/collectibles.json';
@@ -33,3 +41,27 @@ export const pilotWeightsWithCategory = pilotWeights.map((w) => ({
   poidsLudique: w.poidsLudique,
   categorie: collectibleById.get(w.collectibleTypeId)?.categorie,
 }));
+
+export function rareteOf(collectibleId: string): RareteNiveau {
+  return pilotWeights.find((w) => w.collectibleTypeId === collectibleId)?.rareteAffichee ?? 'commun';
+}
+
+export const RARETE_LABEL: Record<RareteNiveau, string> = {
+  tres_commun: 'Très commun',
+  commun: 'Commun',
+  peu_commun: 'Peu commun',
+  rare: 'Rare',
+  tres_rare: 'Très rare',
+  exceptionnel: 'Exceptionnel',
+};
+
+// Les valeurs de RareteNiveau sont en snake_case mais les variables CSS (app.css)
+// sont en kebab-case : cette table évite de les reconstruire par interpolation.
+export const RARETE_CSS_VAR: Record<RareteNiveau, string> = {
+  tres_commun: '--rarete-tres-commun',
+  commun: '--rarete-commun',
+  peu_commun: '--rarete-peu-commun',
+  rare: '--rarete-rare',
+  tres_rare: '--rarete-tres-rare',
+  exceptionnel: '--rarete-exceptionnel',
+};

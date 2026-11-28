@@ -41,6 +41,25 @@ export function duplicateSellPrice(rarete: RareteNiveau): number {
   return SELL_PRICE_BY_RARETE[rarete];
 }
 
+const RARETE_ORDER: Record<RareteNiveau, number> = {
+  tres_commun: 0,
+  commun: 1,
+  peu_commun: 2,
+  rare: 3,
+  tres_rare: 4,
+  exceptionnel: 5,
+};
+
+export function rareteRank(rarete: RareteNiveau): number {
+  return RARETE_ORDER[rarete];
+}
+
+// Ordre d'ouverture façon booster : du plus commun au plus rare, la rareté la plus
+// élevée est donc révélée en dernier.
+export function sortByRarityAscending<T>(items: readonly T[], rareteOf: (item: T) => RareteNiveau): T[] {
+  return [...items].sort((a, b) => rareteRank(rareteOf(a)) - rareteRank(rareteOf(b)));
+}
+
 export interface Weighted {
   collectibleTypeId: string;
   poidsLudique: number;

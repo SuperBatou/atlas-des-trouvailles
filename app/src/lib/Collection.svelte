@@ -2,6 +2,7 @@
   import { game } from './gameState.svelte';
   import { pilotCollectibles, collectibleById } from './content';
   import Icon from './Icon.svelte';
+  import SpecimenCard from './SpecimenCard.svelte';
 
   const CATEGORY_LABEL: Record<string, string> = {
     feuille: 'Herbier',
@@ -114,11 +115,11 @@
       {#each items ?? [] as c (c.id)}
         {#if game.placements[c.id]}
           <div class="specimen">
-            <span class="specimen-icon"><Icon name={ITEM_ICON[c.categorie]} size={20} /></span>
-            <strong>{c.nomAffiche}</strong>
-            <p class="muted">Rangé le {new Date(game.placements[c.id].storedAt).toLocaleDateString('fr-FR')}</p>
+            <SpecimenCard collectibleId={c.id} state="placed" duplicates={game.duplicates[c.id] ?? 0} compact />
+            <p class="muted placed-date">
+              Rangé le {new Date(game.placements[c.id].storedAt).toLocaleDateString('fr-FR')}
+            </p>
             {#if (game.duplicates[c.id] ?? 0) > 0}
-              <p class="dup-count">Doublons : {game.duplicates[c.id]}</p>
               <div class="row-wrap">
                 <button onclick={() => game.sellDuplicate(c.id)}>Vendre</button>
                 <button class="secondary" onclick={() => game.sellAllDuplicates(c.id)}>Tout vendre</button>
@@ -203,24 +204,12 @@
   }
 
   .specimen {
-    background: var(--papier-blanc);
-    border: 1px solid var(--papier-fonce);
-    border-radius: var(--radius-sm);
-    padding: 12px;
-  }
-  .specimen-icon {
-    display: inline-flex;
-    width: 32px;
-    height: 32px;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: var(--papier-carte);
-    color: var(--vert-foret);
-    margin-bottom: 6px;
+    gap: 8px;
   }
-  .dup-count {
-    font-weight: 700;
-    color: var(--terre-cuite-dark);
+  .placed-date {
+    text-align: center;
   }
 </style>

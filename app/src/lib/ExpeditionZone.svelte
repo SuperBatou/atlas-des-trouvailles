@@ -1,13 +1,20 @@
 <script lang="ts">
   import { game } from './gameState.svelte';
-  import { pilotZone, pilotCollectibles, collectibleById } from './content';
+  import { pilotZone, pilotCollectibles } from './content';
   import Icon from './Icon.svelte';
+  import SpecimenCard from './SpecimenCard.svelte';
   import type { Draw } from './types';
 
-  const CATEGORY_ICON = { feuille: 'leaf', plume: 'feather', insecte: 'bug' } as const;
+  // Historique visuel de la révélation en cours (façon booster) ; perdu si la page est
+  // rechargée en plein milieu, le reste de la file (game.pendingReveal) continue sans
+  // problème mais la rangée déjà révélée ne réapparaît pas.
+  let revealedDraws = $state<Draw[]>([]);
 
-  let revealing = $state(!!game.pendingReveal);
-  let lastRevealed = $state<Draw | null>(null);
+  function cardStateFor(collectibleId: string): 'locked' | 'claimed' | 'placed' {
+    if (game.placements[collectibleId]) return 'placed';
+    if (game.claimed[collectibleId]) return 'claimed';
+    return 'locked';
+  }
 
   function formatRemaining(ms: number): string {
     const totalSeconds = Math.ceil(ms / 1000);
@@ -17,71 +24,62 @@
   }
 
   function startReveal(expeditionId: string) {
+    revealedDraws = [];
     game.claimExpedition(expeditionId);
-    revealing = true;
-    lastRevealed = null;
   }
 
   function revealOne() {
-    lastRevealed = game.revealNext();
+    const draw = game.revealNext();
+    if (draw) revealedDraws = [...revealedDraws, draw];
   }
 
   function closeReveal() {
-    revealing = false;
-    lastRevealed = null;
+    revealedDraws = [];
   }
 </script>
 
 <section class="card">
   <h2><Icon name="map" /> {pilotZone.nom}</h2>
   <p class="muted">{pilotZone.type} — {pilotZone.region}</p>
+  <p class="muted">
+    {pilotCollectibles.filter((c) => game.placements[c.id]).length} / {pilotCollectibles.length}
+    trouvailles connues de cette zone
+  </p>
 
-  <div class="grid">
+  <div class="card-grid">
     {#each pilotCollectibles as c (c.id)}
-      <div class="card slot" class:slot-done={game.placements[c.id]} class:slot-claimed={!game.placements[c.id] && game.claimed[c.id]}>
-        <span class="slot-icon"><Icon name={CATEGORY_ICON[c.categorie]} size={22} /></span>
-        {#if game.placements[c.id]}
-          <strong>{c.nomAffiche}</strong>
-          <p class="muted">Rangé · doublons : {game.duplicates[c.id] ?? 0}</p>
-        {:else if game.claimed[c.id]}
-          <strong>{c.nomAffiche}</strong>
-          <p class="muted">Trouvé, à ranger (Collection)</p>
-        {:else}
-          <strong>???</strong>
-          <p class="muted">Pas encore découvert</p>
-        {/if}
-      </div>
+      <SpecimenCard
+        collectibleId={c.id}
+        state={cardStateFor(c.id)}
+        duplicates={game.duplicates[c.id] ?? 0}
+      />
     {/each}
   </div>
 </section>
 
-{#if revealing || game.pendingReveal}
+{#if game.pendingReveal || revealedDraws.length > 0}
   <section class="card reveal-card">
-    <h3><Icon name="sparkle" /> Ouverture de la sacoche</h3>
-    <div class="reveal-stage">
-      {#if lastRevealed}
-        {@const c = collectibleById.get(lastRevealed.collectibleId)}
-        <div class="reveal-result anim-sparkle">
-          <span class="reveal-icon" class:is-new={lastRevealed.isNewDiscovery}>
-            <Icon name={c ? CATEGORY_ICON[c.categorie] : 'leaf'} size={30} />
-          </span>
-          <div>
-            <p class="reveal-label">
-              {lastRevealed.isNewDiscovery ? 'Nouvelle découverte (à ranger) !' : 'Doublon trouvé'}
-            </p>
-            <strong>{c?.nomAffiche}</strong>
-          </div>
+    <h3><Icon name="sparkle" /> Ouverture façon booster</h3>
+    <p class="muted">Du plus commun au plus rare — la dernière carte est la plus précieuse.</p>
+    <div class="booster-row">
+      {#each revealedDraws as draw, i (draw.collectibleId + '-' + i)}
+        <div class="anim-pop">
+          <SpecimenCard collectibleId={draw.collectibleId} state={cardStateFor(draw.collectibleId)} compact />
         </div>
-      {:else}
-        <p class="muted">Clique pour révéler ta trouvaille.</p>
+      {/each}
+      {#if game.pendingReveal && game.pendingReveal.length > 0}
+        <button class="mystery-slot" onclick={revealOne} aria-label="Révéler la trouvaille suivante">
+          <Icon name="sparkle" size={22} />
+          <span>Révéler</span>
+        </button>
+        {#each Array(game.pendingReveal.length - 1) as _, i (i)}
+          <div class="mystery-slot dim" aria-hidden="true">
+            <Icon name="search" size={16} />
+          </div>
+        {/each}
       {/if}
     </div>
-    {#if game.pendingReveal && game.pendingReveal.length > 0}
-      <button onclick={revealOne}>
-        <Icon name="sparkle" size={16} />
-        Révéler ({game.pendingReveal.length} restant{game.pendingReveal.length > 1 ? 's' : ''})
-      </button>
-    {:else}
+    {#if !game.pendingReveal}
       <button class="secondary" onclick={closeReveal}>Fermer</button>
     {/if}
   </section>
@@ -114,66 +112,53 @@
 {/if}
 
 <style>
-  .slot {
-    text-align: center;
-    position: relative;
-    padding-top: 22px;
-  }
-  .slot-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: var(--papier-carte);
-    color: var(--texte-doux);
-    margin-bottom: 8px;
-  }
-  .slot-done .slot-icon {
-    background: var(--vert-tendre);
-    color: white;
-  }
-  .slot-claimed .slot-icon {
-    background: var(--ambre);
-    color: #3a2a0a;
+  .card-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
   }
 
   .reveal-card {
     background: var(--papier-blanc);
     border-color: var(--ambre);
   }
-  .reveal-stage {
-    min-height: 72px;
+
+  .booster-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    margin: 10px 0 14px;
+    gap: 10px;
+    margin: 14px 0;
   }
-  .reveal-result {
+
+  .mystery-slot {
+    all: unset;
     display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .reveal-icon {
-    display: inline-flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
+    gap: 4px;
+    width: 112px;
+    aspect-ratio: 5 / 7;
+    border-radius: var(--radius-md);
+    border: 3px dashed var(--ambre);
+    color: var(--ambre-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: repeating-linear-gradient(45deg, var(--papier-carte) 0 10px, var(--papier) 10px 20px);
+  }
+  .mystery-slot:hover {
     background: var(--papier-carte);
-    color: var(--vert-foret);
-    flex-shrink: 0;
   }
-  .reveal-icon.is-new {
-    background: var(--ambre);
-    color: #3a2a0a;
-  }
-  .reveal-label {
-    margin: 0;
-    font-size: 0.85rem;
+  .mystery-slot.dim {
+    cursor: default;
+    opacity: 0.5;
+    border-style: solid;
+    border-color: var(--papier-fonce);
     color: var(--texte-doux);
   }
+
   .timer {
     color: var(--terre-cuite-dark);
     font-variant-numeric: tabular-nums;

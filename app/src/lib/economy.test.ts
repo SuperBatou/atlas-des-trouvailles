@@ -8,6 +8,7 @@ import {
   maxConcurrentExpeditions,
   applyDetectionBoosts,
   duplicateSellPrice,
+  sortByRarityAscending,
 } from './economy';
 
 describe('weightedDraw', () => {
@@ -87,5 +88,20 @@ describe('applyDetectionBoosts', () => {
     const boosted = applyDetectionBoosts(weights, 1);
     expect(boosted.find((w) => w.collectibleTypeId === 'oiseau')?.poidsLudique).toBeGreaterThan(10);
     expect(boosted.find((w) => w.collectibleTypeId === 'feuille')?.poidsLudique).toBe(10);
+  });
+});
+
+describe('sortByRarityAscending', () => {
+  it('ordonne du plus commun au plus rare (booster : rareté en dernier)', () => {
+    const items = ['rare', 'tres_commun', 'exceptionnel', 'commun'] as const;
+    const sorted = sortByRarityAscending(items, (r) => r);
+    expect(sorted).toEqual(['tres_commun', 'commun', 'rare', 'exceptionnel']);
+  });
+
+  it("ne modifie pas le tableau d'origine", () => {
+    const items = ['rare', 'tres_commun'] as const;
+    const original = [...items];
+    sortByRarityAscending(items, (r) => r);
+    expect(items).toEqual(original);
   });
 });
