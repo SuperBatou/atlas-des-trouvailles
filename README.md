@@ -16,20 +16,17 @@ prototype P1.
 
 ## Structure du dépôt
 
-- `app/` — prototype web (TypeScript + Vite + Svelte 5). Boucle P1 : expédition idle →
-  ouverture de sacoche (tirage pondéré) → rangement automatique du premier exemplaire →
-  doublons revendables → encyclopédie sourcée → boutique (une amélioration). Recherche
-  manuelle : scène à indices (positions aléatoires, leurres sans récompense) pour les 3
-  espèces de la Forêt d'Orient. Rangement par glisser-déposer (ou sélection + clic,
-  alternative accessible) : une trouvaille non rangée n'entre dans l'encyclopédie
-  qu'une fois déposée dans le bon contenant (herbier/classeur/boîte). Carte stylisée
-  (Grand Est) avec la Forêt d'Orient jouable et les 2 autres zones en "bientôt".
-  Paramètres : export/import de la sauvegarde (JSON) et réinitialisation. Boutique :
-  sacoche, jumelles (boost ludique de détection des plumes, sans toucher à la science),
-  assistants (expéditions simultanées) et auto-vente débloquable des doublons.
-  Identité visuelle : carnet de terrain / cabinet d'histoire naturelle (Fraunces + Nunito
-  Sans + Caveat pour les accents manuscrits, palette vert forêt/ambre/terre cuite/papier
-  chaud, herbier/classeur/boîte visuellement distincts), responsive mobile→desktop.
+- `app/` — prototype web (TypeScript + Vite + Svelte 5). Page d'accueil illustrée →
+  carte réelle (Leaflet/OpenStreetMap, zoom/pan) → zone avec les trouvailles possibles
+  affichées en cartes à collectionner (grisées tant que non découvertes, comptage X/N
+  connu) → expédition idle → ouverture de sacoche façon booster (révélation séquentielle,
+  triée du plus commun au plus rare) → rangement par glisser-déposer (ou sélection + clic,
+  alternative accessible) → encyclopédie (recto/verso sur chaque carte) → boutique
+  (sacoche, jumelles, assistants, auto-vente des doublons). Recherche manuelle : scène à
+  indices (positions aléatoires, leurres sans récompense) pour les 3 espèces de la Forêt
+  d'Orient. Identité visuelle : carnet de terrain / cabinet d'histoire naturelle (Fraunces
+  + Nunito Sans + Caveat, palette vert forêt/ambre/terre cuite/papier chaud, icônes
+  game-icons.net, herbier/classeur/boîte visuellement distincts), responsive mobile→desktop.
 - `data/real/` — données naturalistes validées et sourcées (3 espèces, Forêt d'Orient).
 - `data/fixtures/` — données de démonstration explicitement marquées `estDemo: true`,
   utilisées uniquement pour prototyper l'UI. Jamais utilisées comme données scientifiques.
