@@ -1,10 +1,14 @@
-import { pilotZone, pilotWeights, collectibleById } from './content';
+import { pilotZone, pilotWeights, pilotWeightsWithCategory, collectibleById } from './content';
 import {
   EXPEDITION_DURATION_MS,
   sacocheCapacity,
   sacocheUpgradeCost,
+  jumellesUpgradeCost,
+  assistantCost,
+  maxConcurrentExpeditions,
   duplicateSellPrice,
   weightedDraw,
+  applyDetectionBoosts,
 } from './economy';
 import type { SaveDataV1, Placement, Expedition, Draw, Upgrades } from './types';
 
@@ -21,6 +25,7 @@ function isValidSaveShape(data: unknown): data is SaveDataV1 {
     Array.isArray(d.unplaced) &&
     typeof d.claimed === 'object' &&
     typeof d.upgrades === 'object' &&
+    Array.isArray(d.expeditions) &&
     Array.isArray(d.log)
   );
 }
@@ -36,14 +41,29 @@ function loadSave(): SaveDataV1 | null {
   }
 }
 
+function defaultSaveData(): SaveDataV1 {
+  return {
+    version: 1,
+    money: 0,
+    placements: {},
+    duplicates: {},
+    unplaced: [],
+    claimed: {},
+    upgrades: { sacocheLevel: 1, jumellesLevel: 0, assistants: 0 },
+    expeditions: [],
+    pendingReveal: null,
+    log: [],
+  };
+}
+
 export class GameState {
   money = $state(0);
   placements = $state<Record<string, Placement>>({});
   duplicates = $state<Record<string, number>>({});
   unplaced = $state<string[]>([]);
   claimed = $state<Record<string, true>>({});
-  upgrades = $state<Upgrades>({ sacocheLevel: 1 });
-  expedition = $state<Expedition | null>(null);
+  upgrades = $state<Upgrades>({ sacocheLevel: 1, jumellesLevel: 0, assistants: 0 });
+  expeditions = $state<Expedition[]>([]);
   pendingReveal = $state<Draw[] | null>(null);
   log = $state<string[]>([]);
   // Horloge pilotée depuis l'UI (setInterval) pour que les getters temporels
@@ -66,7 +86,7 @@ export class GameState {
     this.unplaced = saved.unplaced ?? [];
     this.claimed = saved.claimed ?? {};
     this.upgrades = saved.upgrades;
-    this.expedition = saved.expedition;
+    this.expeditions = saved.expeditions ?? [];
     this.pendingReveal = saved.pendingReveal;
     this.log = saved.log;
   }
@@ -80,7 +100,7 @@ export class GameState {
       unplaced: this.unplaced,
       claimed: this.claimed,
       upgrades: this.upgrades,
-      expedition: this.expedition,
+      expeditions: this.expeditions,
       pendingReveal: this.pendingReveal,
       log: this.log,
     };
@@ -114,18 +134,7 @@ export class GameState {
   }
 
   resetGame() {
-    this.applySave({
-      version: 1,
-      money: 0,
-      placements: {},
-      duplicates: {},
-      unplaced: [],
-      claimed: {},
-      upgrades: { sacocheLevel: 1 },
-      expedition: null,
-      pendingReveal: null,
-      log: [],
-    });
+    this.applySave(defaultSaveData());
     this.save();
   }
 
@@ -133,36 +142,44 @@ export class GameState {
     return sacocheCapacity(this.upgrades.sacocheLevel);
   }
 
-  get expeditionReady(): boolean {
-    if (!this.expedition) return false;
-    return this.now >= this.expedition.startedAt + this.expedition.durationMs;
+  get maxConcurrentExpeditions(): number {
+    return maxConcurrentExpeditions(this.upgrades.assistants);
   }
 
-  get expeditionRemainingMs(): number {
-    if (!this.expedition) return 0;
-    return Math.max(0, this.expedition.startedAt + this.expedition.durationMs - this.now);
+  isExpeditionReady(expedition: Expedition): boolean {
+    return this.now >= expedition.startedAt + expedition.durationMs;
+  }
+
+  expeditionRemainingMs(expedition: Expedition): number {
+    return Math.max(0, expedition.startedAt + expedition.durationMs - this.now);
   }
 
   startExpedition() {
-    if (this.expedition || this.pendingReveal) return;
-    this.expedition = {
-      id: crypto.randomUUID(),
-      startedAt: Date.now(),
-      durationMs: EXPEDITION_DURATION_MS,
-      capacity: this.capacity,
-    };
+    if (this.expeditions.length >= this.maxConcurrentExpeditions) return;
+    this.expeditions = [
+      ...this.expeditions,
+      {
+        id: crypto.randomUUID(),
+        startedAt: Date.now(),
+        durationMs: EXPEDITION_DURATION_MS,
+        capacity: this.capacity,
+      },
+    ];
     this.log = [`Expédition lancée vers ${pilotZone.nom}.`, ...this.log].slice(0, 20);
     this.save();
   }
 
-  claimExpedition() {
-    if (!this.expedition || !this.expeditionReady) return;
-    const draws = weightedDraw(pilotWeights, this.expedition.capacity);
+  claimExpedition(expeditionId: string) {
+    if (this.pendingReveal) return;
+    const expedition = this.expeditions.find((e) => e.id === expeditionId);
+    if (!expedition || !this.isExpeditionReady(expedition)) return;
+    const weights = applyDetectionBoosts(pilotWeightsWithCategory, this.upgrades.jumellesLevel);
+    const draws = weightedDraw(weights, expedition.capacity);
     this.pendingReveal = draws.map((collectibleId) => ({
       collectibleId,
       isNewDiscovery: !this.claimed[collectibleId],
     }));
-    this.expedition = null;
+    this.expeditions = this.expeditions.filter((e) => e.id !== expeditionId);
     this.save();
   }
 
@@ -240,8 +257,26 @@ export class GameState {
     const cost = sacocheUpgradeCost(this.upgrades.sacocheLevel);
     if (this.money < cost) return;
     this.money -= cost;
-    this.upgrades = { sacocheLevel: this.upgrades.sacocheLevel + 1 };
+    this.upgrades = { ...this.upgrades, sacocheLevel: this.upgrades.sacocheLevel + 1 };
     this.log = [`Sacoche améliorée (niveau ${this.upgrades.sacocheLevel}).`, ...this.log].slice(0, 20);
+    this.save();
+  }
+
+  buyJumelles() {
+    const cost = jumellesUpgradeCost(this.upgrades.jumellesLevel);
+    if (this.money < cost) return;
+    this.money -= cost;
+    this.upgrades = { ...this.upgrades, jumellesLevel: this.upgrades.jumellesLevel + 1 };
+    this.log = [`Jumelles améliorées (niveau ${this.upgrades.jumellesLevel}).`, ...this.log].slice(0, 20);
+    this.save();
+  }
+
+  buyAssistant() {
+    const cost = assistantCost(this.upgrades.assistants);
+    if (this.money < cost) return;
+    this.money -= cost;
+    this.upgrades = { ...this.upgrades, assistants: this.upgrades.assistants + 1 };
+    this.log = [`Assistant embauché (${this.upgrades.assistants}).`, ...this.log].slice(0, 20);
     this.save();
   }
 }

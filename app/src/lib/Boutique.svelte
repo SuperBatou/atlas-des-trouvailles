@@ -1,19 +1,40 @@
 <script lang="ts">
   import { game } from './gameState.svelte';
-  import { sacocheUpgradeCost } from './economy';
+  import { sacocheUpgradeCost, jumellesUpgradeCost, assistantCost } from './economy';
 
-  const nextCost = $derived(sacocheUpgradeCost(game.upgrades.sacocheLevel));
+  const nextSacocheCost = $derived(sacocheUpgradeCost(game.upgrades.sacocheLevel));
+  const nextJumellesCost = $derived(jumellesUpgradeCost(game.upgrades.jumellesLevel));
+  const nextAssistantCost = $derived(assistantCost(game.upgrades.assistants));
+  const jumellesBoostPct = $derived(game.upgrades.jumellesLevel * 50);
 </script>
 
 <section class="card">
   <h2>Sacoche de terrain</h2>
   <p class="muted">Niveau actuel : {game.upgrades.sacocheLevel} ({game.capacity} trouvailles par expédition)</p>
-  <button disabled={game.money < nextCost} onclick={() => game.buySacocheUpgrade()}>
-    Améliorer — <span class="money">{nextCost}</span>
+  <button disabled={game.money < nextSacocheCost} onclick={() => game.buySacocheUpgrade()}>
+    Améliorer — <span class="money">{nextSacocheCost}</span>
   </button>
-  {#if game.money < nextCost}
-    <p class="muted">Il manque {nextCost - game.money} pour cette amélioration.</p>
-  {/if}
 </section>
 
-<p class="muted">D'autres équipements (jumelles, guides, assistants…) arriveront en P2.</p>
+<section class="card">
+  <h2>Jumelles</h2>
+  <p class="muted">
+    Niveau actuel : {game.upgrades.jumellesLevel} (+{jumellesBoostPct}% de détection pour les
+    plumes). N'affecte ni la présence ni la fréquence scientifique des espèces.
+  </p>
+  <button disabled={game.money < nextJumellesCost} onclick={() => game.buyJumelles()}>
+    Améliorer — <span class="money">{nextJumellesCost}</span>
+  </button>
+</section>
+
+<section class="card">
+  <h2>Assistant de terrain</h2>
+  <p class="muted">
+    Assistants embauchés : {game.upgrades.assistants} ({game.maxConcurrentExpeditions} expédition{game.maxConcurrentExpeditions > 1 ? 's' : ''} simultanée{game.maxConcurrentExpeditions > 1 ? 's' : ''})
+  </p>
+  <button disabled={game.money < nextAssistantCost} onclick={() => game.buyAssistant()}>
+    Embaucher — <span class="money">{nextAssistantCost}</span>
+  </button>
+</section>
+
+<p class="muted">D'autres équipements (loupe, guides, transport…) arriveront plus tard.</p>

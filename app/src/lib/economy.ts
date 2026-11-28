@@ -12,6 +12,20 @@ export function sacocheUpgradeCost(level: number): number {
   return 50 * level;
 }
 
+const JUMELLES_BOOST_PER_LEVEL = 0.5;
+
+export function jumellesUpgradeCost(level: number): number {
+  return 80 * (level + 1);
+}
+
+export function assistantCost(ownedAssistants: number): number {
+  return 150 * (ownedAssistants + 1);
+}
+
+export function maxConcurrentExpeditions(assistants: number): number {
+  return 1 + assistants;
+}
+
 const SELL_PRICE_BY_RARETE: Record<RareteNiveau, number> = {
   tres_commun: 3,
   commun: 5,
@@ -28,6 +42,17 @@ export function duplicateSellPrice(rarete: RareteNiveau): number {
 export interface Weighted {
   collectibleTypeId: string;
   poidsLudique: number;
+  categorie?: string;
+}
+
+// Les jumelles améliorent la détectabilité des oiseaux (catégorie "plume") à l'idle ;
+// elles ne modifient ni la présence ni la fréquence scientifique des espèces.
+export function applyDetectionBoosts(weights: Weighted[], jumellesLevel: number): Weighted[] {
+  if (jumellesLevel <= 0) return weights;
+  const multiplier = 1 + jumellesLevel * JUMELLES_BOOST_PER_LEVEL;
+  return weights.map((w) =>
+    w.categorie === 'plume' ? { ...w, poidsLudique: w.poidsLudique * multiplier } : w
+  );
 }
 
 export function weightedDraw(

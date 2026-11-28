@@ -26,3 +26,10 @@ export const pilotCollectibles = collectibles;
 export const pilotWeights = encounterWeights.filter((w) =>
   pilotCollectibles.some((c) => c.id === w.collectibleTypeId)
 );
+
+// Même poids, enrichis de la catégorie (pour les boosts de détection d'équipement).
+export const pilotWeightsWithCategory = pilotWeights.map((w) => ({
+  collectibleTypeId: w.collectibleTypeId,
+  poidsLudique: w.poidsLudique,
+  categorie: collectibleById.get(w.collectibleTypeId)?.categorie,
+}));

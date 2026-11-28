@@ -23,7 +23,9 @@ prototype P1.
   alternative accessible) : une trouvaille non rangée n'entre dans l'encyclopédie
   qu'une fois déposée dans le bon contenant (herbier/classeur/boîte). Carte stylisée
   (Grand Est) avec la Forêt d'Orient jouable et les 2 autres zones en "bientôt".
-  Paramètres : export/import de la sauvegarde (JSON) et réinitialisation.
+  Paramètres : export/import de la sauvegarde (JSON) et réinitialisation. Boutique :
+  sacoche, jumelles (boost ludique de détection des plumes, sans toucher à la science)
+  et assistants (expéditions simultanées).
 - `data/real/` — données naturalistes validées et sourcées (3 espèces, Forêt d'Orient).
 - `data/fixtures/` — données de démonstration explicitement marquées `estDemo: true`,
   utilisées uniquement pour prototyper l'UI. Jamais utilisées comme données scientifiques.

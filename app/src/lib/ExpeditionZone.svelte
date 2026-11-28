@@ -13,8 +13,8 @@
     return `${minutes}:${seconds.toString().padStart(2, '0')}`;
   }
 
-  function startReveal() {
-    game.claimExpedition();
+  function startReveal(expeditionId: string) {
+    game.claimExpedition(expeditionId);
     revealing = true;
     lastRevealed = null;
   }
@@ -70,17 +70,26 @@
       <button onclick={closeReveal}>Fermer</button>
     {/if}
   </section>
-{:else if game.expedition}
-  <section class="card">
-    {#if game.expeditionReady}
-      <p>La sacoche est prête !</p>
-      <button onclick={startReveal}>Ouvrir la sacoche</button>
-    {:else}
-      <p>Expédition en cours… retour dans {formatRemaining(game.expeditionRemainingMs)}</p>
-    {/if}
-  </section>
 {:else}
-  <button onclick={() => game.startExpedition()}>
-    Lancer une expédition ({game.capacity} trouvailles)
-  </button>
+  {#each game.expeditions as expedition (expedition.id)}
+    <section class="card">
+      {#if game.isExpeditionReady(expedition)}
+        <p>La sacoche est prête !</p>
+        <button onclick={() => startReveal(expedition.id)}>Ouvrir la sacoche</button>
+      {:else}
+        <p>Expédition en cours… retour dans {formatRemaining(game.expeditionRemainingMs(expedition))}</p>
+      {/if}
+    </section>
+  {/each}
+
+  {#if game.expeditions.length < game.maxConcurrentExpeditions}
+    <button onclick={() => game.startExpedition()}>
+      Lancer une expédition ({game.capacity} trouvailles)
+    </button>
+  {:else}
+    <p class="muted">
+      Toutes les expéditions sont occupées ({game.expeditions.length}/{game.maxConcurrentExpeditions}).
+      Embauche un assistant (Boutique) pour en lancer plus à la fois.
+    </p>
+  {/if}
 {/if}

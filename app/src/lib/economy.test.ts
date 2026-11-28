@@ -1,5 +1,14 @@
 import { describe, it, expect } from 'vitest';
-import { weightedDraw, sacocheCapacity, sacocheUpgradeCost, duplicateSellPrice } from './economy';
+import {
+  weightedDraw,
+  sacocheCapacity,
+  sacocheUpgradeCost,
+  jumellesUpgradeCost,
+  assistantCost,
+  maxConcurrentExpeditions,
+  applyDetectionBoosts,
+  duplicateSellPrice,
+} from './economy';
 
 describe('weightedDraw', () => {
   it('only ever picks from the given ids', () => {
@@ -46,5 +55,37 @@ describe('prix de revente des doublons', () => {
     expect(duplicateSellPrice('tres_commun')).toBeLessThan(duplicateSellPrice('commun'));
     expect(duplicateSellPrice('commun')).toBeLessThan(duplicateSellPrice('rare'));
     expect(duplicateSellPrice('rare')).toBeLessThan(duplicateSellPrice('exceptionnel'));
+  });
+});
+
+describe('équipement (jumelles, assistant)', () => {
+  it("le coût des jumelles croît avec le niveau", () => {
+    expect(jumellesUpgradeCost(0)).toBeLessThan(jumellesUpgradeCost(1));
+  });
+
+  it("le coût d'un assistant croît avec le nombre déjà embauché", () => {
+    expect(assistantCost(0)).toBeLessThan(assistantCost(1));
+  });
+
+  it('chaque assistant ajoute une expédition simultanée', () => {
+    expect(maxConcurrentExpeditions(0)).toBe(1);
+    expect(maxConcurrentExpeditions(2)).toBe(3);
+  });
+});
+
+describe('applyDetectionBoosts', () => {
+  it('ne modifie rien sans jumelles', () => {
+    const weights = [{ collectibleTypeId: 'a', poidsLudique: 10, categorie: 'plume' }];
+    expect(applyDetectionBoosts(weights, 0)).toEqual(weights);
+  });
+
+  it('booste uniquement la catégorie "plume"', () => {
+    const weights = [
+      { collectibleTypeId: 'oiseau', poidsLudique: 10, categorie: 'plume' },
+      { collectibleTypeId: 'feuille', poidsLudique: 10, categorie: 'feuille' },
+    ];
+    const boosted = applyDetectionBoosts(weights, 1);
+    expect(boosted.find((w) => w.collectibleTypeId === 'oiseau')?.poidsLudique).toBeGreaterThan(10);
+    expect(boosted.find((w) => w.collectibleTypeId === 'feuille')?.poidsLudique).toBe(10);
   });
 });

@@ -16,6 +16,10 @@ export interface Draw {
 
 export interface Upgrades {
   sacocheLevel: number;
+  // Niveau de jumelles : booste la détection des oiseaux (catégorie "plume") à l'idle.
+  jumellesLevel: number;
+  // Nombre d'assistants embauchés : chacun autorise une expédition simultanée de plus.
+  assistants: number;
 }
 
 export interface SaveDataV1 {
@@ -27,7 +31,7 @@ export interface SaveDataV1 {
   unplaced: string[];
   claimed: Record<string, true>;
   upgrades: Upgrades;
-  expedition: Expedition | null;
+  expeditions: Expedition[];
   pendingReveal: Draw[] | null;
   log: string[];
 }

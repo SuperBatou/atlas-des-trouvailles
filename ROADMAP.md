@@ -15,7 +15,7 @@ Statut : prototype P1 jouable. Voir [README.md](README.md) pour lancer l'app et
 - [x] Carte de France, zone pilote, microhabitat, premier mini-jeu d'objets cachés. (carte stylisée non géographique, 1 seule zone jouable)
 - [x] Expédition simple, timer, ouverture de sacoche, tirage pondéré, découverte.
 - [x] Inventaire et rangement (herbier, boîte, classeur), fiche encyclopédique. (glisser-déposer + alternative sélection/clic)
-- [ ] Doublon revendable seulement après rangement du premier, boutique (sac, optique, assistant). (doublons + sac faits ; optique/assistant → P2)
+- [x] Doublon revendable seulement après rangement du premier, boutique (sac, optique, assistant).
 - [x] Sauvegarde/rechargement et progression hors ligne, import/export.
 
 Critères : boucle entière jouable ; aucune espèce non attestée dans les données validées ; aucune revente de l'unique exemplaire ; pas de double récompense après rechargement ; aucune monnaie négative ; interface utilisable souris et tactile.
