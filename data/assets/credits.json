@@ -31,5 +31,104 @@
     "licenceUrl": null,
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alula_Amsel_M.jpg",
     "texteAttribution": "Stephan Schubert Feathers of a male Blackbird 2007-08-16 Numérisation/hébergement : Wikimedia Commons. Licence : Public domain. Adaptation : import tel quel pour usage dans le jeu, aucune modification visuelle. Source originale : https://commons.wikimedia.org/wiki/File:Alula_Amsel_M.jpg"
+  },
+  {
+    "id": "fagus-sylvatica--feuille--mature--face",
+    "artiste": "G.Bernetti/EUFORGEN",
+    "oeuvre": "Illustration of a Fagus sylvatica leaf",
+    "annee": "2008-07-30 09:21:51",
+    "institution": "Wikimedia Commons",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fagus_sylvatica_leaf_illustration.jpg",
+    "texteAttribution": "G.Bernetti/EUFORGEN Illustration of a Fagus sylvatica leaf 2008-07-30 09:21:51 Numérisation/hébergement : Wikimedia Commons. Licence : CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). Adaptation : import tel quel pour usage dans le jeu, aucune modification visuelle. Source originale : https://commons.wikimedia.org/wiki/File:Fagus_sylvatica_leaf_illustration.jpg"
+  },
+  {
+    "id": "aglais-io--insecte--adulte--dorsale",
+    "artiste": "Dr F. Nemos",
+    "oeuvre": "Inachis io",
+    "annee": null,
+    "institution": "Wikimedia Commons",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Inachis_io_Nemos.jpg",
+    "texteAttribution": "Dr F. Nemos Inachis io Numérisation/hébergement : Wikimedia Commons. Licence : Public domain. Adaptation : import tel quel pour usage dans le jeu, aucune modification visuelle. Source originale : https://commons.wikimedia.org/wiki/File:Inachis_io_Nemos.jpg"
+  },
+  {
+    "id": "saturnia-pavonia--insecte--adulte--dorsale",
+    "artiste": "Dr. F. Nemos",
+    "oeuvre": "Scanned and archived at www.OldBookArt.com where it was marked as public domain from Europas bekannteste Schmetterlinge. Beschreibung der wichtigsten Arten und Anleitung zur Kenntnis und zum Sammeln der Schmetterlinge und Raupen (Berlin, 1895).",
+    "annee": "2012-02-24",
+    "institution": "Wikimedia Commons",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:F_Nemos_Old_Book_Art_Saturnia_pavonia_female.jpg",
+    "texteAttribution": "Dr. F. Nemos Scanned and archived at www.OldBookArt.com where it was marked as public domain from Europas bekannteste Schmetterlinge. Beschreibung der wichtigsten Arten und Anleitung zur Kenntnis und zum Sammeln der Schmetterlinge und Raupen (Berlin, 1895). 2012-02-24 Numérisation/hébergement : Wikimedia Commons. Licence : Public domain. Adaptation : import tel quel pour usage dans le jeu, aucune modification visuelle. Source originale : https://commons.wikimedia.org/wiki/File:F_Nemos_Old_Book_Art_Saturnia_pavonia_female.jpg"
+  },
+  {
+    "id": "iphiclides-podalirius--insecte--adulte--dorsale",
+    "artiste": "Dr. F. Nemos",
+    "oeuvre": "Iphiclides podalirius",
+    "annee": null,
+    "institution": "Wikimedia Commons",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iphiclides_podalirius_by_Nemos.jpg",
+    "texteAttribution": "Dr. F. Nemos Iphiclides podalirius Numérisation/hébergement : Wikimedia Commons. Licence : Public domain. Adaptation : import tel quel pour usage dans le jeu, aucune modification visuelle. Source originale : https://commons.wikimedia.org/wiki/File:Iphiclides_podalirius_by_Nemos.jpg"
+  },
+  {
+    "id": "gonepteryx-rhamni--insecte--adulte--dorsale",
+    "artiste": "Dr. F. Nemos",
+    "oeuvre": "Gonepteryx rhamni male",
+    "annee": null,
+    "institution": "Wikimedia Commons",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gonepteryx_rhamni_male_par_Nemos.jpg",
+    "texteAttribution": "Dr. F. Nemos Gonepteryx rhamni male Numérisation/hébergement : Wikimedia Commons. Licence : Public domain. Adaptation : import tel quel pour usage dans le jeu, aucune modification visuelle. Source originale : https://commons.wikimedia.org/wiki/File:Gonepteryx_rhamni_male_par_Nemos.jpg"
+  },
+  {
+    "id": "lucanus-cervus--insecte--adulte--laterale",
+    "artiste": "Edmund Reitter",
+    "oeuvre": "Lucanus cervus L. = Lucanus cervus (Linnaeus, 1758) (a: eggs, b: hatchling larva, c: larva before pupation, d: male pupa, e: female pupa in earth hollow, f: adult male, dorsolateral view, g: adult female, dorsolateral view)",
+    "annee": "1908, uploaded 2007-MAR-28",
+    "institution": "Wikimedia Commons",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reitter_lucanus_cervus.jpg",
+    "texteAttribution": "Edmund Reitter Lucanus cervus L. = Lucanus cervus (Linnaeus, 1758) (a: eggs, b: hatchling larva, c: larva before pupation, d: male pupa, e: female pupa in earth hollow, f: adult male, dorsolateral view, g: adult female, dorsolateral view) 1908, uploaded 2007-MAR-28 Numérisation/hébergement : Wikimedia Commons. Licence : Public domain. Adaptation : import tel quel pour usage dans le jeu, aucune modification visuelle. Source originale : https://commons.wikimedia.org/wiki/File:Reitter_lucanus_cervus.jpg"
+  },
+  {
+    "id": "pinus-sylvestris--feuille--aiguilles--face",
+    "artiste": "Prof. Dr. Otto Wilhelm Thomé",
+    "oeuvre": "Pinus sylvestris  Original book source\nProf. Dr. Otto Wilhelm Thomé, Flora von Deutschland, Österreich und der Schweiz. 1885, Gera, Germany. Permission granted to use under GFDL by Kurt Stueber",
+    "annee": "1885",
+    "institution": "Wikimedia Commons",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Illustration_Pinus_sylvestris0.jpg",
+    "texteAttribution": "Prof. Dr. Otto Wilhelm Thomé Pinus sylvestris  Original book source\nProf. Dr. Otto Wilhelm Thomé, Flora von Deutschland, Österreich und der Schweiz. 1885, Gera, Germany. Permission granted to use under GFDL by Kurt Stueber 1885 Numérisation/hébergement : Wikimedia Commons. Licence : Public domain. Adaptation : import tel quel pour usage dans le jeu, aucune modification visuelle. Source originale : https://commons.wikimedia.org/wiki/File:Illustration_Pinus_sylvestris0.jpg"
+  },
+  {
+    "id": "quercus-petraea--feuille--rameau--complete",
+    "artiste": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
+    "oeuvre": "Traubeneiche. A blühender und B fruchtender Zweig in natürl. Grösse; 1 männliches Kätzchen, vergrössert; 2 Perigon der männlichen Blüthe, desgl.; 3 Staubgefässe, desgl.; 4 Pollen, desgl.; 5 weiblicher Blüthenknaul, desgl.; 6 weibliche Blüthe, zerschnitten, desgl.; 7 Frucht, natürl. Grösse; 8 Same mit Fruchtschale, desgl.; 9 derselbe ohne Fruchtschale desgl.; 10 Frucht im Längsschnitt, desgl.; 11 dieselbe im Querschnitt, desgl.; 12 Becher (Cupula) im Längsschnitt desgl.",
+    "annee": "1897",
+    "institution": "Wikimedia Commons",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quercus_petraea_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-118.jpg",
+    "texteAttribution": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen Traubeneiche. A blühender und B fruchtender Zweig in natürl. Grösse; 1 männliches Kätzchen, vergrössert; 2 Perigon der männlichen Blüthe, desgl.; 3 Staubgefässe, desgl.; 4 Pollen, desgl.; 5 weiblicher Blüthenknaul, desgl.; 6 weibliche Blüthe, zerschnitten, desgl.; 7 Frucht, natürl. Grösse; 8 Same mit Fruchtschale, desgl.; 9 derselbe ohne Fruchtschale desgl.; 10 Frucht im Längsschnitt, desgl.; 11 dieselbe im Querschnitt, desgl.; 12 Becher (Cupula) im Längsschnitt desgl. 1897 Numérisation/hébergement : Wikimedia Commons. Licence : Public domain. Adaptation : import tel quel pour usage dans le jeu, aucune modification visuelle. Source originale : https://commons.wikimedia.org/wiki/File:Quercus_petraea_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-118.jpg"
+  },
+  {
+    "id": "dendrocopos-major--plume--aile--detail",
+    "artiste": "MichaelMaggs",
+    "oeuvre": "Feather of Dendrocopos major (Great Spotted Woodpecker).  Length about 9cm.",
+    "annee": "2007-08-27",
+    "institution": "Wikimedia Commons",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Feather_of_%27Dendrocopos_major%27_(Great_Spotted_Woodpecker).jpg",
+    "texteAttribution": "MichaelMaggs Feather of Dendrocopos major (Great Spotted Woodpecker).  Length about 9cm. 2007-08-27 Numérisation/hébergement : Wikimedia Commons. Licence : CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0). Adaptation : import tel quel pour usage dans le jeu, aucune modification visuelle. Source originale : https://commons.wikimedia.org/wiki/File:Feather_of_%27Dendrocopos_major%27_(Great_Spotted_Woodpecker).jpg"
   }
 ]

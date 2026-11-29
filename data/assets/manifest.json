@@ -31,5 +31,104 @@
     "fichier": "turdus-merula--plume--aile--detail.jpg",
     "creditId": "turdus-merula--plume--aile--detail",
     "statut": "approved"
+  },
+  {
+    "id": "fagus-sylvatica--feuille--mature--face",
+    "taxonId": "fagus-sylvatica",
+    "categorie": "feuille",
+    "variante": "mature",
+    "vue": "face",
+    "sourceKind": "historical_illustration",
+    "fichier": "fagus-sylvatica--feuille--mature--face.jpg",
+    "creditId": "fagus-sylvatica--feuille--mature--face",
+    "statut": "approved"
+  },
+  {
+    "id": "aglais-io--insecte--adulte--dorsale",
+    "taxonId": "aglais-io",
+    "categorie": "insecte",
+    "variante": "adulte",
+    "vue": "dorsale",
+    "sourceKind": "historical_illustration",
+    "fichier": "aglais-io--insecte--adulte--dorsale.jpg",
+    "creditId": "aglais-io--insecte--adulte--dorsale",
+    "statut": "approved"
+  },
+  {
+    "id": "saturnia-pavonia--insecte--adulte--dorsale",
+    "taxonId": "saturnia-pavonia",
+    "categorie": "insecte",
+    "variante": "adulte",
+    "vue": "dorsale",
+    "sourceKind": "historical_illustration",
+    "fichier": "saturnia-pavonia--insecte--adulte--dorsale.jpg",
+    "creditId": "saturnia-pavonia--insecte--adulte--dorsale",
+    "statut": "approved"
+  },
+  {
+    "id": "iphiclides-podalirius--insecte--adulte--dorsale",
+    "taxonId": "iphiclides-podalirius",
+    "categorie": "insecte",
+    "variante": "adulte",
+    "vue": "dorsale",
+    "sourceKind": "historical_illustration",
+    "fichier": "iphiclides-podalirius--insecte--adulte--dorsale.jpg",
+    "creditId": "iphiclides-podalirius--insecte--adulte--dorsale",
+    "statut": "approved"
+  },
+  {
+    "id": "gonepteryx-rhamni--insecte--adulte--dorsale",
+    "taxonId": "gonepteryx-rhamni",
+    "categorie": "insecte",
+    "variante": "adulte",
+    "vue": "dorsale",
+    "sourceKind": "historical_illustration",
+    "fichier": "gonepteryx-rhamni--insecte--adulte--dorsale.jpg",
+    "creditId": "gonepteryx-rhamni--insecte--adulte--dorsale",
+    "statut": "approved"
+  },
+  {
+    "id": "lucanus-cervus--insecte--adulte--laterale",
+    "taxonId": "lucanus-cervus",
+    "categorie": "insecte",
+    "variante": "adulte",
+    "vue": "laterale",
+    "sourceKind": "historical_illustration",
+    "fichier": "lucanus-cervus--insecte--adulte--laterale.jpg",
+    "creditId": "lucanus-cervus--insecte--adulte--laterale",
+    "statut": "approved"
+  },
+  {
+    "id": "pinus-sylvestris--feuille--aiguilles--face",
+    "taxonId": "pinus-sylvestris",
+    "categorie": "feuille",
+    "variante": "aiguilles",
+    "vue": "face",
+    "sourceKind": "historical_illustration",
+    "fichier": "pinus-sylvestris--feuille--aiguilles--face.jpg",
+    "creditId": "pinus-sylvestris--feuille--aiguilles--face",
+    "statut": "approved"
+  },
+  {
+    "id": "quercus-petraea--feuille--rameau--complete",
+    "taxonId": "quercus-petraea",
+    "categorie": "feuille",
+    "variante": "rameau",
+    "vue": "complete",
+    "sourceKind": "historical_illustration",
+    "fichier": "quercus-petraea--feuille--rameau--complete.jpg",
+    "creditId": "quercus-petraea--feuille--rameau--complete",
+    "statut": "approved"
+  },
+  {
+    "id": "dendrocopos-major--plume--aile--detail",
+    "taxonId": "dendrocopos-major",
+    "categorie": "plume",
+    "variante": "aile",
+    "vue": "detail",
+    "sourceKind": "scientific_photo",
+    "fichier": "dendrocopos-major--plume--aile--detail.jpg",
+    "creditId": "dendrocopos-major--plume--aile--detail",
+    "statut": "approved"
   }
 ]
