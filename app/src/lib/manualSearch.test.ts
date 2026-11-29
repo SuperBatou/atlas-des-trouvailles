@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { generateScene } from './manualSearch';
+import { generateScene, pickWeightedSceneIds } from './manualSearch';
 
 describe('generateScene', () => {
   it('creates one spot per collectible plus the requested decoys', () => {
@@ -30,5 +30,37 @@ describe('generateScene', () => {
     const decoy = scene.find((s) => s.kind === 'decoy');
     expect(decoy?.message).toBeTruthy();
     expect(decoy?.collectibleId).toBeUndefined();
+  });
+});
+
+describe('pickWeightedSceneIds', () => {
+  const weights = [
+    { collectibleTypeId: 'commun', poidsLudique: 50 },
+    { collectibleTypeId: 'rare', poidsLudique: 2 },
+  ];
+
+  it('never returns more ids than requested or than the pool size', () => {
+    expect(pickWeightedSceneIds(weights, 5, Math.random)).toHaveLength(2);
+    expect(pickWeightedSceneIds(weights, 1, Math.random)).toHaveLength(1);
+  });
+
+  it('never repeats the same id within one scene (sampling without replacement)', () => {
+    const ids = pickWeightedSceneIds(weights, 2, Math.random);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('favors the heavier weight across many draws', () => {
+    let commonFirst = 0;
+    for (let i = 0; i < 200; i++) {
+      const [first] = pickWeightedSceneIds(weights, 1, Math.random);
+      if (first === 'commun') commonFirst += 1;
+    }
+    expect(commonFirst).toBeGreaterThan(150);
+  });
+
+  it('ignores zero-weight entries', () => {
+    const withZero = [...weights, { collectibleTypeId: 'absent', poidsLudique: 0 }];
+    const ids = pickWeightedSceneIds(withZero, 10, Math.random);
+    expect(ids).not.toContain('absent');
   });
 });

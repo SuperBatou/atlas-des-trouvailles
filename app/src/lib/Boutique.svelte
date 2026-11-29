@@ -15,7 +15,7 @@
 </section>
 
 <div class="grid">
-  <section class="card item">
+  <section class="card item item-sacoche">
     <span class="item-icon"><Icon name="backpack" size={24} /></span>
     <h3>Sacoche de terrain</h3>
     <p class="muted">Niveau {game.upgrades.sacocheLevel} — {game.capacity} trouvailles par expédition</p>
@@ -24,7 +24,7 @@
     </button>
   </section>
 
-  <section class="card item">
+  <section class="card item item-jumelles">
     <span class="item-icon"><Icon name="binoculars" size={24} /></span>
     <h3>Jumelles</h3>
     <p class="muted">
@@ -36,7 +36,7 @@
     </button>
   </section>
 
-  <section class="card item">
+  <section class="card item item-assistant">
     <span class="item-icon"><Icon name="compass" size={24} /></span>
     <h3>Assistant de terrain</h3>
     <p class="muted">
@@ -48,7 +48,7 @@
     </button>
   </section>
 
-  <section class="card item">
+  <section class="card item item-autovente">
     <span class="item-icon"><Icon name="sparkle" size={24} /></span>
     <h3>Auto-vente des doublons</h3>
     {#if game.upgrades.autoSellUnlocked}
@@ -74,18 +74,34 @@
 
 <style>
   .item {
+    --item-color: var(--vert-foret);
     text-align: center;
+    border-color: var(--item-color);
+    box-shadow: 5px 5px 0 var(--item-color);
+  }
+  .item-sacoche {
+    --item-color: var(--vert-tendre-dark);
+  }
+  .item-jumelles {
+    --item-color: var(--bleu-dark);
+  }
+  .item-assistant {
+    --item-color: var(--ambre-dark);
+  }
+  .item-autovente {
+    --item-color: var(--terre-cuite-dark);
   }
   .item-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
-    background: var(--papier-carte);
-    color: var(--vert-foret);
-    margin-bottom: 8px;
+    background: var(--item-color);
+    color: white;
+    box-shadow: 3px 3px 0 rgba(var(--ombre-teinte), 0.3);
+    margin-bottom: 10px;
   }
   .toggle {
     display: inline-flex;

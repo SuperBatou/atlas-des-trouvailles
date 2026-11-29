@@ -97,5 +97,68 @@
     "sourceId": "gbif-occ-iphiclides-podalirius-mdr",
     "dateEstimation": "2026-11-29",
     "indiceSignalement": { "nombreObservations": 82, "premiereAnnee": 2010, "derniereAnnee": 2026 }
+  },
+  {
+    "id": "occ-pinus-sylvestris-vosges-du-nord",
+    "taxonId": "pinus-sylvestris",
+    "zoneId": "zone-vosges-du-nord",
+    "statut": "non_estime",
+    "sourceId": "gbif-occ-pinus-sylvestris-vdn",
+    "dateEstimation": "2026-11-29",
+    "indiceSignalement": { "nombreObservations": 662, "premiereAnnee": 1950, "derniereAnnee": 2026 }
+  },
+  {
+    "id": "occ-quercus-petraea-vosges-du-nord",
+    "taxonId": "quercus-petraea",
+    "zoneId": "zone-vosges-du-nord",
+    "statut": "non_estime",
+    "sourceId": "gbif-occ-quercus-petraea-vdn",
+    "dateEstimation": "2026-11-29",
+    "indiceSignalement": { "nombreObservations": 1015, "premiereAnnee": 1975, "derniereAnnee": 2025 }
+  },
+  {
+    "id": "occ-dendrocopos-major-vosges-du-nord",
+    "taxonId": "dendrocopos-major",
+    "zoneId": "zone-vosges-du-nord",
+    "statut": "non_estime",
+    "sourceId": "gbif-occ-dendrocopos-major-vdn",
+    "dateEstimation": "2026-11-29",
+    "indiceSignalement": { "nombreObservations": 727, "premiereAnnee": 1978, "derniereAnnee": 2026 }
+  },
+  {
+    "id": "occ-troglodytes-troglodytes-vosges-du-nord",
+    "taxonId": "troglodytes-troglodytes",
+    "zoneId": "zone-vosges-du-nord",
+    "statut": "non_estime",
+    "sourceId": "gbif-occ-troglodytes-troglodytes-vdn",
+    "dateEstimation": "2026-11-29",
+    "indiceSignalement": { "nombreObservations": 386, "premiereAnnee": 1978, "derniereAnnee": 2026 }
+  },
+  {
+    "id": "occ-ciconia-nigra-vosges-du-nord",
+    "taxonId": "ciconia-nigra",
+    "zoneId": "zone-vosges-du-nord",
+    "statut": "non_estime",
+    "sourceId": "gbif-occ-ciconia-nigra-vdn",
+    "dateEstimation": "2026-11-29",
+    "indiceSignalement": { "nombreObservations": 6, "premiereAnnee": 2022, "derniereAnnee": 2026 }
+  },
+  {
+    "id": "occ-lucanus-cervus-vosges-du-nord",
+    "taxonId": "lucanus-cervus",
+    "zoneId": "zone-vosges-du-nord",
+    "statut": "non_estime",
+    "sourceId": "gbif-occ-lucanus-cervus-vdn",
+    "dateEstimation": "2026-11-29",
+    "indiceSignalement": { "nombreObservations": 82, "premiereAnnee": 2005, "derniereAnnee": 2026 }
+  },
+  {
+    "id": "occ-gonepteryx-rhamni-vosges-du-nord",
+    "taxonId": "gonepteryx-rhamni",
+    "zoneId": "zone-vosges-du-nord",
+    "statut": "non_estime",
+    "sourceId": "gbif-occ-gonepteryx-rhamni-vdn",
+    "dateEstimation": "2026-11-29",
+    "indiceSignalement": { "nombreObservations": 104, "premiereAnnee": 1996, "derniereAnnee": 2026 }
   }
 ]

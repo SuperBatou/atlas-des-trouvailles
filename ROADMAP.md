@@ -13,13 +13,14 @@ Statut : prototype P1 jouable. Voir [README.md](README.md) pour lancer l'app et
 
 ## P1 — Prototype vertical jouable
 - [x] Définir palette et maquettes carte, scène, inventaire et rangement. (palette CSS simple, pas de DA finale)
-- [x] Carte de France, zone pilote, microhabitat, premier mini-jeu d'objets cachés. (carte réelle OpenStreetMap, 2 zones jouables : Forêt d'Orient, Montagne de Reims)
+- [x] Carte de France, zone pilote, microhabitat, premier mini-jeu d'objets cachés. (carte réelle OpenStreetMap, 3 zones jouables : Forêt d'Orient, Montagne de Reims, Vosges du Nord)
 - [x] Expédition simple, timer, ouverture de sacoche, tirage pondéré, découverte.
-- [x] Inventaire et rangement (herbier, boîte, classeur), fiche encyclopédique. (glisser-déposer + alternative sélection/clic)
-- [x] Doublon revendable seulement après rangement du premier, boutique (sac, optique, assistant).
+- [x] Choix du mode d'exploration après sélection d'une zone (expédition automatique ou fouille manuelle), fouille manuelle désormais limitée aux espèces réellement attestées de la zone choisie et pondérée par rareté (tirage sans remise, ne garantit plus de montrer toutes les espèces à chaque scène) au lieu d'un mode global toutes zones confondues. (retour utilisateur 2026-11-29)
+- [x] Inventaire et rangement (herbier, boîte, classeur), fiche encyclopédique. (plan de travail à glisser-déposer libre/empilable + alternative sélection/clic, retour utilisateur 2026-11-29 : l'ancienne page de rangement "ressemblait trop à une interface web")
+- [x] Doublon revendable, plus un comptoir de vente qui accepte aussi un exemplaire jamais rangé si le joueur le choisit délibérément (confirmation en jeu, jamais une popup navigateur), boutique (sac, optique, assistant).
 - [x] Sauvegarde/rechargement et progression hors ligne, import/export.
 
-Critères : boucle entière jouable ; aucune espèce non attestée dans les données validées ; aucune revente de l'unique exemplaire ; pas de double récompense après rechargement ; aucune monnaie négative ; interface utilisable souris et tactile.
+Critères : boucle entière jouable ; aucune espèce non attestée dans les données validées ; aucune revente ACCIDENTELLE de l'unique exemplaire (une vente délibérée reste possible, avec confirmation) ; pas de double récompense après rechargement ; aucune monnaie négative ; interface utilisable souris et tactile.
 
 ## P2 — Profondeur idle et finitions
 - [ ] Expéditions parallèles/récurrentes, spécialisation, capacité, transport, guides, vente groupée/automatique.

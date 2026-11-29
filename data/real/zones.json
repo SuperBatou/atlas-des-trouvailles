@@ -12,5 +12,12 @@
     "region": "Grand Est",
     "type": "parc naturel régional",
     "sourceId": "pnr-mr-parc"
+  },
+  {
+    "id": "zone-vosges-du-nord",
+    "nom": "Vosges du Nord",
+    "region": "Grand Est",
+    "type": "parc naturel régional",
+    "sourceId": "pnr-vdn-parc"
   }
 ]

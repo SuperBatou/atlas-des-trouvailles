@@ -1,8 +1,8 @@
 # Audit des sources — P0
 
-Dernière mise à jour : 2026-11-29. Résume l'accès, la licence et les limites de chaque
-source candidate listée dans [GAME_DESIGN.md](../GAME_DESIGN.md) §7. À revérifier
-périodiquement (sites et API évoluent).
+Dernière mise à jour : 2026-11-29 (ajout Vosges du Nord). Résume l'accès, la licence et
+les limites de chaque source candidate listée dans [GAME_DESIGN.md](../GAME_DESIGN.md)
+§7. À revérifier périodiquement (sites et API évoluent).
 
 ## Sources nationales
 
@@ -37,10 +37,10 @@ un programme d'inventaire, mais avec une maturité très différente pour un usa
   communes étudiées) et fiches ZNIEFF INPN. Pas d'atlas interrogeable en ligne trouvé.
 
 **Conséquence pour P1** : Forêt d'Orient restait la zone la mieux outillée pour sourcer
-rapidement des espèces attestées. Montagne de Reims a finalement été ouverte via GBIF
-(voir section suivante) plutôt que par dépouillement des PDF ABC/ZNIEFF, plus rapide
-mais avec la limite méthodologique documentée ci-dessous (pas de périmètre officiel,
-pas de répartition par commune). Vosges du Nord reste à traiter.
+rapidement des espèces attestées. Montagne de Reims, puis Vosges du Nord, ont
+finalement été ouvertes via GBIF (voir sections suivantes) plutôt que par dépouillement
+des PDF ABC/ZNIEFF, plus rapide mais avec la limite méthodologique documentée ci-dessous
+(pas de périmètre officiel, pas de répartition par commune).
 
 ## Espèces attestées importées (P0/P1, données réelles)
 
@@ -96,9 +96,9 @@ codes TAXREF — à faire vérifier/compléter lors d'un audit TAXREF direct.
 
 ### Rareté ludique (`EncounterWeight`)
 
-Les 11 espèces ont désormais chacune un `EncounterWeight` (poids de tirage +
-`rareteAffichee`), couvrant les six paliers de rareté. Ces poids restent **provisoires,
-non calibrés par simulation** (voir notes par entrée dans
+Les 18 espèces (11 + 7 pour Vosges du Nord) ont désormais chacune un `EncounterWeight`
+(poids de tirage + `rareteAffichee`), couvrant les six paliers de rareté. Ces poids
+restent **provisoires, non calibrés par simulation** (voir notes par entrée dans
 `data/real/encounter-weights.json`) ; ils combinent le nombre de signalements réel et
 des connaissances écologiques générales documentées (ex. la grue cendrée, très
 signalée mais seulement en halte migratoire saisonnière, est classée "rare" plutôt que
@@ -114,6 +114,46 @@ première fiche trouvée dans l'ordre des fichiers JSON (Forêt d'Orient avant M
 de Reims), pas nécessairement celle de la zone réellement visitée. Les vues en
 contexte de zone (carte → expédition → ouverture de sacoche) affichent, elles,
 toujours la bonne fiche. À lever si une espèce partagée devient gênante en jeu.
+
+### Vosges du Nord — GBIF (même méthode que Montagne de Reims)
+
+Comme pour Montagne de Reims, aucun atlas espèce public interrogeable n'a été trouvé
+pour cette zone (les rapports ABC par commune, mentionnés plus haut, restent en PDF et
+n'ont pas été dépouillés). Sept espèces ont donc été sourcées via l'API publique GBIF,
+filtrée par rayon géographique (`geoDistance=48.8606,7.32,15km`, centré sur
+La Petite-Pierre, siège administratif du parc ; **ce rayon n'est pas le périmètre
+officiel du parc**, même limite méthodologique que pour Montagne de Reims). Comptage
+obtenu via le champ `count`, période via la facette `year` (`facet=year&facetLimit=300`
+puis `limit=0` pour obtenir une réponse complète sans la liste des enregistrements
+individuels, dont la troncature avait faussé une première lecture — requêtes refaites
+et relues intégralement le 2026-11-29 avant d'écrire les fichiers de données) :
+
+| Taxon | Catégorie | Occurrences GBIF | Période | Requête |
+|---|---|---|---|---|
+| *Pinus sylvestris* (Pin sylvestre) | feuille (aiguilles) | 662 | 1950–2026 | [occurrence/search](https://api.gbif.org/v1/occurrence/search?scientificName=Pinus%20sylvestris&geoDistance=48.8606,7.32,15km) |
+| *Quercus petraea* (Chêne sessile) | feuille | 1015 | 1975–2025 | [occurrence/search](https://api.gbif.org/v1/occurrence/search?scientificName=Quercus%20petraea&geoDistance=48.8606,7.32,15km) |
+| *Dendrocopos major* (Pic épeiche) | plume | 727 | 1978–2026 | [occurrence/search](https://api.gbif.org/v1/occurrence/search?scientificName=Dendrocopos%20major&geoDistance=48.8606,7.32,15km) |
+| *Troglodytes troglodytes* (Troglodyte mignon) | plume | 386 | 1978–2026 | [occurrence/search](https://api.gbif.org/v1/occurrence/search?scientificName=Troglodytes%20troglodytes&geoDistance=48.8606,7.32,15km) |
+| *Ciconia nigra* (Cigogne noire) | plume | 6 | 2022–2026 | [occurrence/search](https://api.gbif.org/v1/occurrence/search?scientificName=Ciconia%20nigra&geoDistance=48.8606,7.32,15km) |
+| *Lucanus cervus* (Lucane cerf-volant) | insecte | 82 | 2005–2026 | [occurrence/search](https://api.gbif.org/v1/occurrence/search?scientificName=Lucanus%20cervus&geoDistance=48.8606,7.32,15km) |
+| *Gonepteryx rhamni* (Citron) | insecte | 104 | 1996–2026 | [occurrence/search](https://api.gbif.org/v1/occurrence/search?scientificName=Gonepteryx%20rhamni&geoDistance=48.8606,7.32,15km) |
+
+Même statut `"non_estime"` (signalement opportuniste, jamais une fréquence). Aucune
+`nombreCommunes` (même limite GBIF que Montagne de Reims). Espèces exclusives à cette
+zone (aucun partage de taxon avec les deux autres zones), ce qui évite la limite
+d'affichage multi-zone décrite ci-dessus.
+
+Deux espèces sont légalement protégées, traitées pédagogiquement conformément à
+GAME_DESIGN.md §8 (aucune localisation précise diffusée) : la cigogne noire (nicheuse
+forestière discrète, art. L411-1 du code de l'environnement et annexe I directive
+Oiseaux 2009/147/CE) et le lucane cerf-volant (annexe II directive Habitats
+92/43/CEE, lié aux vieux bois morts de feuillus).
+
+**Limites assumées, propres au filtre `scientificName` de GBIF** : il inclut aussi les
+synonymes et sous-taxons (ex. *Nannus troglodytes* pour le troglodyte, *Quercus
+petraea subsp. petraea* pour le chêne sessile) et tous les statuts d'enregistrement,
+pas seulement les observations confirmées (`occurrenceStatus=PRESENT`) — un filtrage
+plus strict donnerait des comptages légèrement différents, non testé ici.
 
 ## Prochaines étapes d'audit
 

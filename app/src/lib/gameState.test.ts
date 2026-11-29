@@ -31,35 +31,58 @@ beforeEach(() => {
 
 const [leaf, feather, insect] = pilotCollectibles.map((c) => c.id);
 
+// game.unplaced contient des { uid, collectibleId } (identité stable par exemplaire,
+// pour le glisser-déposer libre) : ces aides simplifient les assertions des tests.
+function ids(game: InstanceType<typeof GameState>): string[] {
+  return game.unplaced.map((f) => f.collectibleId);
+}
+function uidOf(game: InstanceType<typeof GameState>, collectibleId: string, occurrence = 0): string {
+  return game.unplaced.filter((f) => f.collectibleId === collectibleId)[occurrence].uid;
+}
+
 describe('découverte et rangement', () => {
   it('une première trouvaille part dans la pile à ranger, pas directement dans la collection', () => {
     const game = new GameState();
     const draw = game.collectManualFind(leaf);
     expect(draw.isNewDiscovery).toBe(true);
-    expect(game.unplaced).toEqual([leaf]);
+    expect(ids(game)).toEqual([leaf]);
     expect(game.placements[leaf]).toBeUndefined();
   });
 
-  it('une seconde trouvaille de la même espèce est un doublon', () => {
+  it('une seconde trouvaille de la même espèce est un doublon en vrac, pas rangé tout seul', () => {
     const game = new GameState();
     game.collectManualFind(leaf);
     const second = game.collectManualFind(leaf);
     expect(second.isNewDiscovery).toBe(false);
+    expect(game.duplicates[leaf] ?? 0).toBe(0); // pas encore rangé : rien en réserve
+    expect(ids(game)).toEqual([leaf, leaf]); // les deux exemplaires attendent en vrac
+    // deux exemplaires distincts, même espèce : identités stables différentes
+    expect(game.unplaced[0].uid).not.toBe(game.unplaced[1].uid);
+  });
+
+  it('ranger un doublon après le premier exemplaire l’ajoute à la réserve', () => {
+    const game = new GameState();
+    game.collectManualFind(leaf);
+    game.collectManualFind(leaf);
+    game.placeItem(uidOf(game, leaf, 0)); // range le premier exemplaire
+    expect(game.placements[leaf]).toBeDefined();
+    expect(ids(game)).toEqual([leaf]);
+    game.placeItem(uidOf(game, leaf, 0)); // le doublon rejoint la réserve au lieu d'écraser le rangement
+    expect(ids(game)).toEqual([]);
     expect(game.duplicates[leaf]).toBe(1);
-    expect(game.unplaced).toEqual([leaf]); // toujours un seul exemplaire en attente
   });
 
   it('placeItem range la trouvaille et débloque son entrée', () => {
     const game = new GameState();
     game.collectManualFind(leaf);
-    game.placeItem(leaf);
-    expect(game.unplaced).toEqual([]);
+    game.placeItem(uidOf(game, leaf));
+    expect(ids(game)).toEqual([]);
     expect(game.placements[leaf]).toBeDefined();
   });
 
-  it('placeItem ignore un id qui n’est pas en attente', () => {
+  it('placeItem ignore un uid qui n’est pas en attente', () => {
     const game = new GameState();
-    game.placeItem(leaf);
+    game.placeItem('uid-inconnu');
     expect(game.placements[leaf]).toBeUndefined();
   });
 });
@@ -68,7 +91,9 @@ describe('vente de doublons', () => {
   it('vendre un doublon augmente l’argent et jamais en dessous de zéro doublon', () => {
     const game = new GameState();
     game.collectManualFind(leaf);
+    game.placeItem(uidOf(game, leaf)); // premier exemplaire rangé
     game.collectManualFind(leaf);
+    game.placeItem(uidOf(game, leaf)); // doublon rangé : rejoint la réserve vendable
     const moneyBefore = game.money;
     game.sellDuplicate(leaf);
     const moneyAfterSale = game.money;
@@ -82,7 +107,7 @@ describe('vente de doublons', () => {
   it('ne vend jamais le premier exemplaire rangé', () => {
     const game = new GameState();
     game.collectManualFind(leaf);
-    game.placeItem(leaf);
+    game.placeItem(uidOf(game, leaf));
     game.sellDuplicate(leaf); // aucun doublon : no-op
     expect(game.placements[leaf]).toBeDefined();
     expect(game.money).toBe(0);
@@ -104,14 +129,41 @@ describe('auto-vente', () => {
     expect(game.money).toBeGreaterThan(moneyBeforeDuplicate);
   });
 
-  it('désactiver l’auto-vente revient à stocker les doublons normalement', () => {
+  it('désactiver l’auto-vente revient à devoir ranger les doublons en vrac', () => {
     const game = new GameState();
     game.money = 1000;
     game.buyAutoSellUnlock();
     game.setAutoSellEnabled(false);
     game.collectManualFind(insect);
     game.collectManualFind(insect);
+    expect(ids(game)).toEqual([insect, insect]);
+    game.placeItem(uidOf(game, insect, 0));
+    game.placeItem(uidOf(game, insect, 0));
     expect(game.duplicates[insect]).toBe(1);
+  });
+});
+
+describe('plan de travail : vente directe en vrac (comptoir)', () => {
+  it('autorise de vendre une trouvaille jamais rangée (choix délibéré du joueur)', () => {
+    const game = new GameState();
+    game.collectManualFind(leaf);
+    const sold = game.sellFromTray(uidOf(game, leaf));
+    expect(sold).toBe(true);
+    expect(ids(game)).toEqual([]);
+    expect(game.money).toBeGreaterThan(0);
+    expect(game.placements[leaf]).toBeUndefined(); // vendue direct : jamais rangée
+  });
+
+  it('vend un doublon directement depuis le vrac sans le ranger', () => {
+    const game = new GameState();
+    game.collectManualFind(leaf);
+    game.placeItem(uidOf(game, leaf)); // premier exemplaire en sécurité
+    game.collectManualFind(leaf); // doublon en vrac
+    const sold = game.sellFromTray(uidOf(game, leaf));
+    expect(sold).toBe(true);
+    expect(ids(game)).toEqual([]);
+    expect(game.duplicates[leaf] ?? 0).toBe(0); // vendu direct, jamais passé par la réserve
+    expect(game.money).toBeGreaterThan(0);
   });
 });
 
@@ -188,7 +240,7 @@ describe('sauvegarde (export/import/reset)', () => {
     const result = restored.importSave(dump);
     expect(result.ok).toBe(true);
     expect(restored.money).toBe(42);
-    expect(restored.unplaced).toEqual([leaf]);
+    expect(ids(restored)).toEqual([leaf]);
   });
 
   it('un JSON invalide est rejeté sans modifier l’état courant', () => {
@@ -213,7 +265,7 @@ describe('sauvegarde (export/import/reset)', () => {
     game.collectManualFind(leaf);
     game.resetGame();
     expect(game.money).toBe(0);
-    expect(game.unplaced).toEqual([]);
+    expect(ids(game)).toEqual([]);
     expect(game.claimed).toEqual({});
   });
 });

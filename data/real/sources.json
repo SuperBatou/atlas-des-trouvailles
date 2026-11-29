@@ -89,5 +89,61 @@
     "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Iphiclides%20podalirius&geoDistance=49.072,3.970,15km",
     "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre du massif, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
     "dateConsultation": "2026-11-29"
+  },
+  {
+    "id": "pnr-vdn-parc",
+    "nom": "Site institutionnel du Parc naturel régional des Vosges du Nord",
+    "url": "https://www.parc-vosges-nord.fr/",
+    "licence": "Site institutionnel public ; aucun atlas espèce interrogeable identifié au moment de l'audit (voir data/AUDIT_SOURCES.md). Zone référencée ici pour son identité/type seulement, pas pour un comptage d'espèces.",
+    "dateConsultation": "2026-11-29"
+  },
+  {
+    "id": "gbif-occ-pinus-sylvestris-vdn",
+    "nom": "GBIF — recherche d'occurrences, Pinus sylvestris, rayon 15 km autour de La Petite-Pierre",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Pinus%20sylvestris&geoDistance=48.8606,7.32,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du siège du parc (La Petite-Pierre), pas le périmètre officiel (à affiner, voir data/AUDIT_SOURCES.md). Le filtre scientificName inclut aussi d'éventuels synonymes/sous-taxons.",
+    "dateConsultation": "2026-11-29"
+  },
+  {
+    "id": "gbif-occ-quercus-petraea-vdn",
+    "nom": "GBIF — recherche d'occurrences, Quercus petraea, rayon 15 km autour de La Petite-Pierre",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Quercus%20petraea&geoDistance=48.8606,7.32,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du siège du parc (La Petite-Pierre), pas le périmètre officiel (à affiner, voir data/AUDIT_SOURCES.md). Le filtre scientificName inclut aussi d'éventuels synonymes/sous-taxons.",
+    "dateConsultation": "2026-11-29"
+  },
+  {
+    "id": "gbif-occ-dendrocopos-major-vdn",
+    "nom": "GBIF — recherche d'occurrences, Dendrocopos major, rayon 15 km autour de La Petite-Pierre",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Dendrocopos%20major&geoDistance=48.8606,7.32,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du siège du parc (La Petite-Pierre), pas le périmètre officiel (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-11-29"
+  },
+  {
+    "id": "gbif-occ-troglodytes-troglodytes-vdn",
+    "nom": "GBIF — recherche d'occurrences, Troglodytes troglodytes, rayon 15 km autour de La Petite-Pierre",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Troglodytes%20troglodytes&geoDistance=48.8606,7.32,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du siège du parc (La Petite-Pierre), pas le périmètre officiel (à affiner, voir data/AUDIT_SOURCES.md). Le filtre scientificName inclut aussi le synonyme Nannus troglodytes.",
+    "dateConsultation": "2026-11-29"
+  },
+  {
+    "id": "gbif-occ-ciconia-nigra-vdn",
+    "nom": "GBIF — recherche d'occurrences, Ciconia nigra, rayon 15 km autour de La Petite-Pierre",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Ciconia%20nigra&geoDistance=48.8606,7.32,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du siège du parc (La Petite-Pierre), pas le périmètre officiel (à affiner, voir data/AUDIT_SOURCES.md). Espèce protégée : aucune localisation précise de nidification n'est diffusée ici (art. L411-1 du code de l'environnement).",
+    "dateConsultation": "2026-11-29"
+  },
+  {
+    "id": "gbif-occ-lucanus-cervus-vdn",
+    "nom": "GBIF — recherche d'occurrences, Lucanus cervus, rayon 15 km autour de La Petite-Pierre",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Lucanus%20cervus&geoDistance=48.8606,7.32,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du siège du parc (La Petite-Pierre), pas le périmètre officiel (à affiner, voir data/AUDIT_SOURCES.md). Espèce protégée (annexe II de la directive Habitats 92/43/CEE).",
+    "dateConsultation": "2026-11-29"
+  },
+  {
+    "id": "gbif-occ-gonepteryx-rhamni-vdn",
+    "nom": "GBIF — recherche d'occurrences, Gonepteryx rhamni, rayon 15 km autour de La Petite-Pierre",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Gonepteryx%20rhamni&geoDistance=48.8606,7.32,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du siège du parc (La Petite-Pierre), pas le périmètre officiel (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-11-29"
   }
 ]

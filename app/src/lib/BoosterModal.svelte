@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { fly, scale } from 'svelte/transition';
+  import { quintOut } from 'svelte/easing';
   import { game } from './gameState.svelte';
   import SpecimenCard from './SpecimenCard.svelte';
   import Icon from './Icon.svelte';
@@ -7,7 +9,13 @@
   let { onClose, zoneId }: { onClose: () => void; zoneId: string } = $props();
 
   let revealedDraw = $state<Draw | null>(null);
-  let exiting = $state(false);
+  // Incrémenté à chaque avancée : force un nouveau cycle de retournement (la
+  // carte suivante redémarre face cachée) via {#key}.
+  let cardKey = $state(0);
+  // Petit récap affiché sur l'écran final : remplit l'espace du "Sacoche vidée !"
+  // avec un vrai résultat plutôt qu'une icône seule perdue dans le vide.
+  let totalRevealed = $state(0);
+  let newDiscoveries = $state(0);
 
   function cardStateFor(collectibleId: string): 'locked' | 'claimed' | 'placed' {
     if (game.placements[collectibleId]) return 'placed';
@@ -15,27 +23,22 @@
     return 'locked';
   }
 
-  function revealCurrent() {
-    if (revealedDraw || exiting) return;
-    revealedDraw = game.revealNext();
-  }
-
-  function nextCard() {
-    if (!revealedDraw || exiting) return;
-    exiting = true;
-    setTimeout(() => {
-      exiting = false;
-      revealedDraw = null;
-    }, 320);
-  }
-
   function handleCardClick() {
-    if (revealedDraw) nextCard();
-    else revealCurrent();
+    if (revealedDraw) {
+      revealedDraw = null; // la carte s'envole (out:fly), la suivante repart face cachée
+      cardKey += 1;
+    } else {
+      const draw = game.revealNext();
+      revealedDraw = draw; // déclenche le retournement (rotateY) de la même carte
+      if (draw) {
+        totalRevealed += 1;
+        if (draw.isNewDiscovery) newDiscoveries += 1;
+      }
+    }
   }
 
   const remainingBehind = $derived(Math.min(game.pendingReveal?.length ?? 0, 3));
-  const allDone = $derived(!game.pendingReveal && !revealedDraw && !exiting);
+  const allDone = $derived(!game.pendingReveal && !revealedDraw);
 </script>
 
 <div
@@ -58,39 +61,61 @@
       {/each}
 
       {#if allDone}
-        <div class="done anim-pop">
-          <Icon name="sparkle" size={40} />
+        <div class="done" in:scale={{ duration: 350, start: 0.85, easing: quintOut }}>
+          <span class="done-badge"><Icon name="sparkle" size={40} /></span>
           <p>Sacoche vidée !</p>
+          {#if totalRevealed > 0}
+            <p class="done-stats">
+              {totalRevealed} trouvaille{totalRevealed > 1 ? 's' : ''}
+              {#if newDiscoveries > 0}
+                · <strong>{newDiscoveries}</strong> nouvelle{newDiscoveries > 1 ? 's' : ''} espèce{newDiscoveries > 1 ? 's' : ''} !
+              {:else}
+                · déjà toutes connues
+              {/if}
+            </p>
+          {/if}
         </div>
-      {:else if revealedDraw}
-        <button class="top-card anim-sparkle" onclick={handleCardClick} aria-label="Carte suivante">
-          <SpecimenCard
-            collectibleId={revealedDraw.collectibleId}
-            state={cardStateFor(revealedDraw.collectibleId)}
-            size="lg"
-            {zoneId}
-          />
-        </button>
       {:else}
-        <button
-          class="top-card mystery"
-          class:exiting
-          onclick={handleCardClick}
-          aria-label="Révéler la trouvaille suivante"
-        >
-          <Icon name="sparkle" size={34} />
-          <span>Révéler</span>
-        </button>
+        {#key cardKey}
+          <button
+            class="flip-card"
+            class:flipped={!!revealedDraw}
+            onclick={handleCardClick}
+            aria-label={revealedDraw ? 'Carte suivante' : 'Révéler la trouvaille suivante'}
+            in:fly={{ y: 30, duration: 260, easing: quintOut }}
+            out:fly={{ x: 260, duration: 240, easing: quintOut }}
+          >
+            <div class="flip-inner">
+              <div class="flip-face flip-back-design">
+                <span class="back-emblem"><Icon name="sparkle" size={34} /></span>
+                <span class="back-label">Touche pour révéler</span>
+              </div>
+              {#if revealedDraw}
+                <div class="flip-face flip-front">
+                  <SpecimenCard
+                    collectibleId={revealedDraw.collectibleId}
+                    state={cardStateFor(revealedDraw.collectibleId)}
+                    size="lg"
+                    {zoneId}
+                    flippable={false}
+                  />
+                </div>
+              {/if}
+            </div>
+          </button>
+        {/key}
       {/if}
     </div>
 
-    {#if revealedDraw}
-      <button onclick={nextCard}>
-        {game.pendingReveal && game.pendingReveal.length > 0 ? 'Carte suivante →' : 'Terminer'}
-      </button>
-    {:else if allDone}
-      <button class="secondary" onclick={onClose}>Fermer</button>
-    {/if}
+    <!-- Hauteur fixe quoi qu'il arrive : la fenêtre ne doit jamais sauter d'une
+         taille à l'autre entre les états mystère / révélée / terminée. -->
+    <div class="action-slot">
+      {#if revealedDraw}
+        <p class="hint">Touche la carte pour continuer</p>
+      {:else if allDone}
+        <button class="secondary" onclick={onClose}>Fermer</button>
+      {/if}
+    </div>
   </div>
 </div>
 
@@ -123,6 +148,7 @@
     align-items: center;
     justify-content: center;
     margin: 20px 0;
+    perspective: 1600px;
   }
 
   .ghost-card {
@@ -139,54 +165,131 @@
     opacity: 0.6;
   }
 
-  .top-card {
+  /* --- Carte qui se retourne : même carte, face cachée -> face révélée, plutôt
+     qu'un échange entre deux éléments visuellement différents. --- */
+  .flip-card,
+  .flip-card:hover,
+  .flip-card:focus-visible,
+  .flip-card:active {
     all: unset;
     position: relative;
     z-index: 10;
+    display: block;
+    width: 300px;
+    aspect-ratio: 5 / 7;
     cursor: pointer;
-    transition: transform 0.3s ease, opacity 0.3s ease;
   }
-  .top-card.exiting {
-    transform: translateX(120%) rotate(12deg);
-    opacity: 0;
+  .flip-card:hover,
+  .flip-card:focus-visible {
+    transform: scale(1.02);
+  }
+  .flip-card {
+    transition: transform 0.15s ease;
+  }
+
+  .flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .flip-card.flipped .flip-inner {
+    transform: rotateY(180deg);
   }
   @media (prefers-reduced-motion: reduce) {
-    .top-card {
+    .flip-inner,
+    .flip-card {
       transition: none;
     }
   }
 
-  .top-card.mystery {
-    width: 300px;
-    aspect-ratio: 5 / 7;
+  .flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
     border-radius: var(--radius-md);
-    border: 3px dashed var(--ambre);
-    background: repeating-linear-gradient(45deg, var(--papier-carte) 0 10px, var(--papier) 10px 20px);
-    color: var(--ambre-dark);
+  }
+
+  .flip-back-design {
+    background:
+      repeating-linear-gradient(45deg, rgba(217, 164, 65, 0.1) 0 6px, transparent 6px 12px),
+      var(--vert-foret);
+    border: 4px solid var(--ambre);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    font-weight: 700;
-    font-size: 1.1rem;
-    box-shadow: var(--shadow-md);
+    gap: 18px;
+    box-shadow: var(--shadow-lg);
   }
-  .top-card.mystery:hover {
-    background: var(--papier-carte);
+  .back-emblem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: var(--ambre);
+    color: var(--vert-foret-dark);
+    box-shadow: 3px 3px 0 var(--ambre-dark);
+  }
+  .back-label {
+    color: var(--ambre);
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+  }
+
+  .flip-front {
+    transform: rotateY(180deg);
   }
 
   .done {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     color: var(--vert-foret);
+    background: var(--papier-blanc);
+    border: 3px solid var(--vert-foret);
+    border-radius: var(--radius-lg);
+    box-shadow: 6px 6px 0 var(--vert-foret-dark);
+    padding: 32px 28px;
+  }
+  .done-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: var(--vert-foret);
+    color: white;
+    box-shadow: 3px 3px 0 var(--vert-foret-dark);
   }
   .done p {
     font-family: var(--police-titre);
     font-size: 1.3rem;
     margin: 0;
+  }
+  .done-stats {
+    font-family: var(--police-corps);
+    font-size: 0.95rem;
+    color: var(--texte-doux);
+  }
+
+  .action-slot {
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hint {
+    margin: 0;
+    color: var(--texte-doux);
+    font-family: var(--police-accent);
+    font-size: 1.15rem;
   }
 
   @media (max-width: 480px) {
@@ -197,7 +300,7 @@
       height: 380px;
     }
     .ghost-card,
-    .top-card.mystery {
+    .flip-card {
       width: 240px;
     }
   }

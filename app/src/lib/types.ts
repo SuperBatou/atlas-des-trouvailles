@@ -17,6 +17,14 @@ export interface Draw {
   isNewDiscovery: boolean;
 }
 
+// Un exemplaire en vrac sur le plan de travail : identité stable (uid) distincte
+// de l'espèce, pour pouvoir glisser/empiler chaque exemplaire individuellement
+// même quand deux trouvailles de la même espèce traînent en même temps.
+export interface LooseFind {
+  uid: string;
+  collectibleId: string;
+}
+
 export interface Upgrades {
   sacocheLevel: number;
   // Niveau de jumelles : booste la détection des oiseaux (catégorie "plume") à l'idle.
@@ -34,7 +42,7 @@ export interface SaveDataV1 {
   placements: Record<string, Placement>;
   duplicates: Record<string, number>;
   // Trouvailles déjà obtenues (une fois) mais pas encore rangées physiquement.
-  unplaced: string[];
+  unplaced: LooseFind[];
   claimed: Record<string, true>;
   upgrades: Upgrades;
   expeditions: Expedition[];

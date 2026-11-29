@@ -8,5 +8,12 @@
   { "id": "insecte-paon-du-jour", "taxonId": "aglais-io", "categorie": "insecte", "nomAffiche": "Paon-du-jour" },
   { "id": "insecte-petit-paon-de-nuit", "taxonId": "saturnia-pavonia", "categorie": "insecte", "nomAffiche": "Petit paon de nuit" },
   { "id": "plume-pic-noir", "taxonId": "dryocopus-martius", "categorie": "plume", "nomAffiche": "Plume de pic noir" },
-  { "id": "insecte-flambe", "taxonId": "iphiclides-podalirius", "categorie": "insecte", "nomAffiche": "Flambé" }
+  { "id": "insecte-flambe", "taxonId": "iphiclides-podalirius", "categorie": "insecte", "nomAffiche": "Flambé" },
+  { "id": "feuille-pin-sylvestre", "taxonId": "pinus-sylvestris", "categorie": "feuille", "variante": "aiguilles", "nomAffiche": "Aiguilles de pin sylvestre" },
+  { "id": "feuille-chene-sessile", "taxonId": "quercus-petraea", "categorie": "feuille", "nomAffiche": "Feuille de chêne sessile" },
+  { "id": "plume-pic-epeiche", "taxonId": "dendrocopos-major", "categorie": "plume", "nomAffiche": "Plume de pic épeiche" },
+  { "id": "plume-troglodyte-mignon", "taxonId": "troglodytes-troglodytes", "categorie": "plume", "nomAffiche": "Plume de troglodyte mignon" },
+  { "id": "plume-cigogne-noire", "taxonId": "ciconia-nigra", "categorie": "plume", "nomAffiche": "Plume de cigogne noire" },
+  { "id": "insecte-lucane-cerf-volant", "taxonId": "lucanus-cervus", "categorie": "insecte", "nomAffiche": "Lucane cerf-volant" },
+  { "id": "insecte-citron", "taxonId": "gonepteryx-rhamni", "categorie": "insecte", "nomAffiche": "Citron" }
 ]

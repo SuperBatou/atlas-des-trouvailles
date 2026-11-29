@@ -4,17 +4,18 @@
   import Icon from './lib/Icon.svelte';
   import Accueil from './lib/Accueil.svelte';
   import CarteFrance from './lib/CarteFrance.svelte';
+  import ZoneChoice from './lib/ZoneChoice.svelte';
   import ExpeditionZone from './lib/ExpeditionZone.svelte';
   import RechercheManuelle from './lib/RechercheManuelle.svelte';
   import Collection from './lib/Collection.svelte';
   import Encyclopedie from './lib/Encyclopedie.svelte';
   import Boutique from './lib/Boutique.svelte';
   import Parametres from './lib/Parametres.svelte';
+  import { zoneById } from './lib/content';
 
-  type Tab = 'zone' | 'recherche' | 'collection' | 'encyclopedie' | 'boutique' | 'parametres';
-  const TABS: { id: Tab; label: string; icon: 'map' | 'search' | 'herbier' | 'book' | 'basket' | 'gear' }[] = [
+  type Tab = 'zone' | 'collection' | 'encyclopedie' | 'boutique' | 'parametres';
+  const TABS: { id: Tab; label: string; icon: 'map' | 'herbier' | 'book' | 'basket' | 'gear' }[] = [
     { id: 'zone', label: 'Carte', icon: 'map' },
-    { id: 'recherche', label: 'Recherche', icon: 'search' },
     { id: 'collection', label: 'Collection', icon: 'herbier' },
     { id: 'encyclopedie', label: 'Encyclopédie', icon: 'book' },
     { id: 'boutique', label: 'Boutique', icon: 'basket' },
@@ -31,6 +32,23 @@
 
   let tab = $state<Tab>('zone');
   let selectedZoneId = $state<string | null>(null);
+  let zoneMode = $state<'expedition' | 'recherche' | null>(null);
+
+  function selectZone(id: string) {
+    selectedZoneId = id;
+    zoneMode = null;
+  }
+
+  function backToMap() {
+    selectedZoneId = null;
+    zoneMode = null;
+  }
+
+  function goToExpedition(zoneId: string) {
+    tab = 'zone';
+    selectedZoneId = zoneId;
+    zoneMode = 'expedition';
+  }
 
   function startAdventure() {
     showHome = false;
@@ -58,6 +76,28 @@
     <span class="money-pill"><Icon name="coin" size={18} /> {game.money}</span>
   </div>
 
+  {#if game.expeditions.length > 0}
+    <div class="exped-gauges" aria-label="Expéditions en cours">
+      {#each game.expeditions as exp (exp.id)}
+        {@const ready = game.isExpeditionReady(exp)}
+        {@const pct = ready
+          ? 100
+          : Math.min(100, 100 - (game.expeditionRemainingMs(exp) / exp.durationMs) * 100)}
+        <button
+          class="exped-gauge"
+          class:ready
+          onclick={() => exp.zoneId && goToExpedition(exp.zoneId)}
+        >
+          <Icon name={ready ? 'sparkle' : 'binoculars'} size={15} />
+          <span class="exped-text">
+            <span class="exped-zone">{zoneById.get(exp.zoneId ?? '')?.nom ?? 'Zone'}</span>
+            <span class="exped-bar"><span class="exped-fill" style="width:{pct}%"></span></span>
+          </span>
+        </button>
+      {/each}
+    </div>
+  {/if}
+
   <nav class="tabs" aria-label="Navigation principale">
     {#each TABS as t (t.id)}
       <button class:active={tab === t.id} onclick={() => (tab = t.id)}>
@@ -69,16 +109,45 @@
 
   <main>
     {#if tab === 'zone'}
-      {#if selectedZoneId}
-        <button class="ghost" onclick={() => (selectedZoneId = null)}>
-          <Icon name="arrow-left" size={16} /> Retour à la carte
-        </button>
-        <ExpeditionZone zoneId={selectedZoneId} />
+      {#if !selectedZoneId}
+        <CarteFrance onSelectZone={selectZone} />
+      {:else if !zoneMode}
+        {#key selectedZoneId}
+          <ZoneChoice
+            zoneId={selectedZoneId}
+            onChooseExpedition={() => (zoneMode = 'expedition')}
+            onChooseRecherche={() => (zoneMode = 'recherche')}
+            onBack={backToMap}
+          />
+        {/key}
       {:else}
-        <CarteFrance onSelectZone={(id) => (selectedZoneId = id)} />
+        <div class="zone-subnav">
+          <button class="ghost" onclick={backToMap}>
+            <Icon name="arrow-left" size={16} /> Carte
+          </button>
+          <div class="mode-toggle">
+            <button
+              class:active={zoneMode === 'expedition'}
+              onclick={() => (zoneMode = 'expedition')}
+            >
+              <Icon name="binoculars" size={15} /> Expédition
+            </button>
+            <button
+              class:active={zoneMode === 'recherche'}
+              onclick={() => (zoneMode = 'recherche')}
+            >
+              <Icon name="search" size={15} /> Fouille à la main
+            </button>
+          </div>
+        </div>
+        {#key selectedZoneId}
+          {#if zoneMode === 'expedition'}
+            <ExpeditionZone zoneId={selectedZoneId} />
+          {:else}
+            <RechercheManuelle zoneId={selectedZoneId} />
+          {/if}
+        {/key}
       {/if}
-    {:else if tab === 'recherche'}
-      <RechercheManuelle />
     {:else if tab === 'collection'}
       <Collection />
     {:else if tab === 'encyclopedie'}
@@ -92,6 +161,125 @@
 {/if}
 
 <style>
+  .exped-gauges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 14px 10px;
+  }
+
+  .exped-gauge,
+  .exped-gauge:hover,
+  .exped-gauge:focus-visible,
+  .exped-gauge:active {
+    all: unset;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    background: var(--papier-blanc);
+    border: 2px solid var(--bleu-dark);
+    border-radius: 10px;
+    padding: 6px 10px;
+    color: var(--bleu-dark);
+    box-shadow: 3px 3px 0 var(--bleu-dark);
+    box-sizing: border-box;
+  }
+  .exped-gauge:hover,
+  .exped-gauge:focus-visible {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--bleu-dark);
+  }
+  .exped-gauge:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--bleu-dark);
+  }
+  .exped-gauge.ready,
+  .exped-gauge.ready:hover,
+  .exped-gauge.ready:focus-visible,
+  .exped-gauge.ready:active {
+    border-color: var(--ambre-dark);
+    box-shadow: 3px 3px 0 var(--ambre-dark);
+    color: var(--ambre-dark);
+  }
+  .exped-gauge.ready:hover,
+  .exped-gauge.ready:focus-visible {
+    box-shadow: 4px 4px 0 var(--ambre-dark);
+  }
+  .exped-gauge.ready:active {
+    box-shadow: 1px 1px 0 var(--ambre-dark);
+  }
+
+  .exped-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 92px;
+  }
+  .exped-zone {
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .exped-bar {
+    display: block;
+    width: 100%;
+    height: 6px;
+    border-radius: 4px;
+    background: var(--papier-fonce);
+    overflow: hidden;
+  }
+  .exped-fill {
+    display: block;
+    height: 100%;
+    background: var(--bleu);
+  }
+  .exped-gauge.ready .exped-fill {
+    background: var(--ambre);
+  }
+
+  .zone-subnav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .mode-toggle {
+    display: flex;
+    gap: 6px;
+  }
+  .mode-toggle button,
+  .mode-toggle button:hover,
+  .mode-toggle button:focus-visible,
+  .mode-toggle button:active {
+    all: unset;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 7px 12px;
+    border: 2px solid var(--vert-foret);
+    border-radius: 8px;
+    color: var(--vert-foret);
+    background: var(--papier-blanc);
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-sizing: border-box;
+  }
+  .mode-toggle button:hover,
+  .mode-toggle button:focus-visible {
+    background: var(--papier-fonce);
+  }
+  .mode-toggle button.active,
+  .mode-toggle button.active:hover,
+  .mode-toggle button.active:focus-visible,
+  .mode-toggle button.active:active {
+    background: var(--vert-foret);
+    color: var(--texte-sur-fonce);
+  }
+
   .wordmark {
     background: transparent;
     box-shadow: none;

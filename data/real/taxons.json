@@ -78,5 +78,63 @@
     "classification": "Insecta > Lepidoptera > Papilionidae > Iphiclides",
     "codeTaxref": null,
     "sourceId": "gbif-occ-iphiclides-podalirius-mdr"
+  },
+  {
+    "id": "pinus-sylvestris",
+    "nomScientifique": "Pinus sylvestris L., 1753",
+    "nomFrancais": "Pin sylvestre",
+    "classification": "Equisetopsida > Pinales > Pinaceae > Pinus",
+    "codeTaxref": null,
+    "sourceId": "gbif-occ-pinus-sylvestris-vdn"
+  },
+  {
+    "id": "quercus-petraea",
+    "nomScientifique": "Quercus petraea (Matt.) Liebl., 1784",
+    "nomFrancais": "Chêne sessile",
+    "classification": "Equisetopsida > Fagales > Fagaceae > Quercus",
+    "codeTaxref": null,
+    "sourceId": "gbif-occ-quercus-petraea-vdn"
+  },
+  {
+    "id": "dendrocopos-major",
+    "nomScientifique": "Dendrocopos major (Linnaeus, 1758)",
+    "nomFrancais": "Pic épeiche",
+    "classification": "Aves > Piciformes > Picidae > Dendrocopos",
+    "codeTaxref": null,
+    "sourceId": "gbif-occ-dendrocopos-major-vdn"
+  },
+  {
+    "id": "troglodytes-troglodytes",
+    "nomScientifique": "Troglodytes troglodytes (Linnaeus, 1758)",
+    "nomFrancais": "Troglodyte mignon",
+    "classification": "Aves > Passeriformes > Troglodytidae > Troglodytes",
+    "codeTaxref": null,
+    "sourceId": "gbif-occ-troglodytes-troglodytes-vdn"
+  },
+  {
+    "id": "ciconia-nigra",
+    "nomScientifique": "Ciconia nigra (Linnaeus, 1758)",
+    "nomFrancais": "Cigogne noire",
+    "classification": "Aves > Ciconiiformes > Ciconiidae > Ciconia",
+    "codeTaxref": null,
+    "statutProtection": "Protégée (art. L411-1 code de l'environnement) ; annexe I directive Oiseaux 2009/147/CE. Nicheuse discrète en forêt, localisation précise non diffusée.",
+    "sourceId": "gbif-occ-ciconia-nigra-vdn"
+  },
+  {
+    "id": "lucanus-cervus",
+    "nomScientifique": "Lucanus cervus (Linnaeus, 1758)",
+    "nomFrancais": "Lucane cerf-volant",
+    "classification": "Insecta > Coleoptera > Lucanidae > Lucanus",
+    "codeTaxref": null,
+    "statutProtection": "Annexe II directive Habitats 92/43/CEE (espèce d'intérêt communautaire). Inféodé aux vieux bois morts de feuillus.",
+    "sourceId": "gbif-occ-lucanus-cervus-vdn"
+  },
+  {
+    "id": "gonepteryx-rhamni",
+    "nomScientifique": "Gonepteryx rhamni (Linnaeus, 1758)",
+    "nomFrancais": "Citron",
+    "classification": "Insecta > Lepidoptera > Pieridae > Gonepteryx",
+    "codeTaxref": null,
+    "sourceId": "gbif-occ-gonepteryx-rhamni-vdn"
   }
 ]

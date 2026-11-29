@@ -12,7 +12,7 @@ import {
   applyDetectionBoosts,
   sortByRarityAscending,
 } from './economy';
-import type { SaveDataV1, Placement, Expedition, Draw, Upgrades } from './types';
+import type { SaveDataV1, Placement, Expedition, Draw, Upgrades, LooseFind } from './types';
 
 const SAVE_KEY = 'atlas-des-trouvailles-save-v1';
 
@@ -68,7 +68,7 @@ export class GameState {
   money = $state(0);
   placements = $state<Record<string, Placement>>({});
   duplicates = $state<Record<string, number>>({});
-  unplaced = $state<string[]>([]);
+  unplaced = $state<LooseFind[]>([]);
   claimed = $state<Record<string, true>>({});
   upgrades = $state<Upgrades>({
     sacocheLevel: 1,
@@ -202,26 +202,23 @@ export class GameState {
     this.save();
   }
 
-  // Première trouvaille : part dans la pile "à ranger" (pas encore dans la collection
-  // permanente). Trouvailles suivantes de la même espèce : doublon revendable direct,
-  // ou vendu immédiatement si l'auto-vente est débloquée et activée.
-  // Partagé entre l'ouverture de sacoche (idle) et la recherche manuelle.
+  // Toute trouvaille (première comme doublon) atterrit en vrac sur le plan de
+  // travail : il faut la glisser vers un rangement ou vers le comptoir de vente,
+  // rien ne se range tout seul. Seule l'auto-vente (amélioration payante) saute
+  // cette étape pour les doublons. Partagé entre l'ouverture de sacoche (idle) et
+  // la recherche manuelle.
   private claimOrDuplicate(collectibleId: string): Draw {
     const isNewDiscovery = !this.claimed[collectibleId];
+    const nom = collectibleById.get(collectibleId)?.nomAffiche;
     if (isNewDiscovery) {
       this.claimed = { ...this.claimed, [collectibleId]: true };
-      this.unplaced = [...this.unplaced, collectibleId];
-      this.log = [
-        `Nouvelle découverte : ${collectibleById.get(collectibleId)?.nomAffiche} (à ranger).`,
-        ...this.log,
-      ].slice(0, 20);
+      this.unplaced = [...this.unplaced, { uid: crypto.randomUUID(), collectibleId }];
+      this.log = [`Nouvelle découverte : ${nom} (en vrac, à ranger).`, ...this.log].slice(0, 20);
     } else if (this.upgrades.autoSellUnlocked && this.upgrades.autoSellEnabled) {
       this.creditSale(collectibleId, 'Doublon vendu automatiquement');
     } else {
-      this.duplicates = {
-        ...this.duplicates,
-        [collectibleId]: (this.duplicates[collectibleId] ?? 0) + 1,
-      };
+      this.unplaced = [...this.unplaced, { uid: crypto.randomUUID(), collectibleId }];
+      this.log = [`Doublon trouvé : ${nom} (en vrac, à ranger ou à vendre).`, ...this.log].slice(0, 20);
     }
     this.save();
     return { collectibleId, isNewDiscovery };
@@ -249,20 +246,46 @@ export class GameState {
     return this.claimOrDuplicate(collectibleId);
   }
 
-  // Range physiquement une trouvaille en attente ; valide son entrée encyclopédique.
-  placeItem(collectibleId: string) {
-    const index = this.unplaced.indexOf(collectibleId);
+  // Range une trouvaille en vrac depuis le plan de travail, par identité d'exemplaire
+  // (uid) plutôt que par espèce : deux exemplaires de la même espèce peuvent traîner
+  // en même temps. La toute première range physiquement l'exemplaire et débloque
+  // l'entrée encyclopédique ; les suivantes (doublons) rejoignent la réserve vendable.
+  placeItem(uid: string) {
+    const index = this.unplaced.findIndex((f) => f.uid === uid);
     if (index === -1) return;
+    const { collectibleId } = this.unplaced[index];
     this.unplaced = [...this.unplaced.slice(0, index), ...this.unplaced.slice(index + 1)];
-    this.placements = {
-      ...this.placements,
-      [collectibleId]: { storedAt: new Date().toISOString() },
-    };
-    this.log = [
-      `Rangé : ${collectibleById.get(collectibleId)?.nomAffiche}.`,
-      ...this.log,
-    ].slice(0, 20);
+    const nom = collectibleById.get(collectibleId)?.nomAffiche;
+    if (this.placements[collectibleId]) {
+      this.duplicates = {
+        ...this.duplicates,
+        [collectibleId]: (this.duplicates[collectibleId] ?? 0) + 1,
+      };
+      this.log = [`Doublon rangé (en réserve) : ${nom}.`, ...this.log].slice(0, 20);
+    } else {
+      this.placements = {
+        ...this.placements,
+        [collectibleId]: { storedAt: new Date().toISOString() },
+      };
+      this.log = [`Rangé : ${nom}.`, ...this.log].slice(0, 20);
+    }
     this.save();
+  }
+
+  // Vend directement une trouvaille en vrac depuis le plan de travail (comptoir
+  // de vente), sans la ranger. Autorisé même si l'espèce n'a jamais été rangée :
+  // GAME_DESIGN.md interdit seulement la revente ACCIDENTELLE de l'unique
+  // exemplaire, pas le choix délibéré d'un joueur d'en disposer. C'est à l'UI de
+  // prévenir avant d'appeler ceci quand ce serait la dernière chance de compléter
+  // la fiche de l'espèce (aucune autre copie en vrac ni déjà rangée).
+  sellFromTray(uid: string): boolean {
+    const index = this.unplaced.findIndex((f) => f.uid === uid);
+    if (index === -1) return false;
+    const { collectibleId } = this.unplaced[index];
+    this.unplaced = [...this.unplaced.slice(0, index), ...this.unplaced.slice(index + 1)];
+    this.creditSale(collectibleId, 'Vendu');
+    this.save();
+    return true;
   }
 
   sellDuplicate(collectibleId: string) {

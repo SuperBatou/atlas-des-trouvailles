@@ -14,7 +14,42 @@ export const DECOY_MESSAGES = [
   "Une feuille grignotée par des chenilles… sans trace de l'insecte.",
   'Un vieux cocon vide accroché à une brindille.',
   'Une touffe de mousse dérangée récemment — un animal est passé par là.',
+  'Un caillou retourné, encore humide dessous.',
+  "Une écorce décollée, mais rien ne s'y cache plus.",
+  'Un fil de toile abandonné, sans araignée au bout.',
+  'Une odeur de sous-bois mouillé, sans indice visible.',
 ];
+
+export interface Weighted {
+  collectibleTypeId: string;
+  poidsLudique: number;
+}
+
+// Tire sans remise un sous-ensemble d'espèces pondéré par rareté : contrairement à
+// un simple échantillon aléatoire, une espèce très commune a bien plus de chances
+// d'apparaître dans la scène qu'une espèce exceptionnelle. Une scène ne garantit donc
+// plus de montrer toutes les espèces de la zone (sinon la fouille manuelle ignorerait
+// complètement la rareté, contrairement aux expéditions).
+export function pickWeightedSceneIds(
+  weights: Weighted[],
+  count: number,
+  rng: () => number = Math.random
+): string[] {
+  const pool = weights.filter((w) => w.poidsLudique > 0).map((w) => ({ ...w }));
+  const picked: string[] = [];
+  while (picked.length < count && pool.length > 0) {
+    const total = pool.reduce((sum, w) => sum + w.poidsLudique, 0);
+    let r = rng() * total;
+    let idx = 0;
+    while (idx < pool.length - 1 && r > pool[idx].poidsLudique) {
+      r -= pool[idx].poidsLudique;
+      idx++;
+    }
+    picked.push(pool[idx].collectibleTypeId);
+    pool.splice(idx, 1);
+  }
+  return picked;
+}
 
 const MIN_DISTANCE_PCT = 12;
 

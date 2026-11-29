@@ -8,33 +8,41 @@ export function sacocheCapacity(level: number): number {
   return 2 + level;
 }
 
+// Courbe d'évolution (2026-11-29) : les coûts d'amélioration croissent de façon
+// exponentielle (pas linéaire) pour qu'une seule vente d'objet rare ne permette
+// jamais d'enchaîner plusieurs paliers d'un coup — un palier reste abordable avec
+// un peu de jeu, le suivant demande déjà nettement plus. Revu après un retour de
+// test où vendre un objet "exceptionnel" finançait presque tout d'un coup.
 export function sacocheUpgradeCost(level: number): number {
-  return 50 * level;
+  return Math.round(40 * 1.8 ** (level - 1));
 }
 
 const JUMELLES_BOOST_PER_LEVEL = 0.5;
 
 export function jumellesUpgradeCost(level: number): number {
-  return 80 * (level + 1);
+  return Math.round(70 * 1.7 ** level);
 }
 
 export function assistantCost(ownedAssistants: number): number {
-  return 150 * (ownedAssistants + 1);
+  return Math.round(140 * 1.9 ** ownedAssistants);
 }
 
 export function maxConcurrentExpeditions(assistants: number): number {
   return 1 + assistants;
 }
 
-export const AUTO_SELL_UNLOCK_COST = 200;
+export const AUTO_SELL_UNLOCK_COST = 300;
 
+// Prix de vente par rareté : plafond resserré (le plus rare ne vaut plus qu'une
+// cinquantaine de fois le plus commun au lieu d'être livré en plus financer trois
+// paliers d'amélioration d'un coup) ; voir la courbe des coûts ci-dessus.
 const SELL_PRICE_BY_RARETE: Record<RareteNiveau, number> = {
-  tres_commun: 3,
-  commun: 5,
-  peu_commun: 10,
-  rare: 25,
-  tres_rare: 60,
-  exceptionnel: 150,
+  tres_commun: 2,
+  commun: 4,
+  peu_commun: 9,
+  rare: 20,
+  tres_rare: 45,
+  exceptionnel: 100,
 };
 
 export function duplicateSellPrice(rarete: RareteNiveau): number {

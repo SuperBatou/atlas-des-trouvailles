@@ -1,15 +1,32 @@
 <script lang="ts">
   import { game } from './gameState.svelte';
-  import { pilotCollectibles, collectibleById } from './content';
-  import { generateScene, type SceneSpot } from './manualSearch';
+  import { zoneById, collectiblesForZone, weightsWithCategoryForZone, collectibleById } from './content';
+  import { generateScene, pickWeightedSceneIds, type SceneSpot } from './manualSearch';
   import Icon from './Icon.svelte';
 
-  const CATEGORY_ICON = { feuille: 'leaf', plume: 'feather', insecte: 'bug' } as const;
-  const DECOY_COUNT = 2;
+  let { zoneId }: { zoneId: string } = $props();
 
-  let scene = $state<SceneSpot[]>(
-    generateScene(pilotCollectibles.map((c) => c.id), DECOY_COUNT)
-  );
+  const CATEGORY_ICON = { feuille: 'leaf', plume: 'feather', insecte: 'bug' } as const;
+  // Flaveur d'ambiance seulement (pas une donnée scientifique sur un microhabitat
+  // précis) : data/real/habitats.json est encore vide, voir GAME_DESIGN.md §3.
+  const ZONE_MICROHABITAT: Record<string, string> = {
+    'zone-foret-orient': 'Sous-bois',
+    'zone-montagne-de-reims': 'Clairière',
+    'zone-vosges-du-nord': 'Vieille souche moussue',
+  };
+  const SPOT_COUNT = 4;
+  const DECOY_COUNT = 3;
+
+  const zone = $derived(zoneById.get(zoneId));
+  const microhabitat = $derived(ZONE_MICROHABITAT[zoneId] ?? 'Sous-bois');
+
+  function buildScene(): SceneSpot[] {
+    const weights = weightsWithCategoryForZone(zoneId);
+    const ids = pickWeightedSceneIds(weights, Math.min(SPOT_COUNT, weights.length));
+    return generateScene(ids, DECOY_COUNT);
+  }
+
+  let scene = $state<SceneSpot[]>(buildScene());
   let foundIds = $state(new Set<string>());
   let message = $state('Observe attentivement la scène pour repérer les indices.');
   let lastKind = $state<'collectible' | 'decoy' | null>(null);
@@ -36,7 +53,7 @@
   }
 
   function newScene() {
-    scene = generateScene(pilotCollectibles.map((c) => c.id), DECOY_COUNT);
+    scene = buildScene();
     foundIds = new Set();
     message = 'Nouvelle scène : observe attentivement.';
     lastKind = null;
@@ -44,11 +61,15 @@
 </script>
 
 <section class="card">
-  <h2><Icon name="search" /> Recherche manuelle</h2>
-  <p class="muted">Sous-bois</p>
+  <h2><Icon name="search" /> Fouille à la main{zone ? ` — ${zone.nom}` : ''}</h2>
+  <p class="muted">{microhabitat}</p>
   <p class="message" class:is-decoy={lastKind === 'decoy'}>{message}</p>
 
   <div class="scene">
+    <div class="clump clump-1" aria-hidden="true"></div>
+    <div class="clump clump-2" aria-hidden="true"></div>
+    <div class="clump clump-3" aria-hidden="true"></div>
+    <div class="clump clump-4" aria-hidden="true"></div>
     <div class="scene-vignette"></div>
     {#each scene as spot (spot.id)}
       {@const found = foundIds.has(spot.id)}
@@ -72,9 +93,10 @@
     {/each}
   </div>
 
-  {#if allCollectiblesFound}
-    <button onclick={newScene}><Icon name="sparkle" size={16} /> Explorer une nouvelle scène</button>
-  {/if}
+  <button class:secondary={!allCollectiblesFound} onclick={newScene}>
+    <Icon name="sparkle" size={16} />
+    {allCollectiblesFound ? 'Explorer une nouvelle scène' : 'Chercher ailleurs'}
+  </button>
 </section>
 
 <style>
@@ -93,15 +115,11 @@
     height: 340px;
     margin: 12px 0;
     border-radius: var(--radius-md);
-    border: 1px solid var(--papier-fonce);
+    border: 3px solid var(--texte);
     overflow: hidden;
     background:
-      radial-gradient(circle at 18% 26%, rgba(90, 122, 82, 0.55) 0, rgba(90, 122, 82, 0.55) 60px, transparent 62px),
-      radial-gradient(circle at 74% 64%, rgba(74, 107, 68, 0.5) 0, rgba(74, 107, 68, 0.5) 92px, transparent 94px),
-      radial-gradient(circle at 46% 84%, rgba(107, 138, 79, 0.5) 0, rgba(107, 138, 79, 0.5) 44px, transparent 46px),
-      radial-gradient(circle at 88% 15%, rgba(217, 164, 65, 0.25) 0, transparent 35%),
-      linear-gradient(180deg, #e9dfc2 0%, #cdbf99 100%);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+      radial-gradient(circle, rgba(90, 65, 40, 0.1) 1.5px, transparent 1.6px) 0 0 / 16px 16px,
+      #cdbf99;
   }
 
   .scene-vignette {
@@ -111,7 +129,48 @@
     box-shadow: inset 0 0 50px rgba(42, 36, 28, 0.25);
   }
 
-  .spot {
+  /* Touffes de végétation : formes pleines et bordées, comme les autres objets
+     du jeu (bacs, badges), plutôt que des dégradés flous façon web. */
+  .clump {
+    position: absolute;
+    border-radius: 50%;
+    border: 3px solid var(--vert-foret-dark);
+    box-shadow: 4px 5px 0 rgba(42, 36, 28, 0.25);
+    pointer-events: none;
+  }
+  .clump-1 {
+    width: 130px;
+    height: 130px;
+    left: -2%;
+    top: 6%;
+    background: var(--vert-tendre-dark);
+  }
+  .clump-2 {
+    width: 100px;
+    height: 100px;
+    right: 2%;
+    top: 36%;
+    background: var(--vert-foret);
+  }
+  .clump-3 {
+    width: 72px;
+    height: 72px;
+    left: 40%;
+    bottom: -6%;
+    background: var(--vert-tendre);
+  }
+  .clump-4 {
+    width: 160px;
+    height: 160px;
+    right: 6%;
+    bottom: -14%;
+    background: var(--vert-tendre-dark);
+  }
+
+  .spot,
+  .spot:hover,
+  .spot:focus-visible,
+  .spot:active {
     position: absolute;
     transform: translate(-50%, -50%);
     width: 38px;
@@ -126,12 +185,16 @@
     justify-content: center;
     box-shadow: none;
   }
-  .spot:hover:not(.found) {
+  .spot:hover:not(.found),
+  .spot:focus-visible:not(.found) {
     background: rgba(255, 255, 255, 0.55);
     transform: translate(-50%, -50%) scale(1.08);
   }
 
-  .spot.found {
+  .spot.found,
+  .spot.found:hover,
+  .spot.found:focus-visible,
+  .spot.found:active {
     background: var(--papier-blanc);
     border-style: solid;
     border-color: var(--papier-fonce);

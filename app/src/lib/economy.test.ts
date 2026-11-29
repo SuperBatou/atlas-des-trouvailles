@@ -45,9 +45,28 @@ describe('économie de la sacoche', () => {
     expect(sacocheCapacity(2)).toBe(4);
   });
 
-  it("le coût d'amélioration croît avec le niveau", () => {
-    expect(sacocheUpgradeCost(1)).toBe(50);
-    expect(sacocheUpgradeCost(2)).toBe(100);
+  it("le coût d'amélioration croît avec le niveau, de façon exponentielle (pas linéaire)", () => {
+    expect(sacocheUpgradeCost(1)).toBeLessThan(sacocheUpgradeCost(2));
+    // croissance exponentielle : l'écart entre deux paliers s'élargit à mesure
+    // qu'on monte, contrairement à une simple progression linéaire (+cost fixe).
+    const gap1 = sacocheUpgradeCost(2) - sacocheUpgradeCost(1);
+    const gap2 = sacocheUpgradeCost(4) - sacocheUpgradeCost(3);
+    expect(gap2).toBeGreaterThan(gap1);
+  });
+
+  it("une seule vente d'objet exceptionnel ne doit pas financer plusieurs paliers de sacoche d'un coup", () => {
+    // Retour de test (2026-11-29) : vendre un objet "exceptionnel" permettait
+    // d'enchaîner plusieurs améliorations d'affilée. Simule un achat glouton
+    // (on achète tant qu'on peut) à partir du seul argent de cette vente.
+    let money = duplicateSellPrice('exceptionnel');
+    let level = 1;
+    let purchases = 0;
+    while (money >= sacocheUpgradeCost(level)) {
+      money -= sacocheUpgradeCost(level);
+      level += 1;
+      purchases += 1;
+    }
+    expect(purchases).toBeLessThanOrEqual(1);
   });
 });
 

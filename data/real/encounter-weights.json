@@ -86,5 +86,61 @@
     "poidsLudique": 5,
     "rareteAffichee": "tres_rare",
     "notes": "Poids provisoire, non calibré par simulation. Seulement 82 occurrences GBIF sur la période couverte : le flambé est inféodé aux pelouses calcaires thermophiles, un habitat restreint au sein du massif."
+  },
+  {
+    "id": "ew-pinus-sylvestris-vosges-du-nord",
+    "occurrenceEstimateId": "occ-pinus-sylvestris-vosges-du-nord",
+    "collectibleTypeId": "feuille-pin-sylvestre",
+    "poidsLudique": 30,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire, non calibré par simulation. 662 occurrences GBIF (1950-2026) : essence caractéristique des forêts de grès des Vosges du Nord, mais moins signalée ici que le chêne sessile (1015 occurrences) : classé 'commun' plutôt que 'très commun'."
+  },
+  {
+    "id": "ew-quercus-petraea-vosges-du-nord",
+    "occurrenceEstimateId": "occ-quercus-petraea-vosges-du-nord",
+    "collectibleTypeId": "feuille-chene-sessile",
+    "poidsLudique": 50,
+    "rareteAffichee": "tres_commun",
+    "notes": "Poids provisoire, non calibré par simulation. 1015 occurrences GBIF (1975-2025) : essence dominante des forêts de ce massif avec le pin sylvestre."
+  },
+  {
+    "id": "ew-dendrocopos-major-vosges-du-nord",
+    "occurrenceEstimateId": "occ-dendrocopos-major-vosges-du-nord",
+    "collectibleTypeId": "plume-pic-epeiche",
+    "poidsLudique": 50,
+    "rareteAffichee": "tres_commun",
+    "notes": "Poids provisoire, non calibré par simulation. 727 occurrences GBIF : le pic épeiche est documenté comme le pic le plus commun et le plus répandu de France, cohérent avec ce volume de signalements."
+  },
+  {
+    "id": "ew-troglodytes-troglodytes-vosges-du-nord",
+    "occurrenceEstimateId": "occ-troglodytes-troglodytes-vosges-du-nord",
+    "collectibleTypeId": "plume-troglodyte-mignon",
+    "poidsLudique": 30,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire, non calibré par simulation. 386 occurrences GBIF : passereau commun du sous-bois mais plus petit et plus discret (surtout détecté au chant) qu'un pic, donc moins signalé : classé 'commun' plutôt que 'très commun'."
+  },
+  {
+    "id": "ew-ciconia-nigra-vosges-du-nord",
+    "occurrenceEstimateId": "occ-ciconia-nigra-vosges-du-nord",
+    "collectibleTypeId": "plume-cigogne-noire",
+    "poidsLudique": 2,
+    "rareteAffichee": "exceptionnel",
+    "notes": "Poids provisoire, non calibré par simulation. Seulement 6 occurrences GBIF sur toute la période (dont une sans année renseignée) : la cigogne noire est une nicheuse forestière rare et discrète, protégée, présente en très petit nombre de couples dans le Grand Est — la trouvaille la plus rare de la zone."
+  },
+  {
+    "id": "ew-lucanus-cervus-vosges-du-nord",
+    "occurrenceEstimateId": "occ-lucanus-cervus-vosges-du-nord",
+    "collectibleTypeId": "insecte-lucane-cerf-volant",
+    "poidsLudique": 5,
+    "rareteAffichee": "tres_rare",
+    "notes": "Poids provisoire, non calibré par simulation. 82 occurrences GBIF : coléoptère protégé (annexe II directive Habitats) inféodé aux vieux bois morts de feuillus, un microhabitat restreint — même ordre de grandeur de signalements que le flambé à Montagne de Reims, classé de la même façon."
+  },
+  {
+    "id": "ew-gonepteryx-rhamni-vosges-du-nord",
+    "occurrenceEstimateId": "occ-gonepteryx-rhamni-vosges-du-nord",
+    "collectibleTypeId": "insecte-citron",
+    "poidsLudique": 18,
+    "rareteAffichee": "peu_commun",
+    "notes": "Poids provisoire, non calibré par simulation. 104 occurrences GBIF : papillon largement répandu mais, comme ailleurs dans cette base, nettement moins signalé que les oiseaux (biais d'effort d'observation documenté, pas extrapolé en fréquence)."
   }
 ]

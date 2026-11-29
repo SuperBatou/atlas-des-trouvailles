@@ -26,6 +26,10 @@
     return `${minutes}:${seconds.toString().padStart(2, '0')}`;
   }
 
+  function progressPct(expedition: (typeof game.expeditions)[number]): number {
+    return Math.min(100, 100 - (game.expeditionRemainingMs(expedition) / expedition.durationMs) * 100);
+  }
+
   function startReveal(expeditionId: string) {
     game.claimExpedition(expeditionId);
     showBoosterModal = true;
@@ -58,30 +62,39 @@
   </section>
 
   {#each zoneExpeditions as expedition (expedition.id)}
-    <section class="card">
+    <section class="expedition-status" class:ready={game.isExpeditionReady(expedition)}>
       {#if game.isExpeditionReady(expedition)}
-        <p class="row-wrap"><Icon name="sparkle" /> La sacoche est prête !</p>
-        <button onclick={() => startReveal(expedition.id)}>Ouvrir la sacoche</button>
+        <span class="status-icon"><Icon name="sparkle" size={26} /></span>
+        <div class="status-body">
+          <strong>La sacoche est prête !</strong>
+          <button onclick={() => startReveal(expedition.id)}>Ouvrir la sacoche</button>
+        </div>
       {:else}
-        <p class="muted row-wrap">
-          <Icon name="map" size={16} /> Expédition en cours… retour dans
-          <strong class="timer">{formatRemaining(game.expeditionRemainingMs(expedition))}</strong>
-        </p>
+        <span class="status-icon"><Icon name="binoculars" size={26} /></span>
+        <div class="status-body">
+          <strong>Expédition en cours…</strong>
+          <p class="muted">
+            Retour dans <span class="timer">{formatRemaining(game.expeditionRemainingMs(expedition))}</span>
+          </p>
+          <div class="progress-bar"><div class="progress-fill" style={`width:${progressPct(expedition)}%`}></div></div>
+        </div>
       {/if}
     </section>
   {/each}
 
-  {#if game.expeditions.length < game.maxConcurrentExpeditions}
-    <button onclick={() => game.startExpedition(zoneId)}>
-      <Icon name="map" size={16} />
-      Lancer une expédition ({game.capacity} trouvailles)
-    </button>
-  {:else}
-    <p class="muted">
-      Toutes les expéditions sont occupées ({game.expeditions.length}/{game.maxConcurrentExpeditions}).
-      Embauche un assistant (Boutique) pour en lancer plus à la fois.
-    </p>
-  {/if}
+  <section class="launch-panel">
+    {#if game.expeditions.length < game.maxConcurrentExpeditions}
+      <button onclick={() => game.startExpedition(zoneId)}>
+        <Icon name="map" size={16} />
+        Lancer une expédition ({game.capacity} trouvailles)
+      </button>
+    {:else}
+      <p class="muted">
+        Toutes les expéditions sont occupées ({game.expeditions.length}/{game.maxConcurrentExpeditions}).
+        Embauche un assistant (Boutique) pour en lancer plus à la fois.
+      </p>
+    {/if}
+  </section>
 
   {#if showBoosterModal}
     <BoosterModal onClose={closeBooster} {zoneId} />
@@ -98,5 +111,76 @@
   .timer {
     color: var(--terre-cuite-dark);
     font-variant-numeric: tabular-nums;
+  }
+
+  .expedition-status {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--papier-blanc);
+    border: 3px solid var(--bleu-dark);
+    border-radius: var(--radius-lg);
+    box-shadow: 5px 5px 0 var(--bleu-dark);
+    padding: 16px 20px;
+    margin-bottom: 18px;
+  }
+  .expedition-status.ready {
+    border-color: var(--ambre-dark);
+    box-shadow: 5px 5px 0 var(--ambre-dark);
+  }
+
+  .status-icon {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--bleu-dark);
+    color: white;
+  }
+  .expedition-status.ready .status-icon {
+    background: var(--ambre-dark);
+  }
+
+  .status-body {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .status-body strong {
+    display: block;
+    font-family: var(--police-titre);
+    font-size: 1.05rem;
+    margin-bottom: 2px;
+  }
+  .status-body .muted {
+    margin-bottom: 8px;
+  }
+  .status-body button {
+    margin-top: 2px;
+  }
+
+  .progress-bar {
+    width: 100%;
+    max-width: 320px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--papier-fonce);
+    overflow: hidden;
+    border: 1px solid rgba(var(--ombre-teinte), 0.2);
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--bleu);
+    border-radius: 999px;
+  }
+
+  .launch-panel {
+    border: 3px dashed var(--terre-cuite);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    text-align: center;
+    margin-bottom: 18px;
   }
 </style>
