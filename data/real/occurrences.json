@@ -25,5 +25,77 @@
     "sourceId": "pnr-fo-obs-coccinella-septempunctata",
     "dateEstimation": "2026-11-28",
     "indiceSignalement": { "nombreObservations": 20, "nombreCommunes": 10, "premiereAnnee": 2019, "derniereAnnee": 2025 }
+  },
+  {
+    "id": "occ-fagus-sylvatica-foret-orient",
+    "taxonId": "fagus-sylvatica",
+    "zoneId": "zone-foret-orient",
+    "statut": "non_estime",
+    "sourceId": "pnr-fo-obs-fagus-sylvatica",
+    "dateEstimation": "2026-11-29",
+    "indiceSignalement": { "nombreObservations": 119, "nombreCommunes": 17, "premiereAnnee": 2006, "derniereAnnee": 2026 }
+  },
+  {
+    "id": "occ-cyanistes-caeruleus-foret-orient",
+    "taxonId": "cyanistes-caeruleus",
+    "zoneId": "zone-foret-orient",
+    "statut": "non_estime",
+    "sourceId": "pnr-fo-obs-cyanistes-caeruleus",
+    "dateEstimation": "2026-11-29",
+    "indiceSignalement": { "nombreObservations": 1833, "nombreCommunes": 46, "premiereAnnee": 2000, "derniereAnnee": 2026 }
+  },
+  {
+    "id": "occ-grus-grus-foret-orient",
+    "taxonId": "grus-grus",
+    "zoneId": "zone-foret-orient",
+    "statut": "non_estime",
+    "sourceId": "pnr-fo-obs-grus-grus",
+    "dateEstimation": "2026-11-29",
+    "indiceSignalement": { "nombreObservations": 877, "nombreCommunes": 31, "premiereAnnee": 1991, "derniereAnnee": 2026 }
+  },
+  {
+    "id": "occ-aglais-io-foret-orient",
+    "taxonId": "aglais-io",
+    "zoneId": "zone-foret-orient",
+    "statut": "non_estime",
+    "sourceId": "pnr-fo-obs-aglais-io",
+    "dateEstimation": "2026-11-29",
+    "indiceSignalement": { "nombreObservations": 124, "nombreCommunes": 25, "premiereAnnee": 2010, "derniereAnnee": 2026 }
+  },
+  {
+    "id": "occ-saturnia-pavonia-foret-orient",
+    "taxonId": "saturnia-pavonia",
+    "zoneId": "zone-foret-orient",
+    "statut": "non_estime",
+    "sourceId": "pnr-fo-obs-saturnia-pavonia",
+    "dateEstimation": "2026-11-29",
+    "indiceSignalement": { "nombreObservations": 2, "nombreCommunes": 2, "premiereAnnee": 2021, "derniereAnnee": 2022 }
+  },
+  {
+    "id": "occ-fagus-sylvatica-montagne-de-reims",
+    "taxonId": "fagus-sylvatica",
+    "zoneId": "zone-montagne-de-reims",
+    "statut": "non_estime",
+    "sourceId": "gbif-occ-fagus-sylvatica-mdr",
+    "dateEstimation": "2026-11-29",
+    "indiceSignalement": { "nombreObservations": 984, "premiereAnnee": 1961, "derniereAnnee": 2026 }
+  },
+  {
+    "id": "occ-dryocopus-martius-montagne-de-reims",
+    "taxonId": "dryocopus-martius",
+    "zoneId": "zone-montagne-de-reims",
+    "statut": "non_estime",
+    "sourceId": "gbif-occ-dryocopus-martius-mdr",
+    "dateEstimation": "2026-11-29",
+    "indiceSignalement": { "nombreObservations": 204, "premiereAnnee": 1978, "derniereAnnee": 2024 }
+  },
+  {
+    "id": "occ-iphiclides-podalirius-montagne-de-reims",
+    "taxonId": "iphiclides-podalirius",
+    "zoneId": "zone-montagne-de-reims",
+    "statut": "non_estime",
+    "sourceId": "gbif-occ-iphiclides-podalirius-mdr",
+    "dateEstimation": "2026-11-29",
+    "indiceSignalement": { "nombreObservations": 82, "premiereAnnee": 2010, "derniereAnnee": 2026 }
   }
 ]

@@ -73,7 +73,7 @@
         <button class="ghost" onclick={() => (selectedZoneId = null)}>
           <Icon name="arrow-left" size={16} /> Retour à la carte
         </button>
-        <ExpeditionZone />
+        <ExpeditionZone zoneId={selectedZoneId} />
       {:else}
         <CarteFrance onSelectZone={(id) => (selectedZoneId = id)} />
       {/if}

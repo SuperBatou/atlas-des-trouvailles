@@ -1,4 +1,4 @@
-import { pilotZone, pilotWeights, pilotWeightsWithCategory, collectibleById, rareteOf } from './content';
+import { pilotZone, zoneById, weightsWithCategoryForZone, collectibleById, rareteOf } from './content';
 import {
   EXPEDITION_DURATION_MS,
   sacocheCapacity,
@@ -168,7 +168,7 @@ export class GameState {
     return Math.max(0, expedition.startedAt + expedition.durationMs - this.now);
   }
 
-  startExpedition() {
+  startExpedition(zoneId: string = pilotZone.id) {
     if (this.expeditions.length >= this.maxConcurrentExpeditions) return;
     this.expeditions = [
       ...this.expeditions,
@@ -177,9 +177,10 @@ export class GameState {
         startedAt: Date.now(),
         durationMs: EXPEDITION_DURATION_MS,
         capacity: this.capacity,
+        zoneId,
       },
     ];
-    this.log = [`Expédition lancée vers ${pilotZone.nom}.`, ...this.log].slice(0, 20);
+    this.log = [`Expédition lancée vers ${zoneById.get(zoneId)?.nom ?? zoneId}.`, ...this.log].slice(0, 20);
     this.save();
   }
 
@@ -187,9 +188,10 @@ export class GameState {
     if (this.pendingReveal) return;
     const expedition = this.expeditions.find((e) => e.id === expeditionId);
     if (!expedition || !this.isExpeditionReady(expedition)) return;
-    const weights = applyDetectionBoosts(pilotWeightsWithCategory, this.upgrades.jumellesLevel);
+    const zoneId = expedition.zoneId ?? pilotZone.id;
+    const weights = applyDetectionBoosts(weightsWithCategoryForZone(zoneId), this.upgrades.jumellesLevel);
     const draws = weightedDraw(weights, expedition.capacity);
-    const sorted = sortByRarityAscending(draws, (collectibleId) => rareteOf(collectibleId));
+    const sorted = sortByRarityAscending(draws, (collectibleId) => rareteOf(collectibleId, zoneId));
     // Ordre façon booster : du plus commun au plus rare, la rareté la plus haute
     // arrive donc en dernier à la révélation.
     this.pendingReveal = sorted.map((collectibleId) => ({
@@ -226,8 +228,7 @@ export class GameState {
   }
 
   private creditSale(collectibleId: string, logVerb: string) {
-    const weight = pilotWeights.find((w) => w.collectibleTypeId === collectibleId);
-    const price = duplicateSellPrice(weight?.rareteAffichee ?? 'commun');
+    const price = duplicateSellPrice(rareteOf(collectibleId));
     this.money += price;
     this.log = [
       `${logVerb} : ${collectibleById.get(collectibleId)?.nomAffiche} (+${price}).`,

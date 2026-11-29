@@ -3,3 +3,8 @@ dist/
 .vite/
 *.local
 .DS_Store
+
+# Fabrique d'illustrations (ASSET_PIPELINE.md §10) : originaux et preuves de
+# provenance brutes, jamais versionnés. Seuls data/assets/{manifest,credits}.json
+# et app/src/assets/specimens/ (fichiers finaux approuvés) sont commités.
+data/assets-work/

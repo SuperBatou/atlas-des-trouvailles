@@ -22,5 +22,61 @@
     "classification": "Insecta > Coleoptera > Coccinellidae > Coccinella",
     "codeTaxref": null,
     "sourceId": "pnr-fo-obs-coccinella-septempunctata"
+  },
+  {
+    "id": "fagus-sylvatica",
+    "nomScientifique": "Fagus sylvatica L., 1753",
+    "nomFrancais": "Hêtre des forêts",
+    "classification": "Equisetopsida > Fagales > Fagaceae > Fagus",
+    "codeTaxref": null,
+    "sourceId": "pnr-fo-obs-fagus-sylvatica"
+  },
+  {
+    "id": "cyanistes-caeruleus",
+    "nomScientifique": "Cyanistes caeruleus (Linnaeus, 1758)",
+    "nomFrancais": "Mésange bleue",
+    "classification": "Aves > Passeriformes > Paridae > Cyanistes",
+    "codeTaxref": null,
+    "sourceId": "pnr-fo-obs-cyanistes-caeruleus"
+  },
+  {
+    "id": "grus-grus",
+    "nomScientifique": "Grus grus (Linnaeus, 1758)",
+    "nomFrancais": "Grue cendrée",
+    "classification": "Aves > Gruiformes > Gruidae > Grus",
+    "codeTaxref": null,
+    "sourceId": "pnr-fo-obs-grus-grus"
+  },
+  {
+    "id": "aglais-io",
+    "nomScientifique": "Aglais io (Linnaeus, 1758)",
+    "nomFrancais": "Paon-du-jour",
+    "classification": "Insecta > Lepidoptera > Nymphalidae > Aglais",
+    "codeTaxref": null,
+    "sourceId": "pnr-fo-obs-aglais-io"
+  },
+  {
+    "id": "saturnia-pavonia",
+    "nomScientifique": "Saturnia pavonia (Linnaeus, 1758)",
+    "nomFrancais": "Petit Paon de Nuit",
+    "classification": "Insecta > Lepidoptera > Saturniidae > Saturnia",
+    "codeTaxref": null,
+    "sourceId": "pnr-fo-obs-saturnia-pavonia"
+  },
+  {
+    "id": "dryocopus-martius",
+    "nomScientifique": "Dryocopus martius (Linnaeus, 1758)",
+    "nomFrancais": "Pic noir",
+    "classification": "Aves > Piciformes > Picidae > Dryocopus",
+    "codeTaxref": null,
+    "sourceId": "gbif-occ-dryocopus-martius-mdr"
+  },
+  {
+    "id": "iphiclides-podalirius",
+    "nomScientifique": "Iphiclides podalirius (Linnaeus, 1758)",
+    "nomFrancais": "Flambé",
+    "classification": "Insecta > Lepidoptera > Papilionidae > Iphiclides",
+    "codeTaxref": null,
+    "sourceId": "gbif-occ-iphiclides-podalirius-mdr"
   }
 ]

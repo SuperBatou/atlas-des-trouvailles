@@ -1,5 +1,12 @@
 [
   { "id": "feuille-chene-pedoncule", "taxonId": "quercus-robur", "categorie": "feuille", "nomAffiche": "Feuille de chêne pédonculé" },
   { "id": "plume-merle-noir", "taxonId": "turdus-merula", "categorie": "plume", "nomAffiche": "Plume de merle noir" },
-  { "id": "insecte-coccinelle-7-points", "taxonId": "coccinella-septempunctata", "categorie": "insecte", "nomAffiche": "Coccinelle à 7 points" }
+  { "id": "insecte-coccinelle-7-points", "taxonId": "coccinella-septempunctata", "categorie": "insecte", "nomAffiche": "Coccinelle à 7 points" },
+  { "id": "feuille-hetre-des-forets", "taxonId": "fagus-sylvatica", "categorie": "feuille", "nomAffiche": "Feuille de hêtre" },
+  { "id": "plume-mesange-bleue", "taxonId": "cyanistes-caeruleus", "categorie": "plume", "nomAffiche": "Plume de mésange bleue" },
+  { "id": "plume-grue-cendree", "taxonId": "grus-grus", "categorie": "plume", "nomAffiche": "Plume de grue cendrée" },
+  { "id": "insecte-paon-du-jour", "taxonId": "aglais-io", "categorie": "insecte", "nomAffiche": "Paon-du-jour" },
+  { "id": "insecte-petit-paon-de-nuit", "taxonId": "saturnia-pavonia", "categorie": "insecte", "nomAffiche": "Petit paon de nuit" },
+  { "id": "plume-pic-noir", "taxonId": "dryocopus-martius", "categorie": "plume", "nomAffiche": "Plume de pic noir" },
+  { "id": "insecte-flambe", "taxonId": "iphiclides-podalirius", "categorie": "insecte", "nomAffiche": "Flambé" }
 ]

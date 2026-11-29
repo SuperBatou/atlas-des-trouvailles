@@ -2,15 +2,18 @@
   import { onMount, onDestroy } from 'svelte';
   import 'leaflet/dist/leaflet.css';
   import Icon, { GAME_ICON_PATHS } from './Icon.svelte';
+  import { activeZoneIds } from './content';
 
   // Coordonnées approximatives (siège ou centre de la commune du Parc), pas des
-  // périmètres officiels vérifiés — voir data/AUDIT_SOURCES.md. Seule la Forêt
-  // d'Orient a des espèces réellement sourcées pour l'instant.
-  const ZONES = [
-    { id: 'zone-foret-orient', nom: "Forêt d'Orient", lat: 48.2739, lng: 4.3703, active: true },
-    { id: 'zone-montagne-de-reims', nom: 'Montagne de Reims', lat: 49.072, lng: 3.97, active: false },
-    { id: 'zone-vosges-du-nord', nom: 'Vosges du Nord', lat: 48.8606, lng: 7.32, active: false },
+  // périmètres officiels vérifiés — voir data/AUDIT_SOURCES.md. "active" dérive de
+  // data/real/occurrences.json (activeZoneIds) : une zone devient cliquable dès
+  // qu'au moins une espèce y est réellement sourcée, sans toucher à ce fichier.
+  const ZONE_PINS = [
+    { id: 'zone-foret-orient', nom: "Forêt d'Orient", lat: 48.2739, lng: 4.3703 },
+    { id: 'zone-montagne-de-reims', nom: 'Montagne de Reims', lat: 49.072, lng: 3.97 },
+    { id: 'zone-vosges-du-nord', nom: 'Vosges du Nord', lat: 48.8606, lng: 7.32 },
   ] as const;
+  const ZONES = ZONE_PINS.map((z) => ({ ...z, active: activeZoneIds.has(z.id) }));
 
   let { onSelectZone }: { onSelectZone: (zoneId: string) => void } = $props();
 
@@ -71,7 +74,7 @@
   </div>
   <p class="muted">
     Carte réelle (OpenStreetMap) — repères approximatifs, périmètres officiels non encore
-    vérifiés. Seule la Forêt d'Orient a des espèces sourcées pour l'instant.
+    vérifiés. Seules les zones en couleur ont des espèces réellement sourcées pour l'instant.
   </p>
 
   <div class="map-container" bind:this={mapContainer}></div>

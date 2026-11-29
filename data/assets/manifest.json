@@ -1,0 +1,35 @@
+[
+  {
+    "id": "quercus-robur--feuille--rameau--complete",
+    "taxonId": "quercus-robur",
+    "categorie": "feuille",
+    "variante": "rameau",
+    "vue": "complete",
+    "sourceKind": "historical_illustration",
+    "fichier": "quercus-robur--feuille--rameau--complete.png",
+    "creditId": "quercus-robur--feuille--rameau--complete",
+    "statut": "approved"
+  },
+  {
+    "id": "coccinella-septempunctata--insecte--adulte--dorsale",
+    "taxonId": "coccinella-septempunctata",
+    "categorie": "insecte",
+    "variante": "adulte",
+    "vue": "dorsale",
+    "sourceKind": "historical_illustration",
+    "fichier": "coccinella-septempunctata--insecte--adulte--dorsale.png",
+    "creditId": "coccinella-septempunctata--insecte--adulte--dorsale",
+    "statut": "approved"
+  },
+  {
+    "id": "turdus-merula--plume--aile--detail",
+    "taxonId": "turdus-merula",
+    "categorie": "plume",
+    "variante": "aile",
+    "vue": "detail",
+    "sourceKind": "scientific_photo",
+    "fichier": "turdus-merula--plume--aile--detail.jpg",
+    "creditId": "turdus-merula--plume--aile--detail",
+    "statut": "approved"
+  }
+]

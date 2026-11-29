@@ -26,5 +26,68 @@
     "url": "https://biodiversite.pnr-foret-orient.fr/espece/11165",
     "licence": "Réutilisation des informations publiques (CRPA art. L321-1 et s.) avec citation de la source et de la date de mise à jour.",
     "dateConsultation": "2026-11-28"
+  },
+  {
+    "id": "pnr-fo-obs-fagus-sylvatica",
+    "nom": "Fiche espèce — Hêtre des forêts (Observatoire de la Biodiversité PNR Forêt d'Orient)",
+    "url": "https://biodiversite.pnr-foret-orient.fr/espece/97947",
+    "licence": "Réutilisation des informations publiques (CRPA art. L321-1 et s.) avec citation de la source et de la date de mise à jour.",
+    "dateConsultation": "2026-11-29"
+  },
+  {
+    "id": "pnr-fo-obs-cyanistes-caeruleus",
+    "nom": "Fiche espèce — Mésange bleue (Observatoire de la Biodiversité PNR Forêt d'Orient)",
+    "url": "https://biodiversite.pnr-foret-orient.fr/espece/534742",
+    "licence": "Réutilisation des informations publiques (CRPA art. L321-1 et s.) avec citation de la source et de la date de mise à jour.",
+    "dateConsultation": "2026-11-29"
+  },
+  {
+    "id": "pnr-fo-obs-grus-grus",
+    "nom": "Fiche espèce — Grue cendrée (Observatoire de la Biodiversité PNR Forêt d'Orient)",
+    "url": "https://biodiversite.pnr-foret-orient.fr/espece/3076",
+    "licence": "Réutilisation des informations publiques (CRPA art. L321-1 et s.) avec citation de la source et de la date de mise à jour.",
+    "dateConsultation": "2026-11-29"
+  },
+  {
+    "id": "pnr-fo-obs-aglais-io",
+    "nom": "Fiche espèce — Paon-du-jour (Observatoire de la Biodiversité PNR Forêt d'Orient)",
+    "url": "https://biodiversite.pnr-foret-orient.fr/espece/608364",
+    "licence": "Réutilisation des informations publiques (CRPA art. L321-1 et s.) avec citation de la source et de la date de mise à jour.",
+    "dateConsultation": "2026-11-29"
+  },
+  {
+    "id": "pnr-fo-obs-saturnia-pavonia",
+    "nom": "Fiche espèce — Petit Paon de Nuit (Observatoire de la Biodiversité PNR Forêt d'Orient)",
+    "url": "https://biodiversite.pnr-foret-orient.fr/espece/248375",
+    "licence": "Réutilisation des informations publiques (CRPA art. L321-1 et s.) avec citation de la source et de la date de mise à jour.",
+    "dateConsultation": "2026-11-29"
+  },
+  {
+    "id": "pnr-mr-parc",
+    "nom": "Site institutionnel du Parc naturel régional de la Montagne de Reims",
+    "url": "https://www.parc-montagnedereims.fr/",
+    "licence": "Site institutionnel public ; aucun atlas espèce interrogeable identifié au moment de l'audit (voir data/AUDIT_SOURCES.md). Zone référencée ici pour son identité/type seulement, pas pour un comptage d'espèces.",
+    "dateConsultation": "2026-11-29"
+  },
+  {
+    "id": "gbif-occ-fagus-sylvatica-mdr",
+    "nom": "GBIF — recherche d'occurrences, Fagus sylvatica, rayon 15 km autour de Pourcy",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Fagus%20sylvatica&geoDistance=49.072,3.970,15km",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre du massif, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-11-29"
+  },
+  {
+    "id": "gbif-occ-dryocopus-martius-mdr",
+    "nom": "GBIF — recherche d'occurrences, Dryocopus martius, rayon 15 km autour de Pourcy",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Dryocopus%20martius&geoDistance=49.072,3.970,15km",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre du massif, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-11-29"
+  },
+  {
+    "id": "gbif-occ-iphiclides-podalirius-mdr",
+    "nom": "GBIF — recherche d'occurrences, Iphiclides podalirius, rayon 15 km autour de Pourcy",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Iphiclides%20podalirius&geoDistance=49.072,3.970,15km",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre du massif, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-11-29"
   }
 ]

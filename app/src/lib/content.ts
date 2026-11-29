@@ -24,11 +24,13 @@ export const sources = sourcesJson as Source[];
 export const taxonById = new Map(taxons.map((t) => [t.id, t]));
 export const collectibleById = new Map(collectibles.map((c) => [c.id, c]));
 export const sourceById = new Map(sources.map((s) => [s.id, s]));
+export const zoneById = new Map(zones.map((z) => [z.id, z]));
 export const occurrenceByTaxonAndZone = new Map(
   occurrences.map((o) => [`${o.taxonId}:${o.zoneId}`, o])
 );
 
-// P0 n'a qu'une seule zone réelle sourcée ; le prototype P1 s'y limite.
+// Historique P0/P1 (une seule zone sourcée) : conservés pour les vues globales
+// (Collection, Encyclopédie) qui agrègent volontairement toutes les zones.
 export const pilotZone = zones[0];
 export const pilotCollectibles = collectibles;
 export const pilotWeights = encounterWeights.filter((w) =>
@@ -42,8 +44,44 @@ export const pilotWeightsWithCategory = pilotWeights.map((w) => ({
   categorie: collectibleById.get(w.collectibleTypeId)?.categorie,
 }));
 
-export function rareteOf(collectibleId: string): RareteNiveau {
-  return pilotWeights.find((w) => w.collectibleTypeId === collectibleId)?.rareteAffichee ?? 'commun';
+// Zones ayant au moins une espèce réellement sourcée : les seules sélectionnables
+// sur la carte (une espèce comme le hêtre peut exister dans plusieurs zones à la fois).
+export const activeZoneIds = new Set(occurrences.map((o) => o.zoneId));
+
+export function collectiblesForZone(zoneId: string): CollectibleType[] {
+  return collectibles.filter((c) =>
+    occurrences.some((o) => o.taxonId === c.taxonId && o.zoneId === zoneId)
+  );
+}
+
+export function weightsForZone(zoneId: string): EncounterWeight[] {
+  const occIds = new Set(occurrences.filter((o) => o.zoneId === zoneId).map((o) => o.id));
+  return encounterWeights.filter((w) => occIds.has(w.occurrenceEstimateId));
+}
+
+export function weightsWithCategoryForZone(zoneId: string) {
+  return weightsForZone(zoneId).map((w) => ({
+    collectibleTypeId: w.collectibleTypeId,
+    poidsLudique: w.poidsLudique,
+    categorie: collectibleById.get(w.collectibleTypeId)?.categorie,
+  }));
+}
+
+// Une espèce présente dans plusieurs zones (ex. le hêtre) peut avoir plusieurs
+// fiches d'occurrence/poids : sans zoneId, on retombe sur la première trouvée
+// (limite connue, à lever quand les trouvailles mémoriseront leur zone d'origine).
+export function occurrenceOf(taxonId: string, zoneId?: string): OccurrenceEstimate | undefined {
+  if (zoneId) return occurrenceByTaxonAndZone.get(`${taxonId}:${zoneId}`);
+  return occurrences.find((o) => o.taxonId === taxonId);
+}
+
+export function rareteOf(collectibleId: string, zoneId?: string): RareteNiveau {
+  const pool = zoneId ? weightsForZone(zoneId) : encounterWeights;
+  return (
+    pool.find((w) => w.collectibleTypeId === collectibleId)?.rareteAffichee ??
+    encounterWeights.find((w) => w.collectibleTypeId === collectibleId)?.rareteAffichee ??
+    'commun'
+  );
 }
 
 export const RARETE_LABEL: Record<RareteNiveau, string> = {

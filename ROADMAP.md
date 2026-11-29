@@ -6,14 +6,14 @@ Statut : prototype P1 jouable. Voir [README.md](README.md) pour lancer l'app et
 ## P0 — Socle et données
 - [x] Initialiser le dépôt dédié, README, fichiers de conception et commandes de lancement.
 - [x] Auditer les sources, licences, méthodes de fréquence et géométries.
-- [x] Choisir une zone pilote, quelques espèces réellement attestées dans les trois catégories, types de trouvailles cohérents, illustrations autorisées et fiches sourcées. (3 espèces, Forêt d'Orient ; illustrations encore à faire)
+- [x] Choisir une zone pilote, quelques espèces réellement attestées dans les trois catégories, types de trouvailles cohérents, illustrations autorisées et fiches sourcées. (11 espèces, Forêt d'Orient + Montagne de Reims ; illustrations encore à faire)
 - [x] Définir modèle, provenance, statut non estimé et distinction fréquence/détection/poids ludique.
 - [x] Créer import reproductible et validateurs ; séparer fixtures fictives des données réelles. (import encore manuel, pas de scraper automatisé)
-- [ ] Mettre en place la tranche P0 de `ASSET_PIPELINE.md` : import manuel, Commons, extraction et crédits, validation et manifeste.
+- [x] Mettre en place la tranche P0 de `ASSET_PIPELINE.md` : import manuel, Commons, extraction et crédits, validation et manifeste. (3 illustrations réelles importées et affichées en jeu ; extraction/détourage automatiques et BHL restent en P1)
 
 ## P1 — Prototype vertical jouable
 - [x] Définir palette et maquettes carte, scène, inventaire et rangement. (palette CSS simple, pas de DA finale)
-- [x] Carte de France, zone pilote, microhabitat, premier mini-jeu d'objets cachés. (carte stylisée non géographique, 1 seule zone jouable)
+- [x] Carte de France, zone pilote, microhabitat, premier mini-jeu d'objets cachés. (carte réelle OpenStreetMap, 2 zones jouables : Forêt d'Orient, Montagne de Reims)
 - [x] Expédition simple, timer, ouverture de sacoche, tirage pondéré, découverte.
 - [x] Inventaire et rangement (herbier, boîte, classeur), fiche encyclopédique. (glisser-déposer + alternative sélection/clic)
 - [x] Doublon revendable seulement après rangement du premier, boutique (sac, optique, assistant).

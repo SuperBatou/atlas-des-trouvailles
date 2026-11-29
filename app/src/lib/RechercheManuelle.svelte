@@ -1,6 +1,6 @@
 <script lang="ts">
   import { game } from './gameState.svelte';
-  import { pilotZone, pilotCollectibles, collectibleById } from './content';
+  import { pilotCollectibles, collectibleById } from './content';
   import { generateScene, type SceneSpot } from './manualSearch';
   import Icon from './Icon.svelte';
 
@@ -45,7 +45,7 @@
 
 <section class="card">
   <h2><Icon name="search" /> Recherche manuelle</h2>
-  <p class="muted">Sous-bois, {pilotZone.nom}</p>
+  <p class="muted">Sous-bois</p>
   <p class="message" class:is-decoy={lastKind === 'decoy'}>{message}</p>
 
   <div class="scene">

@@ -4,7 +4,7 @@
   import Icon from './Icon.svelte';
   import type { Draw } from './types';
 
-  let { onClose }: { onClose: () => void } = $props();
+  let { onClose, zoneId }: { onClose: () => void; zoneId: string } = $props();
 
   let revealedDraw = $state<Draw | null>(null);
   let exiting = $state(false);
@@ -68,6 +68,7 @@
             collectibleId={revealedDraw.collectibleId}
             state={cardStateFor(revealedDraw.collectibleId)}
             size="lg"
+            {zoneId}
           />
         </button>
       {:else}

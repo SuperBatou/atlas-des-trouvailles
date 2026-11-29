@@ -5,5 +5,12 @@
     "region": "Grand Est",
     "type": "parc naturel régional",
     "sourceId": "pnr-fo-observatoire"
+  },
+  {
+    "id": "zone-montagne-de-reims",
+    "nom": "Montagne de Reims",
+    "region": "Grand Est",
+    "type": "parc naturel régional",
+    "sourceId": "pnr-mr-parc"
   }
 ]

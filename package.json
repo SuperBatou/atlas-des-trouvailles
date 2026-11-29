@@ -4,6 +4,10 @@
   "type": "module",
   "scripts": {
     "data:validate": "node scripts/validate-data.mjs",
-    "data:test": "node --test scripts/*.test.mjs"
+    "data:test": "node --test scripts/*.test.mjs",
+    "assets:validate": "node scripts/assets/validate-assets.mjs",
+    "assets:discover": "node scripts/assets/discover.mjs",
+    "assets:import": "node scripts/assets/import-commons.mjs",
+    "assets:test": "node --test scripts/assets/*.test.mjs"
   }
 }

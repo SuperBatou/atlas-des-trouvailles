@@ -2,13 +2,13 @@
   import {
     collectibleById,
     taxonById,
-    occurrenceByTaxonAndZone,
+    occurrenceOf,
     sourceById,
-    pilotZone,
     rareteOf,
     RARETE_LABEL,
     RARETE_CSS_VAR,
   } from './content';
+  import { illustrationForCollectible } from './illustrations';
   import Icon from './Icon.svelte';
 
   type CardState = 'locked' | 'claimed' | 'placed';
@@ -19,11 +19,16 @@
     state: cardState,
     duplicates = 0,
     size = 'md',
+    zoneId,
   }: {
     collectibleId: string;
     state: CardState;
     duplicates?: number;
     size?: CardSize;
+    // Zone d'où vient la carte (expédition en cours) : précise quelle fiche
+    // d'occurrence afficher pour une espèce présente dans plusieurs zones.
+    // Omis dans les vues globales (Collection, Encyclopédie).
+    zoneId?: string;
   } = $props();
 
   const CATEGORY_ICON = { feuille: 'leaf', plume: 'feather', insecte: 'bug' } as const;
@@ -31,11 +36,11 @@
 
   const collectible = $derived(collectibleById.get(collectibleId));
   const taxon = $derived(collectible ? taxonById.get(collectible.taxonId) : undefined);
-  const occurrence = $derived(
-    taxon ? occurrenceByTaxonAndZone.get(`${taxon.id}:${pilotZone.id}`) : undefined
-  );
+  const occurrence = $derived(taxon ? occurrenceOf(taxon.id, zoneId) : undefined);
   const source = $derived(occurrence ? sourceById.get(occurrence.sourceId) : undefined);
-  const rarete = $derived(rareteOf(collectibleId));
+  const rarete = $derived(rareteOf(collectibleId, zoneId));
+  // Jamais affichée pour un état "locked" : pas encore découvert, pas d'indice visuel.
+  const illustration = $derived(illustrationForCollectible(collectibleId));
 
   let flipped = $state(false);
 
@@ -68,9 +73,15 @@
           <span class="hint muted-text">Pas encore découvert</span>
         {:else if collectible}
           {#if cardState === 'claimed'}<span class="ribbon">à ranger</span>{/if}
-          <span class="medallion" class:claimed={cardState === 'claimed'}>
-            <Icon name={CATEGORY_ICON[collectible.categorie]} size={MEDALLION_ICON_SIZE[size]} />
-          </span>
+          {#if illustration}
+            <span class="medallion illustrated" class:claimed={cardState === 'claimed'}>
+              <img src={illustration.imageUrl} alt="" />
+            </span>
+          {:else}
+            <span class="medallion" class:claimed={cardState === 'claimed'}>
+              <Icon name={CATEGORY_ICON[collectible.categorie]} size={MEDALLION_ICON_SIZE[size]} />
+            </span>
+          {/if}
           <strong class="name">{collectible.nomAffiche}</strong>
           {#if cardState === 'placed'}
             <span class="rarete-pill">{RARETE_LABEL[rarete]}</span>
@@ -84,14 +95,19 @@
 
       {#if cardState === 'placed' && taxon}
         <div class="card-face card-back">
+          {#if illustration}
+            <img class="back-illustration" src={illustration.imageUrl} alt="" />
+          {/if}
           <h4>{taxon.nomFrancais}</h4>
           <p class="latin">{taxon.nomScientifique}</p>
           <p class="muted-text classification">{taxon.classification}</p>
           {#if occurrence?.indiceSignalement}
             <p class="muted-text small">
-              {occurrence.indiceSignalement.nombreObservations} observations ·
-              {occurrence.indiceSignalement.nombreCommunes} communes ·
-              {occurrence.indiceSignalement.premiereAnnee}–{occurrence.indiceSignalement.derniereAnnee}
+              {occurrence.indiceSignalement.nombreObservations} observations
+              {#if occurrence.indiceSignalement.nombreCommunes !== undefined}
+                · {occurrence.indiceSignalement.nombreCommunes} communes
+              {/if}
+              · {occurrence.indiceSignalement.premiereAnnee}–{occurrence.indiceSignalement.derniereAnnee}
             </p>
           {/if}
           {#if source}
@@ -103,6 +119,17 @@
               onclick={(e) => e.stopPropagation()}
             >
               {source.nom}
+            </a>
+          {/if}
+          {#if illustration}
+            <a
+              class="source-chip illustration-credit"
+              href={illustration.credit.sourceUrl}
+              target="_blank"
+              rel="noreferrer"
+              onclick={(e) => e.stopPropagation()}
+            >
+              Source et illustration : {illustration.credit.artiste ?? 'illustrateur non identifié'} ({illustration.credit.licence})
             </a>
           {/if}
           <span class="flip-hint">↺ Retour</span>
@@ -245,6 +272,28 @@
   .medallion.claimed {
     background: var(--ambre);
     color: #3a2a0a;
+  }
+  .medallion.illustrated {
+    background: var(--papier-blanc);
+    padding: 4px;
+  }
+  .medallion.illustrated img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .back-illustration {
+    max-width: 100%;
+    max-height: 90px;
+    object-fit: contain;
+    border-radius: var(--radius-sm, 6px);
+  }
+  .size-lg .back-illustration {
+    max-height: 150px;
+  }
+  .size-sm .back-illustration {
+    max-height: 56px;
   }
 
   .name {

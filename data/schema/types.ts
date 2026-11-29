@@ -55,7 +55,10 @@ export interface OccurrenceEstimate {
   // d'effort standardisé) : jamais converti en probabilité de rencontre.
   indiceSignalement?: {
     nombreObservations: number;
-    nombreCommunes: number;
+    // Absent pour les sources qui ne publient pas de répartition par commune à la
+    // même granularité (ex. GBIF géofiltré) : ne jamais l'approximer avec un autre
+    // découpage administratif (ça fausserait l'affichage "X communes").
+    nombreCommunes?: number;
     premiereAnnee: number;
     derniereAnnee: number;
   };
@@ -91,4 +94,40 @@ export interface CollectibleType {
 export interface DemoMeta {
   estDemo: true;
   raisonDemo: string;
+}
+
+// Fabrique d'illustrations (ASSET_PIPELINE.md). Tranche P0 : un seul fichier par
+// asset (pas encore de dérivés inventaire/rangement/détail séparés), uniquement des
+// assets déjà approuvés (contrôle scientifique + droits + visuel fait manuellement
+// avant écriture dans ce manifeste par scripts/assets/import-commons.mjs).
+export type SourceKindAsset =
+  | "historical_illustration"
+  | "scientific_photo"
+  | "human_commission"
+  | "ai_assisted"
+  | "synthetic_placeholder";
+
+export interface IllustrationCredit {
+  id: string;
+  // null si l'artiste n'est pas identifié sur la notice d'origine : ne jamais inventer.
+  artiste: string | null;
+  oeuvre: string | null;
+  annee: string | null;
+  institution: string | null;
+  licence: string;
+  licenceUrl: string | null;
+  sourceUrl: string;
+  texteAttribution: string;
+}
+
+export interface Illustration {
+  id: string;
+  taxonId: string;
+  categorie: Categorie;
+  variante: string; // "unknown" si indéterminé, jamais inventé
+  vue: string;
+  sourceKind: SourceKindAsset;
+  fichier: string; // nom de fichier dans app/src/assets/specimens/
+  creditId: string;
+  statut: "approved";
 }

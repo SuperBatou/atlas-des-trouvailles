@@ -11,16 +11,80 @@
     "id": "ew-turdus-merula-foret-orient",
     "occurrenceEstimateId": "occ-turdus-merula-foret-orient",
     "collectibleTypeId": "plume-merle-noir",
-    "poidsLudique": 30,
-    "rareteAffichee": "commun",
-    "notes": "Poids provisoire pour la tranche P1, non calibré par simulation ; ne reflète pas directement le nombre de signalements du portail."
+    "poidsLudique": 50,
+    "rareteAffichee": "tres_commun",
+    "notes": "Révisé lors de l'ajout des espèces 2026-11-29 : le merle noir est l'espèce la plus signalée de toute la base PNR Forêt d'Orient (3399 observations, 50 communes) et réellement l'oiseau de jardin le plus commun de France ; initialement classé 'commun' par erreur de calibrage. Poids provisoire, non calibré par simulation."
   },
   {
     "id": "ew-coccinella-septempunctata-foret-orient",
     "occurrenceEstimateId": "occ-coccinella-septempunctata-foret-orient",
     "collectibleTypeId": "insecte-coccinelle-7-points",
-    "poidsLudique": 20,
+    "poidsLudique": 30,
     "rareteAffichee": "commun",
     "notes": "Poids provisoire pour la tranche P1, non calibré par simulation ; la coccinelle est documentée comme très commune malgré un faible nombre de signalements opportunistes (moins recherchée/rapportée que les oiseaux)."
+  },
+  {
+    "id": "ew-fagus-sylvatica-foret-orient",
+    "occurrenceEstimateId": "occ-fagus-sylvatica-foret-orient",
+    "collectibleTypeId": "feuille-hetre-des-forets",
+    "poidsLudique": 30,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire, non calibré par simulation. Deuxième essence dominante des forêts françaises avec le chêne, mais moins signalée ici (119 obs/17 communes contre 212/37 pour le chêne) : classé 'commun' plutôt que 'très commun'."
+  },
+  {
+    "id": "ew-cyanistes-caeruleus-foret-orient",
+    "occurrenceEstimateId": "occ-cyanistes-caeruleus-foret-orient",
+    "collectibleTypeId": "plume-mesange-bleue",
+    "poidsLudique": 50,
+    "rareteAffichee": "tres_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Mésange bleue : deuxième espèce la plus signalée du jeu de données (1833 obs/46 communes), oiseau de jardin ubiquitaire en France."
+  },
+  {
+    "id": "ew-grus-grus-foret-orient",
+    "occurrenceEstimateId": "occ-grus-grus-foret-orient",
+    "collectibleTypeId": "plume-grue-cendree",
+    "poidsLudique": 10,
+    "rareteAffichee": "rare",
+    "notes": "Poids provisoire, non calibré par simulation. Malgré un nombre de signalements relativement élevé (877, porté par 115 observateurs), la grue cendrée n'est présente qu'en halte migratoire saisonnière concentrée sur les lacs du parc (pic recherché par les ornithologues) — pas une espèce résidente commune toute l'année : classée 'rare' plutôt que par simple rang de comptage."
+  },
+  {
+    "id": "ew-aglais-io-foret-orient",
+    "occurrenceEstimateId": "occ-aglais-io-foret-orient",
+    "collectibleTypeId": "insecte-paon-du-jour",
+    "poidsLudique": 18,
+    "rareteAffichee": "peu_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Papillon largement répandu en France mais nettement moins signalé ici que les oiseaux (124 obs/25 communes) : biais d'effort d'observation entre catégories, documenté plutôt qu'extrapolé en fréquence."
+  },
+  {
+    "id": "ew-saturnia-pavonia-foret-orient",
+    "occurrenceEstimateId": "occ-saturnia-pavonia-foret-orient",
+    "collectibleTypeId": "insecte-petit-paon-de-nuit",
+    "poidsLudique": 2,
+    "rareteAffichee": "exceptionnel",
+    "notes": "Poids provisoire, non calibré par simulation. Seulement 2 signalements dans 2 communes sur toute la période couverte par le portail (papillon de nuit, détection intrinsèquement plus difficile) : la trouvaille la plus rare de la zone."
+  },
+  {
+    "id": "ew-fagus-sylvatica-montagne-de-reims",
+    "occurrenceEstimateId": "occ-fagus-sylvatica-montagne-de-reims",
+    "collectibleTypeId": "feuille-hetre-des-forets",
+    "poidsLudique": 50,
+    "rareteAffichee": "tres_commun",
+    "notes": "Poids provisoire, non calibré par simulation. 984 occurrences GBIF sur 65 ans (1961-2026) dans un rayon de 15 km : le hêtre est l'essence historiquement dominante du massif de la Montagne de Reims."
+  },
+  {
+    "id": "ew-dryocopus-martius-montagne-de-reims",
+    "occurrenceEstimateId": "occ-dryocopus-martius-montagne-de-reims",
+    "collectibleTypeId": "plume-pic-noir",
+    "poidsLudique": 18,
+    "rareteAffichee": "peu_commun",
+    "notes": "Poids provisoire, non calibré par simulation. 204 occurrences GBIF : présence réelle mais plus discrète et forestière qu'un passereau de jardin, cohérent avec les mœurs du pic noir (grand territoire, détection surtout acoustique)."
+  },
+  {
+    "id": "ew-iphiclides-podalirius-montagne-de-reims",
+    "occurrenceEstimateId": "occ-iphiclides-podalirius-montagne-de-reims",
+    "collectibleTypeId": "insecte-flambe",
+    "poidsLudique": 5,
+    "rareteAffichee": "tres_rare",
+    "notes": "Poids provisoire, non calibré par simulation. Seulement 82 occurrences GBIF sur la période couverte : le flambé est inféodé aux pelouses calcaires thermophiles, un habitat restreint au sein du massif."
   }
 ]

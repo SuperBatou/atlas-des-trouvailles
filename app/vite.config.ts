@@ -8,6 +8,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@data': fileURLToPath(new URL('../data/real', import.meta.url)),
+      '@assets-data': fileURLToPath(new URL('../data/assets', import.meta.url)),
     },
   },
   server: {

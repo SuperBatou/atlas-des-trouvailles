@@ -7,6 +7,9 @@ export interface Expedition {
   startedAt: number;
   durationMs: number;
   capacity: number;
+  // Optionnel pour rester compatible avec les sauvegardes antérieures au multi-zone
+  // (relues comme la zone pilote d'origine) ; toujours renseigné pour les nouvelles.
+  zoneId?: string;
 }
 
 export interface Draw {

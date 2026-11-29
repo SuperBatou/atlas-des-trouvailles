@@ -1,6 +1,6 @@
 # Audit des sources — P0
 
-Dernière mise à jour : 2026-11-28. Résume l'accès, la licence et les limites de chaque
+Dernière mise à jour : 2026-11-29. Résume l'accès, la licence et les limites de chaque
 source candidate listée dans [GAME_DESIGN.md](../GAME_DESIGN.md) §7. À revérifier
 périodiquement (sites et API évoluent).
 
@@ -36,37 +36,96 @@ un programme d'inventaire, mais avec une maturité très différente pour un usa
   plus de 51 000 données, ~320-360 espèces faune/flore recensées en 2018-2020 sur les
   communes étudiées) et fiches ZNIEFF INPN. Pas d'atlas interrogeable en ligne trouvé.
 
-**Conséquence pour P1** : démarrer avec Forêt d'Orient comme zone la mieux outillée
-pour sourcer des espèces attestées rapidement ; traiter Montagne de Reims et Vosges du
-Nord par dépouillement des PDF ABC/ZNIEFF (plus lent, à prévoir en tâche dédiée).
+**Conséquence pour P1** : Forêt d'Orient restait la zone la mieux outillée pour sourcer
+rapidement des espèces attestées. Montagne de Reims a finalement été ouverte via GBIF
+(voir section suivante) plutôt que par dépouillement des PDF ABC/ZNIEFF, plus rapide
+mais avec la limite méthodologique documentée ci-dessous (pas de périmètre officiel,
+pas de répartition par commune). Vosges du Nord reste à traiter.
 
-## Espèces attestées importées (P0, données réelles)
+## Espèces attestées importées (P0/P1, données réelles)
 
-Trois premières entrées dans `data/real/`, une par catégorie (feuille, plume, insecte),
-sourcées sur l'Observatoire de la Biodiversité du Parc de la Forêt d'Orient :
+### Forêt d'Orient — Observatoire de la Biodiversité du Parc
+
+Huit espèces, sourcées sur l'Observatoire de la Biodiversité du Parc de la Forêt d'Orient :
 
 | Taxon | Catégorie | Observations | Communes | Période | Fiche |
 |---|---|---|---|---|---|
 | *Quercus robur* (Chêne pédonculé) | feuille | 212 | 37 | 1996–2026 | [espece/116759](https://biodiversite.pnr-foret-orient.fr/espece/116759) |
+| *Fagus sylvatica* (Hêtre des forêts) | feuille | 119 | 17 | 2006–2026 | [espece/97947](https://biodiversite.pnr-foret-orient.fr/espece/97947) |
 | *Turdus merula* (Merle noir) | plume | 3399 | 50 | 1996–2026 | [espece/4117](https://biodiversite.pnr-foret-orient.fr/espece/4117) |
+| *Cyanistes caeruleus* (Mésange bleue) | plume | 1833 | 46 | 2000–2026 | [espece/534742](https://biodiversite.pnr-foret-orient.fr/espece/534742) |
+| *Grus grus* (Grue cendrée) | plume | 877 | 31 | 1991–2026 | [espece/3076](https://biodiversite.pnr-foret-orient.fr/espece/3076) |
 | *Coccinella septempunctata* (Coccinelle à 7 points) | insecte | 20 | 10 | 2019–2025 | [espece/11165](https://biodiversite.pnr-foret-orient.fr/espece/11165) |
+| *Aglais io* (Paon-du-jour) | insecte | 124 | 25 | 2010–2026 | [espece/608364](https://biodiversite.pnr-foret-orient.fr/espece/608364) |
+| *Saturnia pavonia* (Petit Paon de Nuit) | insecte | 2 | 2 | 2021–2022 | [espece/248375](https://biodiversite.pnr-foret-orient.fr/espece/248375) |
+
+### Montagne de Reims — GBIF (geoDistance, à défaut d'atlas interrogeable)
+
+Aucun atlas espèce public interrogeable n'a été trouvé pour cette zone (voir ligne
+"Zone pilote Grand Est" ci-dessus). À défaut, trois espèces ont été sourcées via
+l'API publique de recherche d'occurrences de GBIF, filtrée par rayon géographique
+(`geoDistance=49.072,3.970,15km`, centré sur Pourcy, cœur approximatif du massif ;
+**ce rayon n'est pas le périmètre officiel du parc**, à affiner comme indiqué en
+"Prochaines étapes"). Comptage obtenu via le champ `count` de la réponse, sans
+re-publier de fiche d'occurrence individuelle (licences mixtes par enregistrement) :
+
+| Taxon | Catégorie | Occurrences GBIF | Période | Requête |
+|---|---|---|---|---|
+| *Fagus sylvatica* (Hêtre des forêts) | feuille | 984 | 1961–2026 | [occurrence/search](https://api.gbif.org/v1/occurrence/search?scientificName=Fagus%20sylvatica&geoDistance=49.072,3.970,15km) |
+| *Dryocopus martius* (Pic noir) | plume | 204 | 1978–2024 | [occurrence/search](https://api.gbif.org/v1/occurrence/search?scientificName=Dryocopus%20martius&geoDistance=49.072,3.970,15km) |
+| *Iphiclides podalirius* (Flambé) | insecte | 82 | 2010–2026 | [occurrence/search](https://api.gbif.org/v1/occurrence/search?scientificName=Iphiclides%20podalirius&geoDistance=49.072,3.970,15km) |
+
+Le hêtre (*Fagus sylvatica*) est donc un taxon partagé entre les deux zones : une
+seule fiche encyclopédique (`CollectibleType`), mais une `OccurrenceEstimate` et un
+`EncounterWeight` distincts par zone (rareté différente selon le contexte local).
+
+**Limite méthodologique assumée** : contrairement au portail Forêt d'Orient, GBIF
+n'expose pas de répartition par commune à une granularité comparable (son découpage
+administratif français le plus fin accessible par facette, `gadm.level3`, correspond
+à des arrondissements, pas des communes). Plutôt que d'afficher un chiffre sous le
+mauvais nom, `nombreCommunes` est simplement omis pour ces trois entrées
+(`indiceSignalement.nombreCommunes` est optionnel dans le schéma depuis cet ajout) ;
+seuls `nombreObservations`, `premiereAnnee` et `derniereAnnee` sont renseignés.
 
 Ces comptages sont des **signalements opportunistes** (`indiceSignalement`), pas des
 fréquences statistiques : `statut: "non_estime"` dans `data/real/occurrences.json`,
 conformément à GAME_DESIGN.md §7 (ne jamais transformer un effectif brut en probabilité
-de rencontre). Aucun `codeTaxref` n'est renseigné : les identifiants `/espece/{id}` de
-ce portail sont propres à l'Observatoire, pas à TAXREF — à faire vérifier/compléter
-lors d'un audit TAXREF direct. Aucun poids ludique (`EncounterWeight`) n'a été calibré :
-`data/real/encounter-weights.json` reste vide jusqu'à une calibration par simulation (P2).
+de rencontre). Aucun `codeTaxref` n'est renseigné pour aucune des onze espèces : les
+identifiants `/espece/{id}` du portail Forêt d'Orient et les clés GBIF ne sont pas des
+codes TAXREF — à faire vérifier/compléter lors d'un audit TAXREF direct.
+
+### Rareté ludique (`EncounterWeight`)
+
+Les 11 espèces ont désormais chacune un `EncounterWeight` (poids de tirage +
+`rareteAffichee`), couvrant les six paliers de rareté. Ces poids restent **provisoires,
+non calibrés par simulation** (voir notes par entrée dans
+`data/real/encounter-weights.json`) ; ils combinent le nombre de signalements réel et
+des connaissances écologiques générales documentées (ex. la grue cendrée, très
+signalée mais seulement en halte migratoire saisonnière, est classée "rare" plutôt que
+par simple rang de comptage). Le merle noir, initialement classé "commun" en P0 malgré
+son plus grand nombre de signalements de toute la base, a été corrigé en "très commun"
+à cette occasion.
+
+**Limite d'affichage connue (multi-zone)** : une espèce présente dans plusieurs zones
+(le hêtre) a plusieurs fiches d'occurrence/poids. Les vues globales (Collection,
+Encyclopédie) ne mémorisent pas encore dans quelle zone chaque exemplaire a été trouvé
+(`Expedition.zoneId` existe, mais pas sur les objets rangés) : elles affichent donc la
+première fiche trouvée dans l'ordre des fichiers JSON (Forêt d'Orient avant Montagne
+de Reims), pas nécessairement celle de la zone réellement visitée. Les vues en
+contexte de zone (carte → expédition → ouverture de sacoche) affichent, elles,
+toujours la bonne fiche. À lever si une espèce partagée devient gênante en jeu.
 
 ## Prochaines étapes d'audit
 
 1. Confirmer l'accès et la licence exacts de TAXREF (API actuelle) et d'Oiseaux de
    France avant de s'y appuyer.
-2. Dépouiller les rapports ABC (Montagne de Reims, Vosges du Nord) pour en extraire des
-   espèces attestées sourcées, comme fait ici pour Forêt d'Orient.
+2. Dépouiller les rapports ABC (Vosges du Nord, et en complément de Montagne de Reims)
+   pour en extraire des espèces attestées sourcées, comme fait ici pour Forêt d'Orient.
 3. Vérifier les périmètres officiels des 3 zones (géométries) auprès des PNR ou de
-   l'INPN avant toute carte interactive précise.
+   l'INPN avant toute carte interactive précise — en particulier remplacer le rayon
+   `geoDistance` approximatif de Montagne de Reims par le vrai périmètre du parc.
 4. Avant d'ajouter des espèces protégées/sensibles, relire les règles de non-diffusion
    de localisation (art. L124-4 du code de l'environnement, citées par le PNR Forêt
    d'Orient).
+5. Calibrer les poids ludiques (`EncounterWeight`) par simulation (P2) plutôt que par
+   estimation manuelle documentée dans les `notes`.
