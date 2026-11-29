@@ -115,7 +115,7 @@
       {#each items ?? [] as c (c.id)}
         {#if game.placements[c.id]}
           <div class="specimen">
-            <SpecimenCard collectibleId={c.id} state="placed" duplicates={game.duplicates[c.id] ?? 0} compact />
+            <SpecimenCard collectibleId={c.id} state="placed" duplicates={game.duplicates[c.id] ?? 0} />
             <p class="muted placed-date">
               Rangé le {new Date(game.placements[c.id].storedAt).toLocaleDateString('fr-FR')}
             </p>

@@ -12,20 +12,22 @@
   import Icon from './Icon.svelte';
 
   type CardState = 'locked' | 'claimed' | 'placed';
+  type CardSize = 'sm' | 'md' | 'lg';
 
   let {
     collectibleId,
     state: cardState,
     duplicates = 0,
-    compact = false,
+    size = 'md',
   }: {
     collectibleId: string;
     state: CardState;
     duplicates?: number;
-    compact?: boolean;
+    size?: CardSize;
   } = $props();
 
   const CATEGORY_ICON = { feuille: 'leaf', plume: 'feather', insecte: 'bug' } as const;
+  const MEDALLION_ICON_SIZE: Record<CardSize, number> = { sm: 20, md: 30, lg: 46 };
 
   const collectible = $derived(collectibleById.get(collectibleId));
   const taxon = $derived(collectible ? taxonById.get(collectible.taxonId) : undefined);
@@ -42,7 +44,7 @@
   }
 </script>
 
-<div class="card-wrap" class:compact>
+<div class="card-wrap size-{size}">
   <button
     class="specimen-card"
     class:is-locked={cardState === 'locked'}
@@ -60,20 +62,20 @@
       <div class="card-face card-front">
         {#if cardState === 'locked'}
           <span class="medallion muted">
-            {#if collectible}<Icon name={CATEGORY_ICON[collectible.categorie]} size={compact ? 18 : 26} />{/if}
+            {#if collectible}<Icon name={CATEGORY_ICON[collectible.categorie]} size={MEDALLION_ICON_SIZE[size]} />{/if}
           </span>
           <strong class="name">???</strong>
           <span class="hint muted-text">Pas encore découvert</span>
         {:else if collectible}
           {#if cardState === 'claimed'}<span class="ribbon">à ranger</span>{/if}
           <span class="medallion" class:claimed={cardState === 'claimed'}>
-            <Icon name={CATEGORY_ICON[collectible.categorie]} size={compact ? 22 : 32} />
+            <Icon name={CATEGORY_ICON[collectible.categorie]} size={MEDALLION_ICON_SIZE[size]} />
           </span>
           <strong class="name">{collectible.nomAffiche}</strong>
           {#if cardState === 'placed'}
             <span class="rarete-pill">{RARETE_LABEL[rarete]}</span>
-            {#if duplicates > 0}<span class="dup-badge">×{duplicates + 1}</span>{/if}
-            {#if !compact}<span class="flip-hint">↺ Voir la fiche</span>{/if}
+            {#if duplicates > 0}<span class="dup-badge">Doublons en réserve : {duplicates}</span>{/if}
+            <span class="flip-hint">↺ Voir la fiche</span>
           {:else}
             <span class="hint muted-text">À ranger (Collection)</span>
           {/if}
@@ -87,7 +89,7 @@
           <p class="muted-text classification">{taxon.classification}</p>
           {#if occurrence?.indiceSignalement}
             <p class="muted-text small">
-              {occurrence.indiceSignalement.nombreObservations} obs. ·
+              {occurrence.indiceSignalement.nombreObservations} observations ·
               {occurrence.indiceSignalement.nombreCommunes} communes ·
               {occurrence.indiceSignalement.premiereAnnee}–{occurrence.indiceSignalement.derniereAnnee}
             </p>
@@ -112,11 +114,16 @@
 
 <style>
   .card-wrap {
-    perspective: 1000px;
-    width: 180px;
+    perspective: 1200px;
   }
-  .card-wrap.compact {
-    width: 112px;
+  .card-wrap.size-sm {
+    width: 128px;
+  }
+  .card-wrap.size-md {
+    width: 210px;
+  }
+  .card-wrap.size-lg {
+    width: 300px;
   }
 
   .specimen-card {
@@ -160,14 +167,18 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    padding: 10px;
+    gap: 8px;
+    padding: 14px;
     text-align: center;
-    overflow: hidden;
+    overflow: hidden auto;
   }
-  .compact .card-face {
-    gap: 3px;
-    padding: 6px;
+  .size-sm .card-face {
+    gap: 4px;
+    padding: 8px;
+  }
+  .size-lg .card-face {
+    gap: 12px;
+    padding: 22px;
   }
 
   .is-locked .card-face,
@@ -191,31 +202,41 @@
     transform: rotateY(180deg);
     border-color: var(--bleu);
     justify-content: flex-start;
-    gap: 4px;
-    padding-top: 16px;
-    padding-bottom: 24px;
+    gap: 6px;
+    padding-top: 20px;
+    padding-bottom: 26px;
   }
   .card-back h4 {
     margin: 0;
     font-family: var(--police-titre);
-    font-size: 0.9rem;
+    font-size: 1.1rem;
     line-height: 1.2;
+  }
+  .size-sm .card-back h4 {
+    font-size: 0.85rem;
+  }
+  .size-lg .card-back h4 {
+    font-size: 1.3rem;
   }
 
   .medallion {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 52px;
-    height: 52px;
+    width: 64px;
+    height: 64px;
     border-radius: 50%;
     background: var(--card-rarete, var(--vert-tendre));
     color: white;
     flex-shrink: 0;
   }
-  .compact .medallion {
-    width: 38px;
-    height: 38px;
+  .size-sm .medallion {
+    width: 42px;
+    height: 42px;
+  }
+  .size-lg .medallion {
+    width: 88px;
+    height: 88px;
   }
   .medallion.muted {
     background: var(--texte-doux);
@@ -228,65 +249,89 @@
 
   .name {
     font-family: var(--police-titre);
-    font-size: 0.95rem;
-    line-height: 1.2;
+    font-size: 1.1rem;
+    line-height: 1.25;
   }
-  .compact .name {
-    font-size: 0.78rem;
-  }
-
-  .muted-text {
-    color: var(--texte-doux);
-    font-size: 0.78rem;
-  }
-  .hint {
-    font-size: 0.72rem;
-  }
-
-  .ribbon {
-    position: absolute;
-    top: 10px;
-    right: -28px;
-    transform: rotate(40deg);
-    background: var(--terre-cuite);
-    color: white;
-    font-size: 0.65rem;
-    font-weight: 700;
-    padding: 2px 32px;
-  }
-
-  .rarete-pill {
-    font-size: 0.68rem;
-    font-weight: 700;
-    padding: 2px 10px;
-    border-radius: 999px;
-    background: var(--card-rarete);
-    color: white;
-    white-space: nowrap;
-  }
-  .compact .rarete-pill {
-    font-size: 0.6rem;
-    padding: 1px 7px;
-  }
-  .compact .name {
+  .size-sm .name {
+    font-size: 0.82rem;
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     line-clamp: 2;
     overflow: hidden;
   }
+  .size-lg .name {
+    font-size: 1.4rem;
+  }
+
+  .muted-text {
+    color: var(--texte-doux);
+    font-size: 0.9rem;
+  }
+  .size-sm .muted-text {
+    font-size: 0.7rem;
+  }
+  .hint {
+    font-size: 0.82rem;
+  }
+  .size-sm .hint {
+    font-size: 0.66rem;
+  }
+
+  .ribbon {
+    position: absolute;
+    top: 14px;
+    right: -32px;
+    transform: rotate(40deg);
+    background: var(--terre-cuite);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 38px;
+  }
+  .size-sm .ribbon {
+    top: 8px;
+    right: -26px;
+    font-size: 0.6rem;
+    padding: 2px 30px;
+  }
+
+  .rarete-pill {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: var(--card-rarete);
+    color: white;
+    white-space: nowrap;
+  }
+  .size-sm .rarete-pill {
+    font-size: 0.6rem;
+    padding: 1px 8px;
+  }
+  .size-lg .rarete-pill {
+    font-size: 0.95rem;
+    padding: 4px 16px;
+  }
 
   .dup-badge {
-    font-size: 0.68rem;
+    font-size: 0.78rem;
     font-weight: 700;
     color: var(--terre-cuite-dark);
+    text-align: center;
+  }
+  .size-sm .dup-badge {
+    font-size: 0.64rem;
   }
 
   .flip-hint {
-    position: absolute;
-    bottom: 6px;
-    font-size: 0.65rem;
+    font-size: 0.78rem;
     color: var(--texte-doux);
+    margin-top: auto;
+    padding-top: 6px;
+  }
+  .size-sm .flip-hint {
+    display: none;
   }
 
   .card-back p {
@@ -294,27 +339,43 @@
   }
   .latin {
     font-style: italic;
-    font-size: 0.78rem;
+    font-size: 0.95rem;
     color: var(--texte-doux);
+  }
+  .size-sm .latin {
+    font-size: 0.7rem;
+  }
+  .size-lg .latin {
+    font-size: 1.1rem;
   }
   .classification {
     text-transform: uppercase;
     letter-spacing: 0.03em;
-    font-size: 0.6rem;
+    font-size: 0.72rem;
+  }
+  .size-sm .classification {
+    font-size: 0.56rem;
   }
   .small {
-    font-size: 0.64rem;
+    font-size: 0.78rem;
+  }
+  .size-sm .small {
+    font-size: 0.6rem;
   }
   .source-chip {
-    font-size: 0.64rem;
+    font-size: 0.78rem;
     background: var(--papier-carte);
-    padding: 3px 8px;
+    padding: 4px 10px;
     border-radius: 999px;
     text-decoration: none;
     color: var(--bleu-dark);
-    max-width: 90%;
+    max-width: 92%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  .size-sm .source-chip {
+    font-size: 0.58rem;
+    padding: 2px 7px;
   }
 </style>
