@@ -732,9 +732,15 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
   }
   .placed-date {
+    margin: 0;
     text-align: center;
+    font-size: 0.72rem;
+    background: var(--papier-fonce);
+    color: var(--texte-doux);
+    border-radius: 999px;
+    padding: 2px 10px;
   }
 </style>

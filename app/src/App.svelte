@@ -78,11 +78,9 @@
 
   {#if game.expeditions.length > 0}
     <div class="exped-gauges" aria-label="Expéditions en cours">
+      <span class="exped-label">Expéditions</span>
       {#each game.expeditions as exp (exp.id)}
         {@const ready = game.isExpeditionReady(exp)}
-        {@const pct = ready
-          ? 100
-          : Math.min(100, 100 - (game.expeditionRemainingMs(exp) / exp.durationMs) * 100)}
         <button
           class="exped-gauge"
           class:ready
@@ -91,7 +89,12 @@
           <Icon name={ready ? 'sparkle' : 'binoculars'} size={15} />
           <span class="exped-text">
             <span class="exped-zone">{zoneById.get(exp.zoneId ?? '')?.nom ?? 'Zone'}</span>
-            <span class="exped-bar"><span class="exped-fill" style="width:{pct}%"></span></span>
+            {#if ready}
+              <span class="exped-ready">Prête, cliquer !</span>
+            {:else}
+              {@const pct = Math.min(100, 100 - (game.expeditionRemainingMs(exp) / exp.durationMs) * 100)}
+              <span class="exped-bar"><span class="exped-fill" style="width:{pct}%"></span></span>
+            {/if}
           </span>
         </button>
       {/each}
@@ -164,8 +167,17 @@
   .exped-gauges {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 8px;
     padding: 0 14px 10px;
+  }
+
+  .exped-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--texte-doux);
   }
 
   .exped-gauge,
@@ -208,6 +220,19 @@
   }
   .exped-gauge.ready:active {
     box-shadow: 1px 1px 0 var(--ambre-dark);
+  }
+  .exped-gauge.ready {
+    animation: exped-ready-pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes exped-ready-pulse {
+    0%, 100% { box-shadow: 3px 3px 0 var(--ambre-dark); }
+    50% { box-shadow: 3px 3px 0 var(--ambre-dark), 0 0 0 3px rgba(217, 164, 65, 0.35); }
+  }
+
+  .exped-ready {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--ambre-dark);
   }
 
   .exped-text {

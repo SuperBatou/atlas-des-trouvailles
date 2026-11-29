@@ -3,6 +3,7 @@
   import Icon from './Icon.svelte';
 
   let importFeedback = $state('');
+  let testFeedback = $state('');
   let fileInput: HTMLInputElement | undefined;
 
   function exportSave() {
@@ -25,6 +26,11 @@
       ? 'Sauvegarde importée avec succès.'
       : `Échec de l'import : ${result.error}`;
     input.value = '';
+  }
+
+  function grantTestMoney() {
+    game.grantTestMoney();
+    testFeedback = '+10 000 pièces ajoutées.';
   }
 
   function resetGame() {
@@ -57,6 +63,18 @@
   </label>
 
   {#if importFeedback}<p class="feedback">{importFeedback}</p>{/if}
+</section>
+
+<section class="card test-mode">
+  <h3><Icon name="sparkle" size={18} /> Mode test</h3>
+  <p class="muted">
+    Argent fictif pour tester la boutique et l'équilibrage rapidement. N'affecte pas les
+    données naturalistes ni la progression normale.
+  </p>
+  <button class="terre-cuite" onclick={grantTestMoney}>
+    <Icon name="coin" size={16} /> Ajouter 10 000 pièces
+  </button>
+  {#if testFeedback}<p class="feedback">{testFeedback}</p>{/if}
 </section>
 
 <section class="card danger">
@@ -96,5 +114,8 @@
   }
   .danger {
     border-color: var(--terre-cuite);
+  }
+  .test-mode {
+    border: 3px dashed var(--rarete-rare);
   }
 </style>

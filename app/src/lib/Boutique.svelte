@@ -1,12 +1,23 @@
 <script lang="ts">
   import { game } from './gameState.svelte';
-  import { sacocheUpgradeCost, jumellesUpgradeCost, assistantCost, AUTO_SELL_UNLOCK_COST } from './economy';
+  import {
+    sacocheUpgradeCost,
+    jumellesUpgradeCost,
+    assistantCost,
+    guideUpgradeCost,
+    expeditionDurationMs,
+    EXPEDITION_DURATION_MS,
+    AUTO_SELL_UNLOCK_COST,
+  } from './economy';
   import Icon from './Icon.svelte';
 
   const nextSacocheCost = $derived(sacocheUpgradeCost(game.upgrades.sacocheLevel));
   const nextJumellesCost = $derived(jumellesUpgradeCost(game.upgrades.jumellesLevel));
   const nextAssistantCost = $derived(assistantCost(game.upgrades.assistants));
+  const nextGuideCost = $derived(guideUpgradeCost(game.upgrades.guideLevel));
   const jumellesBoostPct = $derived(game.upgrades.jumellesLevel * 50);
+  const currentDurationS = $derived(Math.round(expeditionDurationMs(game.upgrades.guideLevel) / 1000));
+  const baseDurationS = Math.round(EXPEDITION_DURATION_MS / 1000);
 </script>
 
 <section class="card">
@@ -33,6 +44,17 @@
     </p>
     <button disabled={game.money < nextJumellesCost} onclick={() => game.buyJumelles()}>
       <Icon name="coin" size={16} /> Améliorer — {nextJumellesCost}
+    </button>
+  </section>
+
+  <section class="card item item-guide">
+    <span class="item-icon"><Icon name="clock" size={24} /></span>
+    <h3>Guide de terrain</h3>
+    <p class="muted">
+      Niveau {game.upgrades.guideLevel} · expéditions de {currentDurationS}s (base {baseDurationS}s).
+    </p>
+    <button disabled={game.money < nextGuideCost} onclick={() => game.buyGuideUpgrade()}>
+      <Icon name="coin" size={16} /> Améliorer — {nextGuideCost}
     </button>
   </section>
 
@@ -84,6 +106,9 @@
   }
   .item-jumelles {
     --item-color: var(--bleu-dark);
+  }
+  .item-guide {
+    --item-color: var(--rarete-rare);
   }
   .item-assistant {
     --item-color: var(--ambre-dark);

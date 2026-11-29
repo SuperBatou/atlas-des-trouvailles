@@ -2,7 +2,22 @@ import type { RareteNiveau } from '../../../data/schema/types';
 
 // Toutes les valeurs ci-dessous sont provisoires (non calibrées par simulation) ;
 // voir GAME_DESIGN.md §7-8 et data/AUDIT_SOURCES.md.
-export const EXPEDITION_DURATION_MS = 60_000;
+export const EXPEDITION_DURATION_MS = 5 * 60_000;
+
+// Amélioration "Guide de terrain" : réduit la durée de base, par paliers
+// multiplicatifs avec rendement décroissant (jamais linéaire), plafonnée à une
+// durée plancher pour qu'une expédition reste toujours un minimum d'attente.
+const GUIDE_REDUCTION_PER_LEVEL = 0.12;
+const GUIDE_MIN_DURATION_MS = 45_000;
+
+export function guideUpgradeCost(level: number): number {
+  return Math.round(90 * 1.75 ** level);
+}
+
+export function expeditionDurationMs(guideLevel: number): number {
+  const factor = (1 - GUIDE_REDUCTION_PER_LEVEL) ** guideLevel;
+  return Math.max(GUIDE_MIN_DURATION_MS, Math.round(EXPEDITION_DURATION_MS * factor));
+}
 
 export function sacocheCapacity(level: number): number {
   return 2 + level;

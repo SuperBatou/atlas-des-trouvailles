@@ -5,6 +5,9 @@ import {
   sacocheUpgradeCost,
   jumellesUpgradeCost,
   assistantCost,
+  guideUpgradeCost,
+  expeditionDurationMs,
+  EXPEDITION_DURATION_MS,
   maxConcurrentExpeditions,
   applyDetectionBoosts,
   duplicateSellPrice,
@@ -90,6 +93,22 @@ describe('équipement (jumelles, assistant)', () => {
   it('chaque assistant ajoute une expédition simultanée', () => {
     expect(maxConcurrentExpeditions(0)).toBe(1);
     expect(maxConcurrentExpeditions(2)).toBe(3);
+  });
+});
+
+describe('guide de terrain (durée des expéditions)', () => {
+  it('sans niveau, la durée vaut la base (5 minutes)', () => {
+    expect(expeditionDurationMs(0)).toBe(EXPEDITION_DURATION_MS);
+    expect(EXPEDITION_DURATION_MS).toBe(5 * 60_000);
+  });
+
+  it('chaque niveau réduit la durée, avec un plancher', () => {
+    expect(expeditionDurationMs(1)).toBeLessThan(expeditionDurationMs(0));
+    expect(expeditionDurationMs(20)).toBeGreaterThanOrEqual(45_000);
+  });
+
+  it("le coût d'amélioration croît avec le niveau", () => {
+    expect(guideUpgradeCost(0)).toBeLessThan(guideUpgradeCost(1));
   });
 });
 

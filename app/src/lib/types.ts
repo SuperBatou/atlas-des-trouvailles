@@ -34,6 +34,8 @@ export interface Upgrades {
   // Auto-vente des doublons : débloquée une fois (achat), puis activable/désactivable.
   autoSellUnlocked: boolean;
   autoSellEnabled: boolean;
+  // Niveau de "Guide de terrain" : réduit la durée des expéditions.
+  guideLevel: number;
 }
 
 export interface SaveDataV1 {

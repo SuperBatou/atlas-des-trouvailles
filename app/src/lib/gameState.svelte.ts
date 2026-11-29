@@ -1,10 +1,11 @@
 import { pilotZone, zoneById, weightsWithCategoryForZone, collectibleById, rareteOf } from './content';
 import {
-  EXPEDITION_DURATION_MS,
   sacocheCapacity,
   sacocheUpgradeCost,
   jumellesUpgradeCost,
   assistantCost,
+  guideUpgradeCost,
+  expeditionDurationMs,
   maxConcurrentExpeditions,
   AUTO_SELL_UNLOCK_COST,
   duplicateSellPrice,
@@ -57,6 +58,7 @@ function defaultSaveData(): SaveDataV1 {
       assistants: 0,
       autoSellUnlocked: false,
       autoSellEnabled: false,
+      guideLevel: 0,
     },
     expeditions: [],
     pendingReveal: null,
@@ -76,6 +78,7 @@ export class GameState {
     assistants: 0,
     autoSellUnlocked: false,
     autoSellEnabled: false,
+    guideLevel: 0,
   });
   expeditions = $state<Expedition[]>([]);
   pendingReveal = $state<Draw[] | null>(null);
@@ -99,7 +102,7 @@ export class GameState {
     this.duplicates = saved.duplicates;
     this.unplaced = saved.unplaced ?? [];
     this.claimed = saved.claimed ?? {};
-    this.upgrades = saved.upgrades;
+    this.upgrades = { guideLevel: 0, ...saved.upgrades };
     this.expeditions = saved.expeditions ?? [];
     this.pendingReveal = saved.pendingReveal;
     this.log = saved.log;
@@ -152,6 +155,14 @@ export class GameState {
     this.save();
   }
 
+  // Mode test (Paramètres) : crédite de l'argent fictif pour tester rapidement
+  // la boutique et l'équilibrage, sans passer par le jeu normal.
+  grantTestMoney(amount = 10_000) {
+    this.money += amount;
+    this.log = [`Mode test : +${amount} pièces.`, ...this.log].slice(0, 20);
+    this.save();
+  }
+
   get capacity(): number {
     return sacocheCapacity(this.upgrades.sacocheLevel);
   }
@@ -175,7 +186,7 @@ export class GameState {
       {
         id: crypto.randomUUID(),
         startedAt: Date.now(),
-        durationMs: EXPEDITION_DURATION_MS,
+        durationMs: expeditionDurationMs(this.upgrades.guideLevel),
         capacity: this.capacity,
         zoneId,
       },
@@ -325,6 +336,15 @@ export class GameState {
     this.money -= cost;
     this.upgrades = { ...this.upgrades, assistants: this.upgrades.assistants + 1 };
     this.log = [`Assistant embauché (${this.upgrades.assistants}).`, ...this.log].slice(0, 20);
+    this.save();
+  }
+
+  buyGuideUpgrade() {
+    const cost = guideUpgradeCost(this.upgrades.guideLevel);
+    if (this.money < cost) return;
+    this.money -= cost;
+    this.upgrades = { ...this.upgrades, guideLevel: this.upgrades.guideLevel + 1 };
+    this.log = [`Guide de terrain amélioré (niveau ${this.upgrades.guideLevel}).`, ...this.log].slice(0, 20);
     this.save();
   }
 
