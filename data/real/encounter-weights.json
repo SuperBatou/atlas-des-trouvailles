@@ -142,5 +142,429 @@
     "poidsLudique": 18,
     "rareteAffichee": "peu_commun",
     "notes": "Poids provisoire, non calibré par simulation. 104 occurrences GBIF : papillon largement répandu mais, comme ailleurs dans cette base, nettement moins signalé que les oiseaux (biais d'effort d'observation documenté, pas extrapolé en fréquence)."
+  },
+  {
+    "id": "ew-phoenicopterus-roseus-camargue",
+    "occurrenceEstimateId": "occ-phoenicopterus-roseus-camargue",
+    "collectibleTypeId": "plume-flamant-rose",
+    "poidsLudique": 18,
+    "rareteAffichee": "peu_commun",
+    "notes": "Emblème du parc ; seule colonie nicheuse de France (jusqu'à 30 000 individus en été, record ~22 200 couples nicheurs en 2000) mais concentrée sur un seul site — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-ardea-purpurea-camargue",
+    "occurrenceEstimateId": "occ-ardea-purpurea-camargue",
+    "collectibleTypeId": "plume-heron-pourpre",
+    "poidsLudique": 10,
+    "rareteAffichee": "rare",
+    "notes": "Déclin marqué documenté : 13 nids en 2008 contre 540 en 1996 (île de Camargue) — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-bubulcus-ibis-camargue",
+    "occurrenceEstimateId": "occ-bubulcus-ibis-camargue",
+    "collectibleTypeId": "plume-heron-garde-boeufs",
+    "poidsLudique": 50,
+    "rareteAffichee": "tres_commun",
+    "notes": "Devenu le héron nicheur le plus abondant de Camargue — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-ciconia-ciconia-camargue",
+    "occurrenceEstimateId": "occ-ciconia-ciconia-camargue",
+    "collectibleTypeId": "plume-cigogne-blanche",
+    "poidsLudique": 18,
+    "rareteAffichee": "peu_commun",
+    "notes": "Implantation récente bien documentée (quasi absente il y a 20 ans), en expansion — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-emberiza-calandra-camargue",
+    "occurrenceEstimateId": "occ-emberiza-calandra-camargue",
+    "collectibleTypeId": "plume-bruant-proyer",
+    "poidsLudique": 18,
+    "rareteAffichee": "peu_commun",
+    "notes": "Implantation récente notée par le même suivi — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-glareola-pratincola-camargue",
+    "occurrenceEstimateId": "occ-glareola-pratincola-camargue",
+    "collectibleTypeId": "plume-glareole-a-collier",
+    "poidsLudique": 10,
+    "rareteAffichee": "rare",
+    "notes": "Suivi par régression sur 57 colonies camarguaises recensées 2000-2009 — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-larus-genei-camargue",
+    "occurrenceEstimateId": "occ-larus-genei-camargue",
+    "collectibleTypeId": "plume-goeland-railleur",
+    "poidsLudique": 30,
+    "rareteAffichee": "commun",
+    "notes": "Cité par la fiche descriptive Ramsar du site Camargue — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-sternula-albifrons-camargue",
+    "occurrenceEstimateId": "occ-sternula-albifrons-camargue",
+    "collectibleTypeId": "plume-sterne-naine",
+    "poidsLudique": 30,
+    "rareteAffichee": "commun",
+    "notes": "Idem, fiche descriptive Ramsar — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-tamarix-gallica-camargue",
+    "occurrenceEstimateId": "occ-tamarix-gallica-camargue",
+    "collectibleTypeId": "feuille-tamaris",
+    "poidsLudique": 50,
+    "rareteAffichee": "tres_commun",
+    "notes": "Essence dominante des marges salées et fourrés des zones humides camarguaises — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-fraxinus-angustifolia-camargue",
+    "occurrenceEstimateId": "occ-fraxinus-angustifolia-camargue",
+    "collectibleTypeId": "feuille-frene-a-feuilles-etroites",
+    "poidsLudique": 18,
+    "rareteAffichee": "peu_commun",
+    "notes": "Composant documenté de la ripisylve du Rhône, seule véritable forêt camarguaise — habitat restreint, poids provisoire non calibré par simulation."
+  },
+  {
+    "id": "ew-pinus-halepensis-camargue",
+    "occurrenceEstimateId": "occ-pinus-halepensis-camargue",
+    "collectibleTypeId": "feuille-pin-d-alep",
+    "poidsLudique": 18,
+    "rareteAffichee": "peu_commun",
+    "notes": "Pinèdes documentées en secteur de Petite Camargue (ZNIEFF), pas sur l'ensemble de la zone — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-lestes-macrostigma-camargue",
+    "occurrenceEstimateId": "occ-lestes-macrostigma-camargue",
+    "collectibleTypeId": "insecte-leste-a-grands-stigmas",
+    "poidsLudique": 5,
+    "rareteAffichee": "tres_rare",
+    "notes": "Odonate protégé, bien étudié par la Tour du Valat — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-platalea-leucorodia-baie-de-somme",
+    "occurrenceEstimateId": "occ-platalea-leucorodia-baie-de-somme",
+    "collectibleTypeId": "plume-spatule-blanche",
+    "poidsLudique": 10,
+    "rareteAffichee": "rare",
+    "notes": "La réserve naturelle de la baie de Somme est citée parmi les principaux sites français pour l'espèce — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-recurvirostra-avosetta-baie-de-somme",
+    "occurrenceEstimateId": "occ-recurvirostra-avosetta-baie-de-somme",
+    "collectibleTypeId": "plume-avocette-elegante",
+    "poidsLudique": 10,
+    "rareteAffichee": "rare",
+    "notes": "Essentiellement localisée en France à quelques estuaires dont la baie de Somme — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-tadorna-tadorna-baie-de-somme",
+    "occurrenceEstimateId": "occ-tadorna-tadorna-baie-de-somme",
+    "collectibleTypeId": "plume-tadorne-de-belon",
+    "poidsLudique": 30,
+    "rareteAffichee": "commun",
+    "notes": "Site Ramsar d'importance pour cette espèce — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-spatula-clypeata-baie-de-somme",
+    "occurrenceEstimateId": "occ-spatula-clypeata-baie-de-somme",
+    "collectibleTypeId": "plume-canard-souchet",
+    "poidsLudique": 30,
+    "rareteAffichee": "commun",
+    "notes": "Cité dans la liste Ramsar des anatidés d'importance du site — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-anas-acuta-baie-de-somme",
+    "occurrenceEstimateId": "occ-anas-acuta-baie-de-somme",
+    "collectibleTypeId": "plume-canard-pilet",
+    "poidsLudique": 30,
+    "rareteAffichee": "commun",
+    "notes": "Idem, liste Ramsar des anatidés d'importance du site — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-charadrius-alexandrinus-baie-de-somme",
+    "occurrenceEstimateId": "occ-charadrius-alexandrinus-baie-de-somme",
+    "collectibleTypeId": "plume-gravelot-a-collier-interrompu",
+    "poidsLudique": 18,
+    "rareteAffichee": "peu_commun",
+    "notes": "Conditions favorables à la reproduction documentées sur le site — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-haematopus-ostralegus-baie-de-somme",
+    "occurrenceEstimateId": "occ-haematopus-ostralegus-baie-de-somme",
+    "collectibleTypeId": "plume-huitrier-pie",
+    "poidsLudique": 18,
+    "rareteAffichee": "peu_commun",
+    "notes": "Site refuge documenté par grand froid (présence saisonnière concentrée) — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-numenius-arquata-baie-de-somme",
+    "occurrenceEstimateId": "occ-numenius-arquata-baie-de-somme",
+    "collectibleTypeId": "plume-courlis-cendre",
+    "poidsLudique": 18,
+    "rareteAffichee": "peu_commun",
+    "notes": "Idem, refuge hivernal documenté — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-botaurus-stellaris-baie-de-somme",
+    "occurrenceEstimateId": "occ-botaurus-stellaris-baie-de-somme",
+    "collectibleTypeId": "plume-butor-etoile",
+    "poidsLudique": 5,
+    "rareteAffichee": "tres_rare",
+    "notes": "Poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-hippophae-rhamnoides-baie-de-somme",
+    "occurrenceEstimateId": "occ-hippophae-rhamnoides-baie-de-somme",
+    "collectibleTypeId": "feuille-argousier",
+    "poidsLudique": 18,
+    "rareteAffichee": "peu_commun",
+    "notes": "Habitat dunaire documenté (dunes à argousier), site du Marquenterre — habitat spécifique restreint, poids provisoire non calibré par simulation."
+  },
+  {
+    "id": "ew-luscinia-svecica-briere",
+    "occurrenceEstimateId": "occ-luscinia-svecica-briere",
+    "collectibleTypeId": "plume-gorgebleue-a-miroir-blanc",
+    "poidsLudique": 10,
+    "rareteAffichee": "rare",
+    "notes": "Espèce emblématique de reproduction citée par le document de présentation du parc — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-chlidonias-niger-briere",
+    "occurrenceEstimateId": "occ-chlidonias-niger-briere",
+    "collectibleTypeId": "plume-guifette-noire",
+    "poidsLudique": 10,
+    "rareteAffichee": "rare",
+    "notes": "Idem, espèce emblématique citée par le parc — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-locustella-luscinioides-briere",
+    "occurrenceEstimateId": "occ-locustella-luscinioides-briere",
+    "collectibleTypeId": "plume-locustelle-luscinioide",
+    "poidsLudique": 10,
+    "rareteAffichee": "rare",
+    "notes": "Idem, espèce emblématique citée par le parc — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-platalea-leucorodia-briere",
+    "occurrenceEstimateId": "occ-platalea-leucorodia-briere",
+    "collectibleTypeId": "plume-spatule-blanche",
+    "poidsLudique": 10,
+    "rareteAffichee": "rare",
+    "notes": "Espèce emblématique citée par le parc dans son contexte local propre à Brière (hors colonie camarguaise) — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-botaurus-stellaris-briere",
+    "occurrenceEstimateId": "occ-botaurus-stellaris-briere",
+    "collectibleTypeId": "plume-butor-etoile",
+    "poidsLudique": 5,
+    "rareteAffichee": "tres_rare",
+    "notes": "Espèce emblématique protégée (Annexe I directive Oiseaux), citée par le parc dans son contexte local — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-fagus-sylvatica-volcans-auvergne",
+    "occurrenceEstimateId": "occ-fagus-sylvatica-volcans-auvergne",
+    "collectibleTypeId": "feuille-hetre-des-forets",
+    "poidsLudique": 50,
+    "rareteAffichee": "tres_commun",
+    "notes": "Essence dominante de l'étage montagnard (800-1450 m), hêtraie-sapinière — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-abies-alba-volcans-auvergne",
+    "occurrenceEstimateId": "occ-abies-alba-volcans-auvergne",
+    "collectibleTypeId": "feuille-sapin-pectine",
+    "poidsLudique": 30,
+    "rareteAffichee": "commun",
+    "notes": "Associé au hêtre dans l'étage montagnard — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-quercus-robur-volcans-auvergne",
+    "occurrenceEstimateId": "occ-quercus-robur-volcans-auvergne",
+    "collectibleTypeId": "feuille-chene-pedoncule",
+    "poidsLudique": 30,
+    "rareteAffichee": "commun",
+    "notes": "Étage collinéen (<800 m), secteur ouest plus humide du parc — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-quercus-petraea-volcans-auvergne",
+    "occurrenceEstimateId": "occ-quercus-petraea-volcans-auvergne",
+    "collectibleTypeId": "feuille-chene-sessile",
+    "poidsLudique": 30,
+    "rareteAffichee": "commun",
+    "notes": "Étage collinéen, pentes granitiques sèches à l'est du parc — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-pinus-sylvestris-volcans-auvergne",
+    "occurrenceEstimateId": "occ-pinus-sylvestris-volcans-auvergne",
+    "collectibleTypeId": "feuille-pin-sylvestre",
+    "poidsLudique": 18,
+    "rareteAffichee": "peu_commun",
+    "notes": "Associé aux tourbières (ex. Narse d'Espinasse, Godivelle), habitat restreint — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-parnassius-apollo-volcans-auvergne",
+    "occurrenceEstimateId": "occ-parnassius-apollo-volcans-auvergne",
+    "collectibleTypeId": "insecte-apollon",
+    "poidsLudique": 5,
+    "rareteAffichee": "tres_rare",
+    "notes": "Présent dans une des quatre réserves naturelles nationales du parc — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-lycaena-helle-volcans-auvergne",
+    "occurrenceEstimateId": "occ-lycaena-helle-volcans-auvergne",
+    "collectibleTypeId": "insecte-cuivre-de-la-bistorte",
+    "poidsLudique": 5,
+    "rareteAffichee": "tres_rare",
+    "notes": "Poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-falco-peregrinus-volcans-auvergne",
+    "occurrenceEstimateId": "occ-falco-peregrinus-volcans-auvergne",
+    "collectibleTypeId": "plume-faucon-pelerin",
+    "poidsLudique": 10,
+    "rareteAffichee": "rare",
+    "notes": "Suivi de nidification dans la réserve naturelle de la Vallée de Chaudefour (incluse dans le parc) ; a frisé l'extinction en France — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-corvus-corax-volcans-auvergne",
+    "occurrenceEstimateId": "occ-corvus-corax-volcans-auvergne",
+    "collectibleTypeId": "plume-grand-corbeau",
+    "poidsLudique": 2,
+    "rareteAffichee": "exceptionnel",
+    "notes": "Effectif INPN documenté : 1 à 2 individus (2007-2017) dans la réserve de Chaudefour — à l'échelle de la réserve, pas du parc entier. Poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-tichodroma-muraria-volcans-auvergne",
+    "occurrenceEstimateId": "occ-tichodroma-muraria-volcans-auvergne",
+    "collectibleTypeId": "plume-tichodrome-echelette",
+    "poidsLudique": 2,
+    "rareteAffichee": "exceptionnel",
+    "notes": "Effectif INPN documenté : 2 individus (2008-2018) dans la réserve de Chaudefour — à l'échelle de la réserve, pas du parc entier. Poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-ptyonoprogne-rupestris-volcans-auvergne",
+    "occurrenceEstimateId": "occ-ptyonoprogne-rupestris-volcans-auvergne",
+    "collectibleTypeId": "plume-hirondelle-des-rochers",
+    "poidsLudique": 5,
+    "rareteAffichee": "tres_rare",
+    "notes": "Citée parmi les oiseaux rares d'Auvergne présents à Chaudefour — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-turdus-torquatus-volcans-auvergne",
+    "occurrenceEstimateId": "occ-turdus-torquatus-volcans-auvergne",
+    "collectibleTypeId": "plume-merle-a-plastron",
+    "poidsLudique": 5,
+    "rareteAffichee": "tres_rare",
+    "notes": "Idem, oiseau rare présent à Chaudefour — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-bubo-bubo-volcans-auvergne",
+    "occurrenceEstimateId": "occ-bubo-bubo-volcans-auvergne",
+    "collectibleTypeId": "plume-hibou-grand-duc",
+    "poidsLudique": 10,
+    "rareteAffichee": "rare",
+    "notes": "Absent à la création de la réserve de Chaudefour, recolonise désormais les falaises — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-pinus-pinaster-landes-de-gascogne",
+    "occurrenceEstimateId": "occ-pinus-pinaster-landes-de-gascogne",
+    "collectibleTypeId": "feuille-pin-maritime",
+    "poidsLudique": 50,
+    "rareteAffichee": "tres_commun",
+    "notes": "Domine le paysage, environ 75 % de la surface du parc (pinède cultivée/semi-naturelle) — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-alcedo-atthis-landes-de-gascogne",
+    "occurrenceEstimateId": "occ-alcedo-atthis-landes-de-gascogne",
+    "collectibleTypeId": "plume-martin-pecheur-d-europe",
+    "poidsLudique": 18,
+    "rareteAffichee": "peu_commun",
+    "notes": "Espèce phare citée pour les vallées de la Leyre, cœur du parc — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-grus-grus-landes-de-gascogne",
+    "occurrenceEstimateId": "occ-grus-grus-landes-de-gascogne",
+    "collectibleTypeId": "plume-grue-cendree",
+    "poidsLudique": 10,
+    "rareteAffichee": "rare",
+    "notes": "Le Camp du Poteau est cité comme « sanctuaire des grues cendrées » du parc ; halte migratoire saisonnière, cohérent avec le classement 'rare' retenu pour cette même espèce à la Forêt d'Orient — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-onychogomphus-uncatus-landes-de-gascogne",
+    "occurrenceEstimateId": "occ-onychogomphus-uncatus-landes-de-gascogne",
+    "collectibleTypeId": "insecte-gomphe-a-crochets",
+    "poidsLudique": 18,
+    "rareteAffichee": "peu_commun",
+    "notes": "Espèce phare des vallées de la Leyre — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-quercus-petraea-broceliande",
+    "occurrenceEstimateId": "occ-quercus-petraea-broceliande",
+    "collectibleTypeId": "feuille-chene-sessile",
+    "poidsLudique": 50,
+    "rareteAffichee": "tres_commun",
+    "notes": "34 % de la surface de la forêt domaniale de Gaël-Paimpont (document d'aménagement ONF 2018-2035) — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-pinus-sylvestris-broceliande",
+    "occurrenceEstimateId": "occ-pinus-sylvestris-broceliande",
+    "collectibleTypeId": "feuille-pin-sylvestre",
+    "poidsLudique": 50,
+    "rareteAffichee": "tres_commun",
+    "notes": "34 % de la surface (même document d'aménagement ONF) — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-pinus-pinaster-broceliande",
+    "occurrenceEstimateId": "occ-pinus-pinaster-broceliande",
+    "collectibleTypeId": "feuille-pin-maritime",
+    "poidsLudique": 30,
+    "rareteAffichee": "commun",
+    "notes": "10 % de la surface (document d'aménagement ONF) — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-pinus-nigra-laricio-broceliande",
+    "occurrenceEstimateId": "occ-pinus-nigra-laricio-broceliande",
+    "collectibleTypeId": "feuille-pin-laricio",
+    "poidsLudique": 30,
+    "rareteAffichee": "commun",
+    "notes": "9 % de la surface (document d'aménagement ONF) — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-castanea-sativa-broceliande",
+    "occurrenceEstimateId": "occ-castanea-sativa-broceliande",
+    "collectibleTypeId": "feuille-chataignier",
+    "poidsLudique": 18,
+    "rareteAffichee": "peu_commun",
+    "notes": "5 % de la surface (document d'aménagement ONF) — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-pseudotsuga-menziesii-broceliande",
+    "occurrenceEstimateId": "occ-pseudotsuga-menziesii-broceliande",
+    "collectibleTypeId": "feuille-douglas",
+    "poidsLudique": 18,
+    "rareteAffichee": "peu_commun",
+    "notes": "3 % de la surface (document d'aménagement ONF) ; essence de plantation introduite, pas spontanée — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-fagus-sylvatica-broceliande",
+    "occurrenceEstimateId": "occ-fagus-sylvatica-broceliande",
+    "collectibleTypeId": "feuille-hetre-des-forets",
+    "poidsLudique": 5,
+    "rareteAffichee": "tres_rare",
+    "notes": "Seulement 1 % de la surface, marginal localement dans cette forêt (document d'aménagement ONF) — contraste avec son statut dominant à Montagne de Reims/Volcans d'Auvergne. Poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-caprimulgus-europaeus-broceliande",
+    "occurrenceEstimateId": "occ-caprimulgus-europaeus-broceliande",
+    "collectibleTypeId": "plume-engoulevent-d-europe",
+    "poidsLudique": 10,
+    "rareteAffichee": "rare",
+    "notes": "Étude dédiée (2014) : la lande de l'étang de l'Abbaye est documentée comme habitat de choix — poids provisoire, non calibré par simulation."
+  },
+  {
+    "id": "ew-euphydryas-aurinia-broceliande",
+    "occurrenceEstimateId": "occ-euphydryas-aurinia-broceliande",
+    "collectibleTypeId": "insecte-damier-de-la-succise",
+    "poidsLudique": 5,
+    "rareteAffichee": "tres_rare",
+    "notes": "Poids provisoire, non calibré par simulation."
   }
 ]

@@ -43,7 +43,9 @@
     | 'binoculars'
     | 'backpack'
     | 'clock'
-    | 'repeat';
+    | 'repeat'
+    | 'dice'
+    | 'flag';
 </script>
 
 <script lang="ts">
@@ -93,6 +95,16 @@
       <path d="M15 4l3 3-3 3" />
       <path d="M20 17H9a4 4 0 0 1-4-4v-1" />
       <path d="M9 20l-3-3 3-3" />
+    {:else if name === 'dice'}
+      <rect x="3.5" y="3.5" width="17" height="17" rx="3" />
+      <circle cx="8.3" cy="8.3" r="1.1" fill="currentColor" stroke="none" />
+      <circle cx="15.7" cy="8.3" r="1.1" fill="currentColor" stroke="none" />
+      <circle cx="8.3" cy="15.7" r="1.1" fill="currentColor" stroke="none" />
+      <circle cx="15.7" cy="15.7" r="1.1" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none" />
+    {:else if name === 'flag'}
+      <path d="M5 21V4" />
+      <path d="M5 4.5h13l-3 4 3 4H5" />
     {/if}
   </svg>
 {/if}

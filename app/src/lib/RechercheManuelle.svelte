@@ -2,6 +2,7 @@
   import { game } from './gameState.svelte';
   import { zoneById, collectiblesForZone, weightsWithCategoryForZone, collectibleById } from './content';
   import { generateScene, pickWeightedSceneIds, type SceneSpot } from './manualSearch';
+  import { loupeSpotBonus, loupeDecoyReduction } from './economy';
   import Icon from './Icon.svelte';
 
   let { zoneId }: { zoneId: string } = $props();
@@ -13,17 +14,26 @@
     'zone-foret-orient': 'Sous-bois',
     'zone-montagne-de-reims': 'Clairière',
     'zone-vosges-du-nord': 'Vieille souche moussue',
+    'zone-camargue': 'Roselière',
+    'zone-baie-de-somme': 'Rive',
+    'zone-briere': 'Mare',
+    'zone-volcans-auvergne': 'Sentier',
+    'zone-landes-de-gascogne': 'Pinède',
+    'zone-broceliande': 'Litière',
   };
-  const SPOT_COUNT = 4;
-  const DECOY_COUNT = 3;
+  const SPOT_COUNT_BASE = 4;
+  const DECOY_COUNT_BASE = 3;
 
   const zone = $derived(zoneById.get(zoneId));
   const microhabitat = $derived(ZONE_MICROHABITAT[zoneId] ?? 'Sous-bois');
+  const loupeLevel = $derived(game.upgrades.loupeLevel);
 
   function buildScene(): SceneSpot[] {
     const weights = weightsWithCategoryForZone(zoneId);
-    const ids = pickWeightedSceneIds(weights, Math.min(SPOT_COUNT, weights.length));
-    return generateScene(ids, DECOY_COUNT);
+    const spotCount = Math.min(SPOT_COUNT_BASE + loupeSpotBonus(game.upgrades.loupeLevel), weights.length);
+    const decoyCount = Math.max(1, DECOY_COUNT_BASE - loupeDecoyReduction(game.upgrades.loupeLevel));
+    const ids = pickWeightedSceneIds(weights, spotCount);
+    return generateScene(ids, decoyCount);
   }
 
   let scene = $state<SceneSpot[]>(buildScene());
@@ -63,6 +73,9 @@
 <section class="card">
   <h2><Icon name="search" /> Fouille à la main{zone ? ` — ${zone.nom}` : ''}</h2>
   <p class="muted">{microhabitat}</p>
+  {#if loupeLevel > 0}
+    <p class="muted">Loupe de recherche (niveau {loupeLevel}) : scène plus riche en indices, moins de leurres.</p>
+  {/if}
   <p class="message" class:is-decoy={lastKind === 'decoy'}>{message}</p>
 
   <div class="scene">

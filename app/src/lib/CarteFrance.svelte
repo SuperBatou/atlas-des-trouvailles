@@ -2,7 +2,8 @@
   import { onMount, onDestroy } from 'svelte';
   import 'leaflet/dist/leaflet.css';
   import Icon, { GAME_ICON_PATHS } from './Icon.svelte';
-  import { activeZoneIds, collectiblesForZone } from './content';
+  import { activeZoneIds, collectiblesForZone, zones } from './content';
+  import { zoneUnlockCost } from './economy';
   import { game } from './gameState.svelte';
 
   // Coordonnées approximatives (siège ou centre de la commune du Parc), pas des
@@ -13,11 +14,20 @@
     { id: 'zone-foret-orient', nom: "Forêt d'Orient", lat: 48.2739, lng: 4.3703 },
     { id: 'zone-montagne-de-reims', nom: 'Montagne de Reims', lat: 49.072, lng: 3.97 },
     { id: 'zone-vosges-du-nord', nom: 'Vosges du Nord', lat: 48.8606, lng: 7.32 },
+    { id: 'zone-camargue', nom: 'Camargue', lat: 43.571474, lng: 4.563798 },
+    { id: 'zone-baie-de-somme', nom: 'Baie de Somme', lat: 50.1, lng: 1.833333 },
+    { id: 'zone-briere', nom: 'Brière', lat: 47.371944, lng: -2.214167 },
+    { id: 'zone-volcans-auvergne', nom: "Volcans d'Auvergne", lat: 45.65, lng: 2.966667 },
+    { id: 'zone-landes-de-gascogne', nom: 'Landes de Gascogne', lat: 44.489722, lng: -0.790556 },
+    { id: 'zone-broceliande', nom: 'Brocéliande', lat: 48.019, lng: -2.169 },
   ] as const;
   const ZONES = ZONE_PINS.map((z) => {
     const total = collectiblesForZone(z.id).length;
     const found = collectiblesForZone(z.id).filter((c) => game.claimed[c.id]).length;
-    return { ...z, active: activeZoneIds.has(z.id), total, found };
+    const active = activeZoneIds.has(z.id);
+    const unlocked = game.isZoneUnlocked(z.id);
+    const unlockCost = zoneUnlockCost(zones.findIndex((zz) => zz.id === z.id));
+    return { ...z, active, unlocked, unlockCost, total, found };
   });
 
   let { onSelectZone }: { onSelectZone: (zoneId: string) => void } = $props();
@@ -25,15 +35,24 @@
   let mapContainer: HTMLDivElement;
   let map: import('leaflet').Map | undefined;
 
-  function pinHtml(nom: string, active: boolean, found: number, total: number): string {
+  function pinHtml(
+    nom: string,
+    active: boolean,
+    unlocked: boolean,
+    found: number,
+    total: number,
+    unlockCost: number
+  ): string {
     const iconPath = GAME_ICON_PATHS.map;
-    const complete = active && total > 0 && found >= total;
+    const locked = active && !unlocked;
+    const complete = active && unlocked && total > 0 && found >= total;
     return `
-      <div class="pin ${active ? '' : 'disabled'} ${complete ? 'complete' : ''}">
+      <div class="pin ${active ? '' : 'disabled'} ${locked ? 'locked' : ''} ${complete ? 'complete' : ''}">
         <svg viewBox="0 0 512 512" width="14" height="14" fill="currentColor"><path d="${iconPath}"/></svg>
         <span class="pin-text">
-          <span class="pin-name">${nom}${active ? '' : ' <em>(bientôt)</em>'}</span>
-          ${active ? `<span class="pin-count">${found}/${total} découvertes</span>` : ''}
+          <span class="pin-name">${nom}${active ? (locked ? ' <em>(verrouillée)</em>' : '') : ' <em>(bientôt)</em>'}</span>
+          ${active && unlocked ? `<span class="pin-count">${found}/${total} découvertes</span>` : ''}
+          ${locked ? `<span class="pin-count">${unlockCost} pièces pour débloquer</span>` : ''}
         </span>
       </div>
     `;
@@ -44,7 +63,7 @@
 
     map = L.map(mapContainer, {
       scrollWheelZoom: false,
-      minZoom: 6,
+      minZoom: 5,
       maxZoom: 13,
     });
 
@@ -59,7 +78,7 @@
     for (const zone of ZONES) {
       const icon = L.divIcon({
         className: 'zone-pin-wrapper',
-        html: pinHtml(zone.nom, zone.active, zone.found, zone.total),
+        html: pinHtml(zone.nom, zone.active, zone.unlocked, zone.found, zone.total, zone.unlockCost),
         iconAnchor: [6, 34],
       });
       const marker = L.marker([zone.lat, zone.lng], { icon }).addTo(map);
@@ -68,8 +87,13 @@
       }
     }
 
-    // La taille du conteneur peut changer après le premier rendu (onglets, police).
-    requestAnimationFrame(() => map?.invalidateSize());
+    // La taille du conteneur peut changer après le premier rendu (onglets, police) ;
+    // le fitBounds initial peut avoir calculé un zoom incorrect sur un conteneur pas
+    // encore à sa taille finale, donc on le refait après invalidateSize.
+    requestAnimationFrame(() => {
+      map?.invalidateSize();
+      map?.fitBounds(bounds, { padding: [60, 60] });
+    });
   });
 
   onDestroy(() => {
@@ -79,7 +103,7 @@
 
 <section class="card">
   <div class="card-title-row">
-    <h2><Icon name="map" /> Carte du Grand Est</h2>
+    <h2><Icon name="map" /> Carte de France</h2>
   </div>
   <p class="muted">
     Carte réelle (OpenStreetMap) — repères approximatifs, périmètres officiels non encore
@@ -158,5 +182,9 @@
     background: var(--papier-fonce);
     color: var(--texte-doux);
     cursor: not-allowed;
+  }
+
+  :global(.zone-pin-wrapper .pin.locked) {
+    background: var(--terre-cuite);
   }
 </style>

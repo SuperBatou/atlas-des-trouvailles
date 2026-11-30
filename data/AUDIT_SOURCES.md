@@ -1,8 +1,9 @@
 # Audit des sources — P0
 
-Dernière mise à jour : 2026-11-29 (ajout Vosges du Nord). Résume l'accès, la licence et
-les limites de chaque source candidate listée dans [GAME_DESIGN.md](../GAME_DESIGN.md)
-§7. À revérifier périodiquement (sites et API évoluent).
+Dernière mise à jour : 2026-11-30 (ajout des 6 zones candidates restantes). Résume
+l'accès, la licence et les limites de chaque source candidate listée dans
+[GAME_DESIGN.md](../GAME_DESIGN.md) §7. À revérifier périodiquement (sites et API
+évoluent).
 
 ## Sources nationales
 
@@ -169,3 +170,62 @@ plus strict donnerait des comptages légèrement différents, non testé ici.
    d'Orient).
 5. Calibrer les poids ludiques (`EncounterWeight`) par simulation (P2) plutôt que par
    estimation manuelle documentée dans les `notes`.
+
+## Import 2026-11-30 — les 6 zones candidates restantes de GAME_DESIGN.md §3
+
+À partir de [data/RECHERCHE_ZONES_ESPECES.md](RECHERCHE_ZONES_ESPECES.md) (document de
+recherche préparatoire, lui-même non validé), import dans `data/real/` des 6 zones
+candidates de GAME_DESIGN.md §3 qui n'avaient encore aucune espèce sourcée : Camargue,
+Baie de Somme - Picardie maritime, Brière, Volcans d'Auvergne, Landes de Gascogne et la
+forêt de Paimpont (« Brocéliande », qui n'est **pas** un parc officiel — voir note dans
+`zones.json`). Les 9 zones réelles du jeu couvrent désormais l'ensemble des candidates
+listées dans GAME_DESIGN.md §3.
+
+**Espèces exclues** (ne jamais importer tel quel une présence non reconfirmée) : toute
+espèce que le document de recherche signale explicitement « à vérifier avant import » ou
+« attribution non confirmée » a été laissée de côté, par exemple l'aulne et le saule de
+Brière (genre confirmé seulement, pas l'espèce), les 3 oiseaux de Landes de Gascogne
+sourcés uniquement par un site touristique régional (spatule blanche, cigogne blanche,
+gorgebleue — déjà couvertes ailleurs par des sources plus solides), et les 3 oiseaux de
+Brocéliande dont l'attribution précise au massif restait à reconfirmer sur la fiche INPN
+complète (bondrée apivore, pic mar, roitelet à triple bandeau). Les 3 parcs nationaux
+d'outre-mer et les 11 parcs nationaux métropolitains couverts par la même recherche n'ont
+pas été importés : ils ne font pas partie des zones candidates de GAME_DESIGN.md §3,
+leur ajout serait une extension de périmètre à décider séparément.
+
+**Sources** : un `Source` par document cité (pas par espèce) quand plusieurs espèces
+partagent la même fiche/URL — par exemple une seule entrée pour le document
+d'aménagement ONF de la forêt de Gaël-Paimpont, citée par ses 7 essences. `Zone.sourceId`
+pointe vers « Liste des parcs naturels régionaux de France » (Wikipédia FR, consultée
+2026-11-30) pour les 5 PNR — aucune URL de site institutionnel propre à chacun de ces 5
+parcs n'étant citée dans le document de recherche, inventer cette URL aurait été contraire
+à la consigne de CLAUDE.md ; pour Brocéliande (pas un PNR), c'est le document
+d'aménagement ONF qui sert de référence de zone.
+
+**Aucun `indiceSignalement`** sur les 53 nouvelles `OccurrenceEstimate` : contrairement
+à Forêt d'Orient/Montagne de Reims/Vosges du Nord, ces 6 zones n'ont aucun comptage
+d'observations opportunistes exploitable dans le document de recherche (juste des
+citations qualitatives, des pourcentages de composition forestière ou, pour 2 espèces de
+la réserve de Chaudefour, un effectif de population documenté par l'INPN à l'échelle de
+la réserve, pas du parc). Ces éléments qualitatifs sont repris dans les `notes` de
+`EncounterWeight` plutôt que forcés dans un champ `indiceSignalement` qui ne correspond
+pas à ce type de donnée. Poids ludiques et niveaux de rareté affichée sont donc, plus que
+pour les zones précédentes, une interprétation manuelle du texte sourcé — non calibrés
+par simulation, à revoir en P2.
+
+**Effets de bord nécessaires** (sans eux, les nouvelles zones restaient invisibles ou
+l'équilibrage cassait) :
+- `app/src/lib/CarteFrance.svelte` : pins des 6 nouvelles zones (coordonnées du document
+  de recherche, source Wikidata P625), titre généralisé en « Carte de France », et
+  correction d'un bug de zoom initial (`fitBounds` recalculé après `invalidateSize`,
+  invisible avec seulement 3 zones groupées dans le Grand Est, flagrant avec 9 zones
+  dispersées dans toute la France) ; `minZoom` abaissé de 6 à 5 pour que les zones les
+  plus au nord/sud restent visibles sans défilement.
+- `app/src/lib/RechercheManuelle.svelte` : une entrée `ZONE_MICROHABITAT` par nouvelle
+  zone (ambiance seulement, pas une donnée scientifique).
+- `app/src/lib/economy.ts` : base de `zoneUnlockCost` réduite de 2.5 à 1.7 (voir
+  commentaire dans le fichier) — avec 9 zones, l'ancienne base rendait la 9ᵉ zone à
+  ~244 000 pièces, hors de portée des gains d'expédition/vente du jeu.
+- Aucune illustration pour les 42 nouvelles espèces (la fabrique d'assets n'a traité que
+  quelques espèces du lot initial) : elles s'affichent sans image, comme la majorité des
+  espèces déjà en jeu avant l'illustration P2 de `ASSET_PIPELINE.md`.

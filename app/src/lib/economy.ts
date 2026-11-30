@@ -129,6 +129,42 @@ export function autoOpenIntervalMs(level: number): number {
   return Math.max(AUTO_OPEN_MIN_INTERVAL_MS, Math.round(AUTO_OPEN_BASE_INTERVAL_MS * factor));
 }
 
+// Amélioration "Loupe de recherche" : à la fouille manuelle, montre plus
+// d'indices-trouvailles par scène et réduit le nombre de leurres, par paliers
+// plafonnés (jamais au point de remplir toute la scène ou de supprimer les leurres).
+export const LOUPE_MAX_LEVEL = 4;
+
+export function loupeUpgradeCost(level: number): number {
+  return Math.round(80 * 1.8 ** level);
+}
+
+export function loupeSpotBonus(level: number): number {
+  return Math.min(level, LOUPE_MAX_LEVEL);
+}
+
+export function loupeDecoyReduction(level: number): number {
+  return Math.min(Math.floor(level / 2), LOUPE_MAX_LEVEL);
+}
+
+// Clic manuel pendant une expédition : fait avancer la jauge sans attendre,
+// mécanique de clicker en plus de l'attente passive. Le délai est anti-double-clic
+// seulement (pas anti-triche : partie solo, sauvegarde locale).
+export const EXPEDITION_CLICK_REDUCTION_MS = 4_000;
+export const EXPEDITION_CLICK_COOLDOWN_MS = 120;
+
+// Déblocage des régions (ordre de data/real/zones.json) : la première zone est
+// la zone de départ (gratuite), chaque région suivante coûte plus cher — les
+// pièces gagnées en expédition, en vente ou aux mini-jeux financent l'accès.
+// Base réduite de 2.5 à 1.7 le 2026-11-30 (passage de 3 à 9 zones réelles) :
+// avec 2.5, la 9ᵉ zone coûtait ~244 000 pièces, hors de portée face aux gains
+// d'expédition/vente ci-dessus ; 1.7 la ramène à ~16 000, du même ordre de
+// grandeur que les paliers d'amélioration les plus chers. Non calibré par
+// simulation, à revoir en P2.
+export function zoneUnlockCost(zoneIndex: number): number {
+  if (zoneIndex <= 0) return 0;
+  return Math.round(400 * 1.7 ** (zoneIndex - 1));
+}
+
 // Ordre d'ouverture façon booster : du plus commun au plus rare, la rareté la plus
 // élevée est donc révélée en dernier.
 export function sortByRarityAscending<T>(items: readonly T[], rareteOf: (item: T) => RareteNiveau): T[] {

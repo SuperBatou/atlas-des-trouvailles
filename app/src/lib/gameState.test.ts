@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
-import { pilotCollectibles } from './content';
+import { pilotCollectibles, zones } from './content';
 import { AUTO_SELL_MAX_LEVEL } from './economy';
 
 function createFakeLocalStorage() {
@@ -233,6 +233,35 @@ describe('expéditions', () => {
   });
 });
 
+describe('clic d’accélération (clicker)', () => {
+  it('rapproche la fin de l’expédition en cours', () => {
+    const game = new GameState();
+    game.startExpedition();
+    const [expedition] = game.expeditions;
+    const remainingBefore = game.expeditionRemainingMs(expedition);
+    const applied = game.boostExpedition(expedition.id);
+    expect(applied).toBe(true);
+    expect(game.expeditionRemainingMs(game.expeditions[0])).toBeLessThan(remainingBefore);
+  });
+
+  it('un second clic immédiat est ignoré (anti-double-clic)', () => {
+    const game = new GameState();
+    game.startExpedition();
+    const [expedition] = game.expeditions;
+    expect(game.boostExpedition(expedition.id)).toBe(true);
+    expect(game.boostExpedition(expedition.id)).toBe(false);
+  });
+
+  it('ne fait rien sur une expédition déjà prête ou inconnue', () => {
+    const game = new GameState();
+    game.startExpedition();
+    const [expedition] = game.expeditions;
+    expedition.startedAt -= expedition.durationMs; // prête
+    expect(game.boostExpedition(expedition.id)).toBe(false);
+    expect(game.boostExpedition('id-inconnu')).toBe(false);
+  });
+});
+
 describe('auto-expédition', () => {
   it("relance automatiquement une expédition une fois l'intervalle écoulé", () => {
     const game = new GameState();
@@ -271,6 +300,81 @@ describe('auto-ouverture de sacoche', () => {
   });
 });
 
+describe('régions à débloquer', () => {
+  it('une partie neuve ne démarre qu’avec la zone de départ', () => {
+    const game = new GameState();
+    expect(game.unlockedZoneIds).toEqual([zones[0].id]);
+    expect(game.isZoneUnlocked(zones[1].id)).toBe(false);
+  });
+
+  it('un déblocage échoue silencieusement si l’argent est insuffisant', () => {
+    const game = new GameState();
+    game.unlockZone(zones[1].id);
+    expect(game.isZoneUnlocked(zones[1].id)).toBe(false);
+  });
+
+  it('un déblocage réussit et débite le bon montant quand l’argent suffit', () => {
+    const game = new GameState();
+    game.money = 1_000_000;
+    const moneyBefore = game.money;
+    game.unlockZone(zones[1].id);
+    expect(game.isZoneUnlocked(zones[1].id)).toBe(true);
+    expect(game.money).toBeLessThan(moneyBefore);
+  });
+
+  it('une partie restaurée sans unlockedZoneIds (sauvegarde antérieure) garde toutes les zones', () => {
+    const game = new GameState();
+    const legacy = JSON.parse(game.exportSave());
+    delete legacy.unlockedZoneIds;
+    const restored = new GameState();
+    restored.importSave(JSON.stringify(legacy));
+    expect(restored.unlockedZoneIds).toEqual(zones.map((z) => z.id));
+  });
+});
+
+describe('mini-jeux', () => {
+  it('crédite les pièces et compte la partie jouée', () => {
+    const game = new GameState();
+    const moneyBefore = game.money;
+    game.rewardMiniGame(30, 'Test');
+    expect(game.money).toBe(moneyBefore + 30);
+    expect(game.stats.miniGamesPlayed).toBe(1);
+    expect(game.stats.moneyEarnedTotal).toBe(30);
+  });
+});
+
+describe('quêtes', () => {
+  it('ne peut pas être réclamée tant que la condition n’est pas remplie', () => {
+    const game = new GameState();
+    game.claimQuest('q-first-expedition');
+    expect(game.questsClaimed['q-first-expedition']).toBeUndefined();
+  });
+
+  it('crédite la récompense une fois la condition remplie, une seule fois', () => {
+    const game = new GameState();
+    game.money = 1_000_000;
+    game.startExpedition();
+    const moneyBefore = game.money;
+    game.claimQuest('q-first-expedition');
+    expect(game.questsClaimed['q-first-expedition']).toBe(true);
+    expect(game.money).toBe(moneyBefore + 20);
+    game.claimQuest('q-first-expedition'); // déjà réclamée : pas de double récompense
+    expect(game.money).toBe(moneyBefore + 20);
+  });
+});
+
+describe('succès', () => {
+  it('se débloque tout seul (sans action du joueur) une fois la condition remplie', () => {
+    const game = new GameState();
+    game.money = 1_000_000;
+    for (const zone of zones.slice(1)) game.unlockZone(zone.id);
+    const moneyBefore = game.money;
+    game.tick(); // les succès ne sont vérifiés qu'au tick
+    expect(game.achievementsUnlocked['a-all-zones-unlocked']).toBe(true);
+    expect(game.money).toBe(moneyBefore + 200);
+  });
+});
+
 describe('améliorations', () => {
   it('un achat échoue silencieusement si l’argent est insuffisant', () => {
     const game = new GameState();
@@ -288,6 +392,16 @@ describe('améliorations', () => {
     expect(game.upgrades.sacocheLevel).toBe(2);
     expect(game.money).toBeLessThan(moneyBefore);
     expect(game.money).toBeGreaterThanOrEqual(0);
+  });
+});
+
+describe('loupe de recherche', () => {
+  it('un achat réussit et débite le bon montant quand l’argent suffit', () => {
+    const game = new GameState();
+    game.money = 1000;
+    game.buyLoupeUpgrade();
+    expect(game.upgrades.loupeLevel).toBe(1);
+    expect(game.money).toBeLessThan(1000);
   });
 });
 

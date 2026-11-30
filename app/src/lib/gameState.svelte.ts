@@ -1,4 +1,13 @@
-import { pilotZone, zoneById, weightsWithCategoryForZone, collectibleById, rareteOf } from './content';
+import {
+  pilotZone,
+  zones,
+  zoneById,
+  weightsWithCategoryForZone,
+  collectibleById,
+  collectibles,
+  collectiblesForZone,
+  rareteOf,
+} from './content';
 import {
   sacocheCapacity,
   sacocheUpgradeCost,
@@ -18,8 +27,14 @@ import {
   weightedDraw,
   applyDetectionBoosts,
   sortByRarityAscending,
+  zoneUnlockCost,
+  loupeUpgradeCost,
+  LOUPE_MAX_LEVEL,
+  EXPEDITION_CLICK_REDUCTION_MS,
+  EXPEDITION_CLICK_COOLDOWN_MS,
 } from './economy';
-import type { SaveDataV1, Placement, Expedition, Draw, Upgrades, LooseFind } from './types';
+import { ACHIEVEMENTS, QUESTS, type ProgressionSnapshot } from './progression';
+import type { SaveDataV1, Placement, Expedition, Draw, Upgrades, LooseFind, GameStats } from './types';
 
 const SAVE_KEY = 'atlas-des-trouvailles-save-v1';
 
@@ -61,6 +76,7 @@ function defaultSaveData(): SaveDataV1 {
     upgrades: {
       sacocheLevel: 1,
       jumellesLevel: 0,
+      loupeLevel: 0,
       assistants: 0,
       guideLevel: 0,
       autoExpeditionLevel: 0,
@@ -74,6 +90,20 @@ function defaultSaveData(): SaveDataV1 {
     lastAutoExpeditionAt: 0,
     lastAutoOpenAt: 0,
     lastExpeditionZoneId: null,
+    unlockedZoneIds: [pilotZone.id],
+    stats: defaultStats(),
+    questsClaimed: {},
+    achievementsUnlocked: {},
+  };
+}
+
+function defaultStats(): GameStats {
+  return {
+    expeditionsStarted: 0,
+    miniGamesPlayed: 0,
+    salesCount: 0,
+    moneyEarnedTotal: 0,
+    upgradesPurchased: 0,
   };
 }
 
@@ -86,6 +116,7 @@ export class GameState {
   upgrades = $state<Upgrades>({
     sacocheLevel: 1,
     jumellesLevel: 0,
+    loupeLevel: 0,
     assistants: 0,
     guideLevel: 0,
     autoExpeditionLevel: 0,
@@ -94,11 +125,18 @@ export class GameState {
     autoSellEnabled: false,
   });
   expeditions = $state<Expedition[]>([]);
+  // Horodatage du dernier clic d'accélération par expédition (anti-double-clic
+  // seulement) : pas besoin d'être réactif, lu uniquement dans boostExpedition.
+  private lastExpeditionClickAt: Record<string, number> = {};
   pendingReveal = $state<Draw[] | null>(null);
   log = $state<string[]>([]);
   lastAutoExpeditionAt = $state(0);
   lastAutoOpenAt = $state(0);
   lastExpeditionZoneId = $state<string | null>(null);
+  unlockedZoneIds = $state<string[]>([pilotZone.id]);
+  stats = $state<GameStats>(defaultStats());
+  questsClaimed = $state<Record<string, true>>({});
+  achievementsUnlocked = $state<Record<string, true>>({});
   // Horloge pilotée depuis l'UI (setInterval) pour que les getters temporels
   // se recalculent sans dépendre d'un Date.now() non réactif.
   now = $state(Date.now());
@@ -112,6 +150,7 @@ export class GameState {
     this.now = Date.now();
     this.runAutoExpedition();
     this.runAutoOpenSacoche();
+    this.checkAchievements();
   }
 
   private applySave(saved: SaveDataV1) {
@@ -134,6 +173,7 @@ export class GameState {
       guideLevel: 0,
       autoExpeditionLevel: 0,
       autoOpenLevel: 0,
+      loupeLevel: 0,
       ...saved.upgrades,
       autoSellLevel,
     };
@@ -143,6 +183,13 @@ export class GameState {
     this.lastAutoExpeditionAt = saved.lastAutoExpeditionAt ?? 0;
     this.lastAutoOpenAt = saved.lastAutoOpenAt ?? 0;
     this.lastExpeditionZoneId = saved.lastExpeditionZoneId ?? null;
+    // Migration : les parties déjà en cours avant l'ajout des régions à débloquer
+    // gardent l'accès à toutes les zones (pas de verrouillage rétroactif) ; seules
+    // les parties neuves démarrent avec uniquement la zone de départ.
+    this.unlockedZoneIds = saved.unlockedZoneIds ?? zones.map((z) => z.id);
+    this.stats = { ...defaultStats(), ...saved.stats };
+    this.questsClaimed = saved.questsClaimed ?? {};
+    this.achievementsUnlocked = saved.achievementsUnlocked ?? {};
   }
 
   private toSaveData(): SaveDataV1 {
@@ -160,6 +207,10 @@ export class GameState {
       lastAutoExpeditionAt: this.lastAutoExpeditionAt,
       lastAutoOpenAt: this.lastAutoOpenAt,
       lastExpeditionZoneId: this.lastExpeditionZoneId,
+      unlockedZoneIds: this.unlockedZoneIds,
+      stats: this.stats,
+      questsClaimed: this.questsClaimed,
+      achievementsUnlocked: this.achievementsUnlocked,
     };
   }
 
@@ -274,8 +325,27 @@ export class GameState {
       },
     ];
     this.lastExpeditionZoneId = zoneId;
+    this.stats = { ...this.stats, expeditionsStarted: this.stats.expeditionsStarted + 1 };
     this.log = [`Expédition lancée vers ${zoneById.get(zoneId)?.nom ?? zoneId}.`, ...this.log].slice(0, 20);
     this.save();
+  }
+
+  // Mécanique de clicker : un clic du joueur fait avancer la jauge d'une expédition
+  // en cours sans attendre, en plus de la progression passive. Retourne false si le
+  // clic n'a pas pu s'appliquer (expédition inconnue/déjà prête, ou trop rapproché
+  // du précédent clic sur cette même expédition) pour que l'UI évite un effet visuel.
+  boostExpedition(expeditionId: string): boolean {
+    const index = this.expeditions.findIndex((e) => e.id === expeditionId);
+    if (index === -1) return false;
+    const expedition = this.expeditions[index];
+    if (this.isExpeditionReady(expedition)) return false;
+    const now = Date.now();
+    if (now - (this.lastExpeditionClickAt[expeditionId] ?? 0) < EXPEDITION_CLICK_COOLDOWN_MS) return false;
+    this.lastExpeditionClickAt[expeditionId] = now;
+    const boosted = { ...expedition, startedAt: expedition.startedAt - EXPEDITION_CLICK_REDUCTION_MS };
+    this.expeditions = [...this.expeditions.slice(0, index), boosted, ...this.expeditions.slice(index + 1)];
+    this.save();
+    return true;
   }
 
   claimExpedition(expeditionId: string) {
@@ -324,6 +394,11 @@ export class GameState {
   private creditSale(collectibleId: string, logVerb: string) {
     const price = duplicateSellPrice(rareteOf(collectibleId));
     this.money += price;
+    this.stats = {
+      ...this.stats,
+      salesCount: this.stats.salesCount + 1,
+      moneyEarnedTotal: this.stats.moneyEarnedTotal + price,
+    };
     this.log = [
       `${logVerb} : ${collectibleById.get(collectibleId)?.nomAffiche} (+${price}).`,
       ...this.log,
@@ -398,11 +473,16 @@ export class GameState {
     for (let i = 0; i < count; i++) this.sellDuplicate(collectibleId);
   }
 
+  private countUpgradePurchase() {
+    this.stats = { ...this.stats, upgradesPurchased: this.stats.upgradesPurchased + 1 };
+  }
+
   buySacocheUpgrade() {
     const cost = sacocheUpgradeCost(this.upgrades.sacocheLevel);
     if (this.money < cost) return;
     this.money -= cost;
     this.upgrades = { ...this.upgrades, sacocheLevel: this.upgrades.sacocheLevel + 1 };
+    this.countUpgradePurchase();
     this.log = [`Sacoche améliorée (niveau ${this.upgrades.sacocheLevel}).`, ...this.log].slice(0, 20);
     this.save();
   }
@@ -412,7 +492,19 @@ export class GameState {
     if (this.money < cost) return;
     this.money -= cost;
     this.upgrades = { ...this.upgrades, jumellesLevel: this.upgrades.jumellesLevel + 1 };
+    this.countUpgradePurchase();
     this.log = [`Jumelles améliorées (niveau ${this.upgrades.jumellesLevel}).`, ...this.log].slice(0, 20);
+    this.save();
+  }
+
+  buyLoupeUpgrade() {
+    if (this.upgrades.loupeLevel >= LOUPE_MAX_LEVEL) return;
+    const cost = loupeUpgradeCost(this.upgrades.loupeLevel);
+    if (this.money < cost) return;
+    this.money -= cost;
+    this.upgrades = { ...this.upgrades, loupeLevel: this.upgrades.loupeLevel + 1 };
+    this.countUpgradePurchase();
+    this.log = [`Loupe de recherche améliorée (niveau ${this.upgrades.loupeLevel}).`, ...this.log].slice(0, 20);
     this.save();
   }
 
@@ -421,6 +513,7 @@ export class GameState {
     if (this.money < cost) return;
     this.money -= cost;
     this.upgrades = { ...this.upgrades, assistants: this.upgrades.assistants + 1 };
+    this.countUpgradePurchase();
     this.log = [`Assistant embauché (${this.upgrades.assistants}).`, ...this.log].slice(0, 20);
     this.save();
   }
@@ -430,6 +523,7 @@ export class GameState {
     if (this.money < cost) return;
     this.money -= cost;
     this.upgrades = { ...this.upgrades, guideLevel: this.upgrades.guideLevel + 1 };
+    this.countUpgradePurchase();
     this.log = [`Guide de terrain amélioré (niveau ${this.upgrades.guideLevel}).`, ...this.log].slice(0, 20);
     this.save();
   }
@@ -443,6 +537,7 @@ export class GameState {
     // Premier achat : l'horloge part de maintenant (sinon le premier lancement
     // automatique arriverait instantanément, l'intervalle étant mesuré depuis 0).
     if (wasInactive) this.lastAutoExpeditionAt = this.now;
+    this.countUpgradePurchase();
     this.log = [`Auto-expédition améliorée (niveau ${this.upgrades.autoExpeditionLevel}).`, ...this.log].slice(0, 20);
     this.save();
   }
@@ -454,6 +549,7 @@ export class GameState {
     const wasInactive = this.upgrades.autoOpenLevel === 0;
     this.upgrades = { ...this.upgrades, autoOpenLevel: this.upgrades.autoOpenLevel + 1 };
     if (wasInactive) this.lastAutoOpenAt = this.now;
+    this.countUpgradePurchase();
     this.log = [`Auto-ouverture de sacoche améliorée (niveau ${this.upgrades.autoOpenLevel}).`, ...this.log].slice(0, 20);
     this.save();
   }
@@ -469,6 +565,7 @@ export class GameState {
       autoSellLevel: this.upgrades.autoSellLevel + 1,
       autoSellEnabled: wasInactive ? true : this.upgrades.autoSellEnabled,
     };
+    this.countUpgradePurchase();
     this.log = [`Auto-vente des doublons améliorée (niveau ${this.upgrades.autoSellLevel}).`, ...this.log].slice(0, 20);
     this.save();
   }
@@ -476,6 +573,86 @@ export class GameState {
   setAutoSellEnabled(enabled: boolean) {
     if (this.upgrades.autoSellLevel <= 0) return;
     this.upgrades = { ...this.upgrades, autoSellEnabled: enabled };
+    this.save();
+  }
+
+  // --- Régions, mini-jeux, succès et quêtes --------------------------------
+
+  isZoneUnlocked(zoneId: string): boolean {
+    return this.unlockedZoneIds.includes(zoneId);
+  }
+
+  unlockZone(zoneId: string) {
+    if (this.isZoneUnlocked(zoneId)) return;
+    const index = zones.findIndex((z) => z.id === zoneId);
+    if (index < 0) return;
+    const cost = zoneUnlockCost(index);
+    if (this.money < cost) return;
+    this.money -= cost;
+    this.unlockedZoneIds = [...this.unlockedZoneIds, zoneId];
+    this.log = [`Région débloquée : ${zoneById.get(zoneId)?.nom ?? zoneId}.`, ...this.log].slice(0, 20);
+    this.save();
+  }
+
+  // Mini-jeux (onglet dédié) : récompense en pièces, utilisable comme les autres
+  // gains pour débloquer des régions ou acheter des améliorations.
+  rewardMiniGame(amount: number, label: string) {
+    this.money += amount;
+    this.stats = {
+      ...this.stats,
+      miniGamesPlayed: this.stats.miniGamesPlayed + 1,
+      moneyEarnedTotal: this.stats.moneyEarnedTotal + amount,
+    };
+    this.log = [`${label} : +${amount} pièces.`, ...this.log].slice(0, 20);
+    this.save();
+  }
+
+  get progressionSnapshot(): ProgressionSnapshot {
+    return {
+      discoveredCount: Object.keys(this.claimed).length,
+      totalCollectibles: collectibles.length,
+      zoneCompletionCounts: zones.map((z) => {
+        const list = collectiblesForZone(z.id);
+        return { found: list.filter((c) => this.claimed[c.id]).length, total: list.length };
+      }),
+      unlockedZoneCount: this.unlockedZoneIds.length,
+      totalZoneCount: zones.length,
+      stats: this.stats,
+      upgrades: this.upgrades,
+    };
+  }
+
+  claimQuest(questId: string) {
+    if (this.questsClaimed[questId]) return;
+    const quest = QUESTS.find((q) => q.id === questId);
+    if (!quest || !quest.condition(this.progressionSnapshot)) return;
+    this.questsClaimed = { ...this.questsClaimed, [questId]: true };
+    this.money += quest.recompense;
+    this.log = [`Quête accomplie : ${quest.titre} (+${quest.recompense}).`, ...this.log].slice(0, 20);
+    this.save();
+  }
+
+  // Succès : débloqués tout seuls (pas de bouton à cliquer), vérifiés à chaque
+  // tick — un léger délai d'une seconde au plus avant l'affichage ne pose pas
+  // de problème pour un badge de progression.
+  private checkAchievements() {
+    const snapshot = this.progressionSnapshot;
+    const newlyUnlocked = ACHIEVEMENTS.filter(
+      (a) => !this.achievementsUnlocked[a.id] && a.condition(snapshot)
+    );
+    if (newlyUnlocked.length === 0) return;
+    const unlocked = { ...this.achievementsUnlocked };
+    let bonus = 0;
+    for (const a of newlyUnlocked) {
+      unlocked[a.id] = true;
+      bonus += a.recompense;
+    }
+    this.achievementsUnlocked = unlocked;
+    this.money += bonus;
+    this.log = [
+      ...newlyUnlocked.map((a) => `Succès débloqué : ${a.titre} (+${a.recompense}).`),
+      ...this.log,
+    ].slice(0, 20);
     this.save();
   }
 }

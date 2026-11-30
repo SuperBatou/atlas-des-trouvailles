@@ -23,14 +23,16 @@ Statut : prototype P1 jouable. Voir [README.md](README.md) pour lancer l'app et
 Critères : boucle entière jouable ; aucune espèce non attestée dans les données validées ; aucune revente ACCIDENTELLE de l'unique exemplaire (une vente délibérée reste possible, avec confirmation) ; pas de double récompense après rechargement ; aucune monnaie négative ; interface utilisable souris et tactile.
 
 ## P2 — Profondeur idle et finitions
-- [ ] Expéditions parallèles/récurrentes, spécialisation, capacité, transport, guides, vente groupée/automatique. (guide de terrain qui réduit la durée, auto-expédition et auto-ouverture de sacoche récurrentes, auto-vente par palier de rareté fait ; spécialisation/transport restent à faire — retour utilisateur 2026-11-29)
+- [ ] Expéditions parallèles/récurrentes, spécialisation, capacité, transport, guides, vente groupée/automatique. (guide de terrain qui réduit la durée, auto-expédition et auto-ouverture de sacoche récurrentes, auto-vente par palier de rareté, clic manuel pour accélérer une expédition en cours (mécanique de clicker) fait ; spécialisation/transport restent à faire — retour utilisateur 2026-11-29 puis 2026-11-30)
+- [x] Mini-jeux (mémoire des indices, chasse éclair) qui rapportent des pièces, régions à débloquer avec ces pièces, succès auto-débloqués et quêtes à réclamer, quêtes à paliers (niveaux 1/N à N/N sur plusieurs chaînes : expéditions, découvertes, ventes, mini-jeux). (retour utilisateur 2026-11-30)
+- [x] Loupe de recherche (boutique, catégorie "Recherche") : plus d'indices et moins de leurres à la fouille à la main ; boutique désormais catégorisée (Expédition / Recherche / Automatisation). (retour utilisateur 2026-11-30)
 - [ ] Simuler production, prix, chances et temps de progression ; tester la détection, les distributions et les doublons.
 - [ ] Rangement fluide, variantes authentiques, filtres, personnalisation, sons et accessibilité.
 - [ ] Tests des sauvegardes, migrations, horloge, transactions, tirages, import scientifique et navigation.
 - [ ] Industrialiser la fabrique d'illustrations (BHL, OCR, revue des planches, lots et rapport des manquants) selon `ASSET_PIPELINE.md`.
 
 ## P3 — Extension
-- [ ] Étendre progressivement aux 6–10 zones candidates et nouveaux microhabitats.
+- [x] Étendre progressivement aux 6–10 zones candidates et nouveaux microhabitats. (6 zones ajoutées 2026-11-30 à partir de data/RECHERCHE_ZONES_ESPECES.md : Camargue, Baie de Somme, Brière, Volcans d'Auvergne, Landes de Gascogne, Brocéliande — les 9 zones candidates de GAME_DESIGN.md §3 ont désormais des espèces réelles ; voir data/AUDIT_SOURCES.md pour les exclusions et les poids non calibrés)
 - [ ] Nouvelles familles, cabinet et observations photographiques.
 - [ ] Collections thématiques, événements saisonniers documentés, muséum personnel.
 - [ ] Évaluer hébergement et synchronisation seulement si nécessaire.

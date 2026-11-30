@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { zoneById, collectiblesForZone } from './content';
+  import { zoneById, collectiblesForZone, zones } from './content';
+  import { zoneUnlockCost } from './economy';
   import { game } from './gameState.svelte';
   import Icon from './Icon.svelte';
   import SpecimenCard from './SpecimenCard.svelte';
@@ -17,13 +18,16 @@
   } = $props();
 
   const zone = $derived(zoneById.get(zoneId));
-  const collectibleCount = $derived(collectiblesForZone(zoneId).length);
-  // Seules les espèces déjà découvertes (claimed, rangées ou non) apparaissent ici :
-  // pas de spoil de ce qu'il reste à trouver.
-  const discovered = $derived(collectiblesForZone(zoneId).filter((c) => game.claimed[c.id]));
+  const zoneCollectibles = $derived(collectiblesForZone(zoneId));
+  const collectibleCount = $derived(zoneCollectibles.length);
+  const discoveredCount = $derived(zoneCollectibles.filter((c) => game.claimed[c.id]).length);
+  const unlocked = $derived(game.isZoneUnlocked(zoneId));
+  const unlockCost = $derived(zoneUnlockCost(zones.findIndex((z) => z.id === zoneId)));
 
-  function cardStateFor(collectibleId: string): 'claimed' | 'placed' {
-    return game.placements[collectibleId] ? 'placed' : 'claimed';
+  function cardStateFor(collectibleId: string): 'locked' | 'claimed' | 'placed' {
+    if (game.placements[collectibleId]) return 'placed';
+    if (game.claimed[collectibleId]) return 'claimed';
+    return 'locked';
   }
 </script>
 
@@ -35,29 +39,43 @@
   <section class="card">
     <h2><Icon name="map" /> {zone.nom}</h2>
     <p class="muted">{zone.type} — {zone.region} · {collectibleCount} espèces attestées à découvrir ici</p>
-    <p class="intro">Comment veux-tu explorer ce lieu ?</p>
 
-    <div class="choices">
-      <button class="choice-tile tile-expedition" onclick={onChooseExpedition}>
-        <span class="tile-icon"><Icon name="binoculars" size={34} /></span>
-        <span class="tile-title">Envoyer une expédition</span>
-        <span class="tile-desc">
-          Une sortie automatique qui rapporte des trouvailles pendant que tu fais autre chose.
-        </span>
-      </button>
-      <button class="choice-tile tile-recherche" onclick={onChooseRecherche}>
-        <span class="tile-icon"><Icon name="search" size={34} /></span>
-        <span class="tile-title">Fouiller à la main</span>
-        <span class="tile-desc">
-          Observe la scène toi-même et repère les indices, à ton rythme.
-        </span>
-      </button>
-    </div>
+    {#if !unlocked}
+      <div class="locked-panel">
+        <Icon name="lock" size={38} />
+        <p class="locked-text">Cette région est verrouillée.</p>
+        <button disabled={game.money < unlockCost} onclick={() => game.unlockZone(zoneId)}>
+          <Icon name="coin" size={16} /> Débloquer — {unlockCost} pièces
+        </button>
+        <p class="muted">
+          Gagne des pièces en expédition, en vente de trouvailles ou dans l'onglet Mini-jeux.
+        </p>
+      </div>
+    {:else}
+      <p class="intro">Comment veux-tu explorer ce lieu ?</p>
 
-    {#if discovered.length > 0}
-      <h3 class="discovered-title">Déjà repéré ici ({discovered.length}/{collectibleCount})</h3>
+      <div class="choices">
+        <button class="choice-tile tile-expedition" onclick={onChooseExpedition}>
+          <span class="tile-icon"><Icon name="binoculars" size={34} /></span>
+          <span class="tile-title">Envoyer une expédition</span>
+          <span class="tile-desc">
+            Une sortie automatique qui rapporte des trouvailles pendant que tu fais autre chose.
+          </span>
+        </button>
+        <button class="choice-tile tile-recherche" onclick={onChooseRecherche}>
+          <span class="tile-icon"><Icon name="search" size={34} /></span>
+          <span class="tile-title">Fouiller à la main</span>
+          <span class="tile-desc">
+            Observe la scène toi-même et repère les indices, à ton rythme.
+          </span>
+        </button>
+      </div>
+    {/if}
+
+    {#if unlocked && zoneCollectibles.length > 0}
+      <h3 class="discovered-title">Trouvailles de cette zone ({discoveredCount}/{collectibleCount})</h3>
       <div class="card-grid">
-        {#each discovered as c (c.id)}
+        {#each zoneCollectibles as c (c.id)}
           <SpecimenCard
             collectibleId={c.id}
             state={cardStateFor(c.id)}
@@ -74,6 +92,23 @@
 <style>
   .back-link {
     margin-bottom: 10px;
+  }
+
+  .locked-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    padding: 24px 0 10px;
+    color: var(--terre-cuite-dark);
+  }
+
+  .locked-text {
+    font-family: var(--police-accent);
+    font-size: 1.3rem;
+    color: var(--terre-cuite-dark);
+    margin: 0;
   }
 
   .intro {

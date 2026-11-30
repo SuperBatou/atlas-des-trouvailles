@@ -19,5 +19,47 @@
     "region": "Grand Est",
     "type": "parc naturel régional",
     "sourceId": "pnr-vdn-parc"
+  },
+  {
+    "id": "zone-camargue",
+    "nom": "Camargue",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "type": "parc naturel régional",
+    "sourceId": "src-wikipedia-liste-pnr"
+  },
+  {
+    "id": "zone-baie-de-somme",
+    "nom": "Baie de Somme - Picardie maritime",
+    "region": "Hauts-de-France",
+    "type": "parc naturel régional",
+    "sourceId": "src-wikipedia-liste-pnr"
+  },
+  {
+    "id": "zone-briere",
+    "nom": "Brière",
+    "region": "Pays de la Loire",
+    "type": "parc naturel régional",
+    "sourceId": "src-wikipedia-liste-pnr"
+  },
+  {
+    "id": "zone-volcans-auvergne",
+    "nom": "Volcans d'Auvergne",
+    "region": "Auvergne-Rhône-Alpes",
+    "type": "parc naturel régional",
+    "sourceId": "src-wikipedia-liste-pnr"
+  },
+  {
+    "id": "zone-landes-de-gascogne",
+    "nom": "Landes de Gascogne",
+    "region": "Nouvelle-Aquitaine",
+    "type": "parc naturel régional",
+    "sourceId": "src-wikipedia-liste-pnr"
+  },
+  {
+    "id": "zone-broceliande",
+    "nom": "Forêt de Paimpont (Brocéliande)",
+    "region": "Bretagne",
+    "type": "forêt domaniale (ONF)",
+    "sourceId": "src-broceliande-onf-amenagement"
   }
 ]

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { game } from './gameState.svelte';
   import { zoneById, collectiblesForZone } from './content';
+  import { EXPEDITION_CLICK_REDUCTION_MS } from './economy';
   import Icon from './Icon.svelte';
   import BoosterModal from './BoosterModal.svelte';
 
@@ -11,6 +12,17 @@
   const zoneExpeditions = $derived(game.expeditions.filter((e) => e.zoneId === zoneId));
 
   let showBoosterModal = $state(!!game.pendingReveal);
+  // Brève pulsation visuelle sur le bouton d'accélération, pour que chaque clic
+  // donne un retour immédiat (mécanique de clicker).
+  let pulseExpeditionId = $state<string | null>(null);
+
+  function boost(expeditionId: string) {
+    if (!game.boostExpedition(expeditionId)) return;
+    pulseExpeditionId = expeditionId;
+    setTimeout(() => {
+      if (pulseExpeditionId === expeditionId) pulseExpeditionId = null;
+    }, 160);
+  }
 
   function formatRemaining(ms: number): string {
     const totalSeconds = Math.ceil(ms / 1000);
@@ -59,6 +71,13 @@
             Retour dans <span class="timer">{formatRemaining(game.expeditionRemainingMs(expedition))}</span>
           </p>
           <div class="progress-bar"><div class="progress-fill" style={`width:${progressPct(expedition)}%`}></div></div>
+          <button
+            class="boost-btn"
+            class:pulse={pulseExpeditionId === expedition.id}
+            onclick={() => boost(expedition.id)}
+          >
+            <Icon name="sparkle" size={15} /> Explorer plus vite (-{EXPEDITION_CLICK_REDUCTION_MS / 1000}s)
+          </button>
         </div>
       {/if}
     </section>
@@ -150,6 +169,24 @@
     height: 100%;
     background: var(--bleu);
     border-radius: 999px;
+  }
+
+  .boost-btn {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    padding: 6px 12px;
+  }
+  .boost-btn.pulse {
+    animation: boost-pulse 0.16s ease;
+  }
+  @keyframes boost-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
   }
 
   .launch-panel {

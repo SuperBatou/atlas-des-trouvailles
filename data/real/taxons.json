@@ -136,5 +136,346 @@
     "classification": "Insecta > Lepidoptera > Pieridae > Gonepteryx",
     "codeTaxref": null,
     "sourceId": "gbif-occ-gonepteryx-rhamni-vdn"
+  },
+  {
+    "id": "phoenicopterus-roseus",
+    "nomScientifique": "Phoenicopterus roseus Pallas, 1811",
+    "nomFrancais": "Flamant rose",
+    "classification": "Aves > Phoenicopteriformes > Phoenicopteridae > Phoenicopterus",
+    "codeTaxref": null,
+    "sourceId": "src-camargue-tourduvalat-suivi-oiseaux"
+  },
+  {
+    "id": "ardea-purpurea",
+    "nomScientifique": "Ardea purpurea Linnaeus, 1766",
+    "nomFrancais": "Héron pourpré",
+    "classification": "Aves > Pelecaniformes > Ardeidae > Ardea",
+    "codeTaxref": null,
+    "sourceId": "src-camargue-tourduvalat-suivi-oiseaux"
+  },
+  {
+    "id": "bubulcus-ibis",
+    "nomScientifique": "Bubulcus ibis (Linnaeus, 1758)",
+    "nomFrancais": "Héron garde-bœufs",
+    "classification": "Aves > Pelecaniformes > Ardeidae > Bubulcus",
+    "codeTaxref": null,
+    "sourceId": "src-camargue-tourduvalat-suivi-oiseaux"
+  },
+  {
+    "id": "ciconia-ciconia",
+    "nomScientifique": "Ciconia ciconia (Linnaeus, 1758)",
+    "nomFrancais": "Cigogne blanche",
+    "classification": "Aves > Ciconiiformes > Ciconiidae > Ciconia",
+    "codeTaxref": null,
+    "sourceId": "src-camargue-tourduvalat-suivi-oiseaux"
+  },
+  {
+    "id": "emberiza-calandra",
+    "nomScientifique": "Emberiza calandra Linnaeus, 1758",
+    "nomFrancais": "Bruant proyer",
+    "classification": "Aves > Passeriformes > Emberizidae > Emberiza",
+    "codeTaxref": null,
+    "sourceId": "src-camargue-tourduvalat-suivi-oiseaux"
+  },
+  {
+    "id": "glareola-pratincola",
+    "nomScientifique": "Glareola pratincola (Linnaeus, 1766)",
+    "nomFrancais": "Glaréole à collier",
+    "classification": "Aves > Charadriiformes > Glareolidae > Glareola",
+    "codeTaxref": null,
+    "sourceId": "src-camargue-tourduvalat-suivi-oiseaux"
+  },
+  {
+    "id": "larus-genei",
+    "nomScientifique": "Larus genei Brehm, 1840",
+    "nomFrancais": "Goéland railleur",
+    "classification": "Aves > Charadriiformes > Laridae > Larus",
+    "codeTaxref": null,
+    "sourceId": "src-camargue-ramsar-fr346"
+  },
+  {
+    "id": "sternula-albifrons",
+    "nomScientifique": "Sternula albifrons (Pallas, 1764)",
+    "nomFrancais": "Sterne naine",
+    "classification": "Aves > Charadriiformes > Laridae > Sternula",
+    "codeTaxref": null,
+    "sourceId": "src-camargue-ramsar-fr346"
+  },
+  {
+    "id": "tamarix-gallica",
+    "nomScientifique": "Tamarix gallica L., 1753",
+    "nomFrancais": "Tamaris",
+    "classification": "Equisetopsida > Caryophyllales > Tamaricaceae > Tamarix",
+    "codeTaxref": null,
+    "sourceId": "src-camargue-natura2000-petite-camargue"
+  },
+  {
+    "id": "fraxinus-angustifolia",
+    "nomScientifique": "Fraxinus angustifolia Vahl, 1804",
+    "nomFrancais": "Frêne à feuilles étroites",
+    "classification": "Equisetopsida > Lamiales > Oleaceae > Fraxinus",
+    "codeTaxref": null,
+    "sourceId": "src-camargue-cirkwi-foret-riveraine"
+  },
+  {
+    "id": "pinus-halepensis",
+    "nomScientifique": "Pinus halepensis Mill., 1768",
+    "nomFrancais": "Pin d'Alep",
+    "classification": "Equisetopsida > Pinales > Pinaceae > Pinus",
+    "codeTaxref": null,
+    "sourceId": "src-camargue-znieff-930012432"
+  },
+  {
+    "id": "lestes-macrostigma",
+    "nomScientifique": "Lestes macrostigma (Eversmann, 1836)",
+    "nomFrancais": "Leste à grands stigmas",
+    "classification": "Insecta > Odonata > Lestidae > Lestes",
+    "codeTaxref": null,
+    "statutProtection": "En danger (liste rouge France), vulnérable (liste rouge PACA) ; bastions documentés à la Tour du Valat et au Marais du Vigueirat.",
+    "sourceId": "src-camargue-tourduvalat-lestes"
+  },
+  {
+    "id": "platalea-leucorodia",
+    "nomScientifique": "Platalea leucorodia Linnaeus, 1758",
+    "nomFrancais": "Spatule blanche",
+    "classification": "Aves > Pelecaniformes > Threskiornithidae > Platalea",
+    "codeTaxref": null,
+    "sourceId": "src-somme-ramsar-fr925"
+  },
+  {
+    "id": "recurvirostra-avosetta",
+    "nomScientifique": "Recurvirostra avosetta Linnaeus, 1758",
+    "nomFrancais": "Avocette élégante",
+    "classification": "Aves > Charadriiformes > Recurvirostridae > Recurvirostra",
+    "codeTaxref": null,
+    "sourceId": "src-somme-ramsar-fr925"
+  },
+  {
+    "id": "tadorna-tadorna",
+    "nomScientifique": "Tadorna tadorna (Linnaeus, 1758)",
+    "nomFrancais": "Tadorne de Belon",
+    "classification": "Aves > Anseriformes > Anatidae > Tadorna",
+    "codeTaxref": null,
+    "sourceId": "src-somme-ramsar-fr925"
+  },
+  {
+    "id": "spatula-clypeata",
+    "nomScientifique": "Spatula clypeata (Linnaeus, 1758)",
+    "nomFrancais": "Canard souchet",
+    "classification": "Aves > Anseriformes > Anatidae > Spatula",
+    "codeTaxref": null,
+    "sourceId": "src-somme-ramsar-fr925"
+  },
+  {
+    "id": "anas-acuta",
+    "nomScientifique": "Anas acuta Linnaeus, 1758",
+    "nomFrancais": "Canard pilet",
+    "classification": "Aves > Anseriformes > Anatidae > Anas",
+    "codeTaxref": null,
+    "sourceId": "src-somme-ramsar-fr925"
+  },
+  {
+    "id": "charadrius-alexandrinus",
+    "nomScientifique": "Charadrius alexandrinus Linnaeus, 1758",
+    "nomFrancais": "Gravelot à collier interrompu",
+    "classification": "Aves > Charadriiformes > Charadriidae > Charadrius",
+    "codeTaxref": null,
+    "sourceId": "src-somme-ramsar-fr925-risformer"
+  },
+  {
+    "id": "haematopus-ostralegus",
+    "nomScientifique": "Haematopus ostralegus Linnaeus, 1758",
+    "nomFrancais": "Huîtrier pie",
+    "classification": "Aves > Charadriiformes > Haematopodidae > Haematopus",
+    "codeTaxref": null,
+    "sourceId": "src-somme-routard"
+  },
+  {
+    "id": "numenius-arquata",
+    "nomScientifique": "Numenius arquata (Linnaeus, 1758)",
+    "nomFrancais": "Courlis cendré",
+    "classification": "Aves > Charadriiformes > Scolopacidae > Numenius",
+    "codeTaxref": null,
+    "sourceId": "src-somme-routard"
+  },
+  {
+    "id": "botaurus-stellaris",
+    "nomScientifique": "Botaurus stellaris (Linnaeus, 1758)",
+    "nomFrancais": "Butor étoilé",
+    "classification": "Aves > Pelecaniformes > Ardeidae > Botaurus",
+    "codeTaxref": null,
+    "statutProtection": "Annexe I de la directive Oiseaux 2009/147/CE ; déclin net documenté dans les marais arrière-littoraux.",
+    "sourceId": "src-somme-ramsar-fr925-risformer"
+  },
+  {
+    "id": "hippophae-rhamnoides",
+    "nomScientifique": "Hippophae rhamnoides L., 1753",
+    "nomFrancais": "Argousier",
+    "classification": "Equisetopsida > Rosales > Elaeagnaceae > Hippophae",
+    "codeTaxref": null,
+    "sourceId": "src-somme-eunis-fr2200346"
+  },
+  {
+    "id": "luscinia-svecica",
+    "nomScientifique": "Luscinia svecica (Linnaeus, 1758)",
+    "nomFrancais": "Gorgebleue à miroir blanc",
+    "classification": "Aves > Passeriformes > Muscicapidae > Luscinia",
+    "codeTaxref": null,
+    "sourceId": "src-briere-pnr-presentation"
+  },
+  {
+    "id": "chlidonias-niger",
+    "nomScientifique": "Chlidonias niger (Linnaeus, 1758)",
+    "nomFrancais": "Guifette noire",
+    "classification": "Aves > Charadriiformes > Laridae > Chlidonias",
+    "codeTaxref": null,
+    "sourceId": "src-briere-pnr-presentation"
+  },
+  {
+    "id": "locustella-luscinioides",
+    "nomScientifique": "Locustella luscinioides (Savi, 1824)",
+    "nomFrancais": "Locustelle luscinioïde",
+    "classification": "Aves > Passeriformes > Locustellidae > Locustella",
+    "codeTaxref": null,
+    "sourceId": "src-briere-pnr-presentation"
+  },
+  {
+    "id": "abies-alba",
+    "nomScientifique": "Abies alba Mill., 1759",
+    "nomFrancais": "Sapin pectiné",
+    "classification": "Equisetopsida > Pinales > Pinaceae > Abies",
+    "codeTaxref": null,
+    "sourceId": "src-volcans-guide-nature"
+  },
+  {
+    "id": "parnassius-apollo",
+    "nomScientifique": "Parnassius apollo (Linnaeus, 1758)",
+    "nomFrancais": "Apollon",
+    "classification": "Insecta > Lepidoptera > Papilionidae > Parnassius",
+    "codeTaxref": null,
+    "statutProtection": "Protégé en France ; en danger (EN) sur la liste rouge régionale Auvergne des papillons de jour.",
+    "sourceId": "src-volcans-inpn-parnassius-apollo"
+  },
+  {
+    "id": "lycaena-helle",
+    "nomScientifique": "Lycaena helle (Denis & Schiffermüller, 1775)",
+    "nomFrancais": "Cuivré de la Bistorte",
+    "classification": "Insecta > Lepidoptera > Lycaenidae > Lycaena",
+    "codeTaxref": null,
+    "statutProtection": "Cité en fiches ZNIEFF parmi les papillons de liste rouge régionale ; couvert par le plan national d'actions papillons.",
+    "sourceId": "src-volcans-pna-papillons"
+  },
+  {
+    "id": "falco-peregrinus",
+    "nomScientifique": "Falco peregrinus Tunstall, 1771",
+    "nomFrancais": "Faucon pèlerin",
+    "classification": "Aves > Falconiformes > Falconidae > Falco",
+    "codeTaxref": null,
+    "sourceId": "src-volcans-reserve-chaudefour-fiche"
+  },
+  {
+    "id": "corvus-corax",
+    "nomScientifique": "Corvus corax Linnaeus, 1758",
+    "nomFrancais": "Grand Corbeau",
+    "classification": "Aves > Passeriformes > Corvidae > Corvus",
+    "codeTaxref": null,
+    "sourceId": "src-volcans-inpn-fr3800466"
+  },
+  {
+    "id": "tichodroma-muraria",
+    "nomScientifique": "Tichodroma muraria (Linnaeus, 1758)",
+    "nomFrancais": "Tichodrome échelette",
+    "classification": "Aves > Passeriformes > Tichodromidae > Tichodroma",
+    "codeTaxref": null,
+    "sourceId": "src-volcans-inpn-fr3800466"
+  },
+  {
+    "id": "ptyonoprogne-rupestris",
+    "nomScientifique": "Ptyonoprogne rupestris (Scopoli, 1769)",
+    "nomFrancais": "Hirondelle des rochers",
+    "classification": "Aves > Passeriformes > Hirundinidae > Ptyonoprogne",
+    "codeTaxref": null,
+    "sourceId": "src-volcans-sancy-chaudefour-presentation"
+  },
+  {
+    "id": "turdus-torquatus",
+    "nomScientifique": "Turdus torquatus Linnaeus, 1758",
+    "nomFrancais": "Merle à plastron",
+    "classification": "Aves > Passeriformes > Turdidae > Turdus",
+    "codeTaxref": null,
+    "sourceId": "src-volcans-sancy-chaudefour-presentation"
+  },
+  {
+    "id": "bubo-bubo",
+    "nomScientifique": "Bubo bubo (Linnaeus, 1758)",
+    "nomFrancais": "Hibou grand-duc",
+    "classification": "Aves > Strigiformes > Strigidae > Bubo",
+    "codeTaxref": null,
+    "sourceId": "src-volcans-sancy-chaudefour-presentation"
+  },
+  {
+    "id": "pinus-pinaster",
+    "nomScientifique": "Pinus pinaster Aiton, 1789",
+    "nomFrancais": "Pin maritime",
+    "classification": "Equisetopsida > Pinales > Pinaceae > Pinus",
+    "codeTaxref": null,
+    "sourceId": "src-landes-petite-amazonie"
+  },
+  {
+    "id": "alcedo-atthis",
+    "nomScientifique": "Alcedo atthis (Linnaeus, 1758)",
+    "nomFrancais": "Martin-pêcheur d'Europe",
+    "classification": "Aves > Coraciiformes > Alcedinidae > Alcedo",
+    "codeTaxref": null,
+    "sourceId": "src-landes-depliant-leyre"
+  },
+  {
+    "id": "onychogomphus-uncatus",
+    "nomScientifique": "Onychogomphus uncatus (Charpentier, 1840)",
+    "nomFrancais": "Gomphe à crochets",
+    "classification": "Insecta > Odonata > Gomphidae > Onychogomphus",
+    "codeTaxref": null,
+    "sourceId": "src-landes-depliant-leyre"
+  },
+  {
+    "id": "pinus-nigra-laricio",
+    "nomScientifique": "Pinus nigra subsp. laricio (Poir.) Maire",
+    "nomFrancais": "Pin laricio",
+    "classification": "Equisetopsida > Pinales > Pinaceae > Pinus",
+    "codeTaxref": null,
+    "sourceId": "src-broceliande-onf-amenagement"
+  },
+  {
+    "id": "castanea-sativa",
+    "nomScientifique": "Castanea sativa Mill., 1768",
+    "nomFrancais": "Châtaignier",
+    "classification": "Equisetopsida > Fagales > Fagaceae > Castanea",
+    "codeTaxref": null,
+    "sourceId": "src-broceliande-onf-amenagement"
+  },
+  {
+    "id": "pseudotsuga-menziesii",
+    "nomScientifique": "Pseudotsuga menziesii (Mirb.) Franco, 1950",
+    "nomFrancais": "Douglas",
+    "classification": "Equisetopsida > Pinales > Pinaceae > Pseudotsuga",
+    "codeTaxref": null,
+    "sourceId": "src-broceliande-onf-amenagement"
+  },
+  {
+    "id": "caprimulgus-europaeus",
+    "nomScientifique": "Caprimulgus europaeus Linnaeus, 1758",
+    "nomFrancais": "Engoulevent d'Europe",
+    "classification": "Aves > Caprimulgiformes > Caprimulgidae > Caprimulgus",
+    "codeTaxref": null,
+    "sourceId": "src-broceliande-etude-engoulevent"
+  },
+  {
+    "id": "euphydryas-aurinia",
+    "nomScientifique": "Euphydryas aurinia (Rottemburg, 1775)",
+    "nomFrancais": "Damier de la Succise",
+    "classification": "Insecta > Lepidoptera > Nymphalidae > Euphydryas",
+    "codeTaxref": null,
+    "statutProtection": "Espèce désignée pour le site Natura 2000 FR5300005, qui couvre la forêt de Paimpont.",
+    "sourceId": "src-broceliande-natura2000-fr5300005"
   }
 ]

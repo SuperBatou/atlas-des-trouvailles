@@ -145,5 +145,180 @@
     "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Gonepteryx%20rhamni&geoDistance=48.8606,7.32,15km&facet=year&facetLimit=300",
     "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du siège du parc (La Petite-Pierre), pas le périmètre officiel (à affiner, voir data/AUDIT_SOURCES.md).",
     "dateConsultation": "2026-11-29"
+  },
+  {
+    "id": "src-wikipedia-liste-pnr",
+    "nom": "Liste des parcs naturels régionaux de France (Wikipédia FR)",
+    "url": "https://fr.wikipedia.org/wiki/Liste_des_parcs_naturels_r%C3%A9gionaux_de_France",
+    "licence": "Wikipédia : CC BY-SA 4.0 (texte) ; licence des médias à vérifier séparément si réutilisés. Utilisé uniquement pour confirmer le statut officiel de parc naturel régional, la région et l'année de création — pas une source d'espèces.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-camargue-tourduvalat-suivi-oiseaux",
+    "nom": "Tour du Valat — Suivi des oiseaux nicheurs en Camargue",
+    "url": "https://tourduvalat.org/actualites-projets/suivi-des-oiseaux-nicheurs-a-la-tour-du-valat-des-resultats-en-constante-evolution",
+    "licence": "Site institutionnel de recherche (Tour du Valat) ; citation de la source requise, pas de réutilisation commerciale confirmée.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-camargue-ramsar-fr346",
+    "nom": "Fiche descriptive Ramsar — Camargue (FR346)",
+    "url": "https://rsis.ramsar.org/RISapp/files/871/documents/FR346_lit201130__summary_sheet_FR.pdf",
+    "licence": "Convention de Ramsar : fiche descriptive officielle publique, citation de la source requise.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-camargue-natura2000-petite-camargue",
+    "nom": "Fiches habitats d'intérêt communautaire — Petite Camargue (Natura 2000)",
+    "url": "https://www.occitanie.developpement-durable.gouv.fr/IMG/pdf/FichesHabitatsInteretCommunautaire_PetiteCamargue2011_cle0224d3.pdf",
+    "licence": "Document public de l'État (DREAL Occitanie) ; réutilisation des informations publiques, citation de la source requise.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-camargue-cirkwi-foret-riveraine",
+    "nom": "Cirkwi — La forêt riveraine (ripisylve du Rhône, Camargue)",
+    "url": "https://www.cirkwi.com/en/point-interet/1386620-the-riparian-forest",
+    "licence": "Contenu éditorial de plateforme touristique, non scientifique ; cité ici seulement pour confirmer la présence documentée du frêne en ripisylve, à reconfirmer avant toute utilisation plus poussée.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-camargue-znieff-930012432",
+    "nom": "ZNIEFF 930012432 (INPN) — secteur Petite Camargue",
+    "url": "https://inpn.mnhn.fr/docs/ZNIEFF/znieffpdf/930012432.pdf",
+    "licence": "INPN/MNHN : document public, Licence Ouverte Etalab pour les données non sensibles.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-camargue-tourduvalat-lestes",
+    "nom": "Tour du Valat — Dynamique de Lestes macrostigma en Camargue",
+    "url": "https://tourduvalat.org/wp-content/uploads/2024/12/Roger-S.-2025-Dynamique-Lmacrostigma-Camargue.pdf",
+    "licence": "Site institutionnel de recherche (Tour du Valat) ; citation de la source requise.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-somme-ramsar-fr925",
+    "nom": "Fiche descriptive Ramsar — Baie de Somme (FR925)",
+    "url": "https://rsisd10.unepgrid.ch/RISapp/files/3523727/documents/FR925_lit201130__summary_sheet_FR.pdf",
+    "licence": "Convention de Ramsar : fiche descriptive officielle publique, citation de la source requise.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-somme-ramsar-fr925-risformer",
+    "nom": "Fiche descriptive Ramsar (variante RISformer) — Baie de Somme (FR925)",
+    "url": "https://rsis.ramsar.org/RISapp/files/RISrep/FR925RISformer_150317.pdf",
+    "licence": "Convention de Ramsar : fiche descriptive officielle publique, citation de la source requise.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-somme-routard",
+    "nom": "Routard — Baie de Somme, la Picardie des grands espaces",
+    "url": "https://www.routard.com/idees-week-end/cid136777-baie-de-somme-la-picardie-des-grands-espaces.html",
+    "licence": "Contenu éditorial de guide touristique, non scientifique ; cité ici seulement pour confirmer des observations documentées de refuge hivernal, à reconfirmer avant toute utilisation plus poussée.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-somme-eunis-fr2200346",
+    "nom": "EUNIS — site Natura 2000 FR2200346 (Marquenterre, dunes à argousier)",
+    "url": "https://eunis.eea.europa.eu/sites/FR2200346",
+    "licence": "Agence européenne de l'environnement (EUNIS) : base publique de sites Natura 2000.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-briere-pnr-presentation",
+    "nom": "Document de présentation du Parc naturel régional de Brière",
+    "url": "https://www.parcs-naturels-regionaux.fr/sites/federationpnr/files/document/centre_de_ressources/briere_appli.pdf",
+    "licence": "Fédération des parcs naturels régionaux de France : document public institutionnel, citation de la source requise.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-volcans-guide-nature",
+    "nom": "Guide nature du Parc naturel régional des Volcans d'Auvergne",
+    "url": "https://www.sancy.com/uploads/2021/11/guide_nature_partie1_2021.pdf",
+    "licence": "Document institutionnel public (office de tourisme / PNR), citation de la source requise.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-volcans-depliant-tourbieres",
+    "nom": "Dépliant du Parc naturel régional des Volcans d'Auvergne — tourbières",
+    "url": "https://www.parcs-naturels-regionaux.fr/sites/federationpnr/files/document/centre_de_ressources/archive_avant_2016/guidenature%20PNRVA.pdf",
+    "licence": "Fédération des parcs naturels régionaux de France : document public institutionnel, citation de la source requise.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-volcans-inpn-parnassius-apollo",
+    "nom": "Fiche espèce INPN — Parnassius apollo (cd_nom 608258)",
+    "url": "https://inpn.mnhn.fr/espece/cd_nom/608258",
+    "licence": "INPN/MNHN : document public, Licence Ouverte Etalab pour les données non sensibles.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-volcans-pna-papillons",
+    "nom": "Plan national d'actions papillons de jour — PACA/Auvergne (Lycaena helle)",
+    "url": "https://www.auvergne-rhone-alpes.developpement-durable.gouv.fr/IMG/pdf/pna_panox_papillon-vf.pdf",
+    "licence": "Document public de l'État (DREAL Auvergne-Rhône-Alpes), citation de la source requise.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-volcans-reserve-chaudefour-fiche",
+    "nom": "Fiche de présentation de la réserve naturelle de la Vallée de Chaudefour",
+    "url": "https://www.auvergne-rhone-alpes.developpement-durable.gouv.fr/IMG/pdf/vallee_de_chaudefour_fiche_de_presentation.pdf",
+    "licence": "Document public de l'État (DREAL Auvergne-Rhône-Alpes), citation de la source requise.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-volcans-inpn-fr3800466",
+    "nom": "INPN — espace protégé FR3800466 (réserve naturelle de Chaudefour), liste des espèces",
+    "url": "https://inpn.mnhn.fr/espace/protege/FR3800466/tab/especes",
+    "licence": "INPN/MNHN : document public, Licence Ouverte Etalab pour les données non sensibles.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-volcans-sancy-chaudefour-presentation",
+    "nom": "Présentation de la réserve naturelle de Chaudefour (sancy.com)",
+    "url": "https://www.sancy.com/patrimoine-naturel/reserve-naturelle-de-chaudefour/",
+    "licence": "Site institutionnel (office de tourisme du Sancy), citation de la source requise.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-landes-petite-amazonie",
+    "nom": "« 100 km de petite Amazonie » — vallées de la Leyre, Landes de Gascogne",
+    "url": "https://www.journee-mondiale.com/100-km-de-petite-amazonie-naviguez-sur-la-leyre-au-c-ur-des-landes-de-gascogne-3693.htm",
+    "licence": "Contenu éditorial, non scientifique ; cité ici seulement pour la proportion de pin maritime, documentée par ailleurs comme essence dominante du massif.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-landes-depliant-leyre",
+    "nom": "Dépliant du Parc naturel régional des Landes de Gascogne — « Vallées de la Leyre »",
+    "url": "https://www.parcs-naturels-regionaux.fr/sites/federationpnr/files/document/parcs/depliant_leyre.pdf",
+    "licence": "Fédération des parcs naturels régionaux de France : document public institutionnel, citation de la source requise.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-landes-dossier-presse-tourisme",
+    "nom": "Dossier de presse tourisme — Parc naturel régional des Landes de Gascogne",
+    "url": "https://www.parcs-naturels-regionaux.fr/sites/federationpnr/files/document/parcs/dp-tourisme2019.pdf",
+    "licence": "Fédération des parcs naturels régionaux de France : document public institutionnel, citation de la source requise.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-broceliande-onf-amenagement",
+    "nom": "Document d'aménagement ONF — forêt domaniale de Gaël-Paimpont (2018-2035)",
+    "url": "https://onf.fr/++amgt++A025291S/++zfiles++4b30c7e5",
+    "licence": "Office national des forêts : document de gestion public, citation de la source requise.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-broceliande-etude-engoulevent",
+    "nom": "Étude 2014 (Guilbon & Morel) — Engoulevent d'Europe, étang de l'Abbaye, Paimpont",
+    "url": "https://broceliande.brecilien.org/IMG/pdf/2014_oiseaux_engoulevent_etang_de_l_abbaye_paimpont_35_sguilbon_rmorel.pdf",
+    "licence": "Étude naturaliste publique, citation de la source requise.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-broceliande-natura2000-fr5300005",
+    "nom": "Annexe de désignation du site Natura 2000 FR5300005 (forêt de Paimpont)",
+    "url": "https://www.consultations-publiques.developpement-durable.gouv.fr/IMG/doc/FR5300005_Annexe.doc",
+    "licence": "Document public de l'État, citation de la source requise.",
+    "dateConsultation": "2026-11-30"
   }
 ]

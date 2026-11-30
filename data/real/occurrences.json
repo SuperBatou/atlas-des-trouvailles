@@ -6,7 +6,7 @@
     "statut": "non_estime",
     "sourceId": "pnr-fo-obs-quercus-robur",
     "dateEstimation": "2026-11-28",
-    "indiceSignalement": { "nombreObservations": 212, "nombreCommunes": 37, "premiereAnnee": 1996, "derniereAnnee": 2026 }
+    "indiceSignalement": {"nombreObservations":212,"nombreCommunes":37,"premiereAnnee":1996,"derniereAnnee":2026}
   },
   {
     "id": "occ-turdus-merula-foret-orient",
@@ -15,7 +15,7 @@
     "statut": "non_estime",
     "sourceId": "pnr-fo-obs-turdus-merula",
     "dateEstimation": "2026-11-28",
-    "indiceSignalement": { "nombreObservations": 3399, "nombreCommunes": 50, "premiereAnnee": 1996, "derniereAnnee": 2026 }
+    "indiceSignalement": {"nombreObservations":3399,"nombreCommunes":50,"premiereAnnee":1996,"derniereAnnee":2026}
   },
   {
     "id": "occ-coccinella-septempunctata-foret-orient",
@@ -24,7 +24,7 @@
     "statut": "non_estime",
     "sourceId": "pnr-fo-obs-coccinella-septempunctata",
     "dateEstimation": "2026-11-28",
-    "indiceSignalement": { "nombreObservations": 20, "nombreCommunes": 10, "premiereAnnee": 2019, "derniereAnnee": 2025 }
+    "indiceSignalement": {"nombreObservations":20,"nombreCommunes":10,"premiereAnnee":2019,"derniereAnnee":2025}
   },
   {
     "id": "occ-fagus-sylvatica-foret-orient",
@@ -33,7 +33,7 @@
     "statut": "non_estime",
     "sourceId": "pnr-fo-obs-fagus-sylvatica",
     "dateEstimation": "2026-11-29",
-    "indiceSignalement": { "nombreObservations": 119, "nombreCommunes": 17, "premiereAnnee": 2006, "derniereAnnee": 2026 }
+    "indiceSignalement": {"nombreObservations":119,"nombreCommunes":17,"premiereAnnee":2006,"derniereAnnee":2026}
   },
   {
     "id": "occ-cyanistes-caeruleus-foret-orient",
@@ -42,7 +42,7 @@
     "statut": "non_estime",
     "sourceId": "pnr-fo-obs-cyanistes-caeruleus",
     "dateEstimation": "2026-11-29",
-    "indiceSignalement": { "nombreObservations": 1833, "nombreCommunes": 46, "premiereAnnee": 2000, "derniereAnnee": 2026 }
+    "indiceSignalement": {"nombreObservations":1833,"nombreCommunes":46,"premiereAnnee":2000,"derniereAnnee":2026}
   },
   {
     "id": "occ-grus-grus-foret-orient",
@@ -51,7 +51,7 @@
     "statut": "non_estime",
     "sourceId": "pnr-fo-obs-grus-grus",
     "dateEstimation": "2026-11-29",
-    "indiceSignalement": { "nombreObservations": 877, "nombreCommunes": 31, "premiereAnnee": 1991, "derniereAnnee": 2026 }
+    "indiceSignalement": {"nombreObservations":877,"nombreCommunes":31,"premiereAnnee":1991,"derniereAnnee":2026}
   },
   {
     "id": "occ-aglais-io-foret-orient",
@@ -60,7 +60,7 @@
     "statut": "non_estime",
     "sourceId": "pnr-fo-obs-aglais-io",
     "dateEstimation": "2026-11-29",
-    "indiceSignalement": { "nombreObservations": 124, "nombreCommunes": 25, "premiereAnnee": 2010, "derniereAnnee": 2026 }
+    "indiceSignalement": {"nombreObservations":124,"nombreCommunes":25,"premiereAnnee":2010,"derniereAnnee":2026}
   },
   {
     "id": "occ-saturnia-pavonia-foret-orient",
@@ -69,7 +69,7 @@
     "statut": "non_estime",
     "sourceId": "pnr-fo-obs-saturnia-pavonia",
     "dateEstimation": "2026-11-29",
-    "indiceSignalement": { "nombreObservations": 2, "nombreCommunes": 2, "premiereAnnee": 2021, "derniereAnnee": 2022 }
+    "indiceSignalement": {"nombreObservations":2,"nombreCommunes":2,"premiereAnnee":2021,"derniereAnnee":2022}
   },
   {
     "id": "occ-fagus-sylvatica-montagne-de-reims",
@@ -78,7 +78,7 @@
     "statut": "non_estime",
     "sourceId": "gbif-occ-fagus-sylvatica-mdr",
     "dateEstimation": "2026-11-29",
-    "indiceSignalement": { "nombreObservations": 984, "premiereAnnee": 1961, "derniereAnnee": 2026 }
+    "indiceSignalement": {"nombreObservations":984,"premiereAnnee":1961,"derniereAnnee":2026}
   },
   {
     "id": "occ-dryocopus-martius-montagne-de-reims",
@@ -87,7 +87,7 @@
     "statut": "non_estime",
     "sourceId": "gbif-occ-dryocopus-martius-mdr",
     "dateEstimation": "2026-11-29",
-    "indiceSignalement": { "nombreObservations": 204, "premiereAnnee": 1978, "derniereAnnee": 2024 }
+    "indiceSignalement": {"nombreObservations":204,"premiereAnnee":1978,"derniereAnnee":2024}
   },
   {
     "id": "occ-iphiclides-podalirius-montagne-de-reims",
@@ -96,7 +96,7 @@
     "statut": "non_estime",
     "sourceId": "gbif-occ-iphiclides-podalirius-mdr",
     "dateEstimation": "2026-11-29",
-    "indiceSignalement": { "nombreObservations": 82, "premiereAnnee": 2010, "derniereAnnee": 2026 }
+    "indiceSignalement": {"nombreObservations":82,"premiereAnnee":2010,"derniereAnnee":2026}
   },
   {
     "id": "occ-pinus-sylvestris-vosges-du-nord",
@@ -105,7 +105,7 @@
     "statut": "non_estime",
     "sourceId": "gbif-occ-pinus-sylvestris-vdn",
     "dateEstimation": "2026-11-29",
-    "indiceSignalement": { "nombreObservations": 662, "premiereAnnee": 1950, "derniereAnnee": 2026 }
+    "indiceSignalement": {"nombreObservations":662,"premiereAnnee":1950,"derniereAnnee":2026}
   },
   {
     "id": "occ-quercus-petraea-vosges-du-nord",
@@ -114,7 +114,7 @@
     "statut": "non_estime",
     "sourceId": "gbif-occ-quercus-petraea-vdn",
     "dateEstimation": "2026-11-29",
-    "indiceSignalement": { "nombreObservations": 1015, "premiereAnnee": 1975, "derniereAnnee": 2025 }
+    "indiceSignalement": {"nombreObservations":1015,"premiereAnnee":1975,"derniereAnnee":2025}
   },
   {
     "id": "occ-dendrocopos-major-vosges-du-nord",
@@ -123,7 +123,7 @@
     "statut": "non_estime",
     "sourceId": "gbif-occ-dendrocopos-major-vdn",
     "dateEstimation": "2026-11-29",
-    "indiceSignalement": { "nombreObservations": 727, "premiereAnnee": 1978, "derniereAnnee": 2026 }
+    "indiceSignalement": {"nombreObservations":727,"premiereAnnee":1978,"derniereAnnee":2026}
   },
   {
     "id": "occ-troglodytes-troglodytes-vosges-du-nord",
@@ -132,7 +132,7 @@
     "statut": "non_estime",
     "sourceId": "gbif-occ-troglodytes-troglodytes-vdn",
     "dateEstimation": "2026-11-29",
-    "indiceSignalement": { "nombreObservations": 386, "premiereAnnee": 1978, "derniereAnnee": 2026 }
+    "indiceSignalement": {"nombreObservations":386,"premiereAnnee":1978,"derniereAnnee":2026}
   },
   {
     "id": "occ-ciconia-nigra-vosges-du-nord",
@@ -141,7 +141,7 @@
     "statut": "non_estime",
     "sourceId": "gbif-occ-ciconia-nigra-vdn",
     "dateEstimation": "2026-11-29",
-    "indiceSignalement": { "nombreObservations": 6, "premiereAnnee": 2022, "derniereAnnee": 2026 }
+    "indiceSignalement": {"nombreObservations":6,"premiereAnnee":2022,"derniereAnnee":2026}
   },
   {
     "id": "occ-lucanus-cervus-vosges-du-nord",
@@ -150,7 +150,7 @@
     "statut": "non_estime",
     "sourceId": "gbif-occ-lucanus-cervus-vdn",
     "dateEstimation": "2026-11-29",
-    "indiceSignalement": { "nombreObservations": 82, "premiereAnnee": 2005, "derniereAnnee": 2026 }
+    "indiceSignalement": {"nombreObservations":82,"premiereAnnee":2005,"derniereAnnee":2026}
   },
   {
     "id": "occ-gonepteryx-rhamni-vosges-du-nord",
@@ -159,6 +159,430 @@
     "statut": "non_estime",
     "sourceId": "gbif-occ-gonepteryx-rhamni-vdn",
     "dateEstimation": "2026-11-29",
-    "indiceSignalement": { "nombreObservations": 104, "premiereAnnee": 1996, "derniereAnnee": 2026 }
+    "indiceSignalement": {"nombreObservations":104,"premiereAnnee":1996,"derniereAnnee":2026}
+  },
+  {
+    "id": "occ-phoenicopterus-roseus-camargue",
+    "taxonId": "phoenicopterus-roseus",
+    "zoneId": "zone-camargue",
+    "statut": "non_estime",
+    "sourceId": "src-camargue-tourduvalat-suivi-oiseaux",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-ardea-purpurea-camargue",
+    "taxonId": "ardea-purpurea",
+    "zoneId": "zone-camargue",
+    "statut": "non_estime",
+    "sourceId": "src-camargue-tourduvalat-suivi-oiseaux",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-bubulcus-ibis-camargue",
+    "taxonId": "bubulcus-ibis",
+    "zoneId": "zone-camargue",
+    "statut": "non_estime",
+    "sourceId": "src-camargue-tourduvalat-suivi-oiseaux",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-ciconia-ciconia-camargue",
+    "taxonId": "ciconia-ciconia",
+    "zoneId": "zone-camargue",
+    "statut": "non_estime",
+    "sourceId": "src-camargue-tourduvalat-suivi-oiseaux",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-emberiza-calandra-camargue",
+    "taxonId": "emberiza-calandra",
+    "zoneId": "zone-camargue",
+    "statut": "non_estime",
+    "sourceId": "src-camargue-tourduvalat-suivi-oiseaux",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-glareola-pratincola-camargue",
+    "taxonId": "glareola-pratincola",
+    "zoneId": "zone-camargue",
+    "statut": "non_estime",
+    "sourceId": "src-camargue-tourduvalat-suivi-oiseaux",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-larus-genei-camargue",
+    "taxonId": "larus-genei",
+    "zoneId": "zone-camargue",
+    "statut": "non_estime",
+    "sourceId": "src-camargue-ramsar-fr346",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-sternula-albifrons-camargue",
+    "taxonId": "sternula-albifrons",
+    "zoneId": "zone-camargue",
+    "statut": "non_estime",
+    "sourceId": "src-camargue-ramsar-fr346",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-tamarix-gallica-camargue",
+    "taxonId": "tamarix-gallica",
+    "zoneId": "zone-camargue",
+    "statut": "non_estime",
+    "sourceId": "src-camargue-natura2000-petite-camargue",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-fraxinus-angustifolia-camargue",
+    "taxonId": "fraxinus-angustifolia",
+    "zoneId": "zone-camargue",
+    "statut": "non_estime",
+    "sourceId": "src-camargue-cirkwi-foret-riveraine",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-pinus-halepensis-camargue",
+    "taxonId": "pinus-halepensis",
+    "zoneId": "zone-camargue",
+    "statut": "non_estime",
+    "sourceId": "src-camargue-znieff-930012432",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-lestes-macrostigma-camargue",
+    "taxonId": "lestes-macrostigma",
+    "zoneId": "zone-camargue",
+    "statut": "non_estime",
+    "sourceId": "src-camargue-tourduvalat-lestes",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-platalea-leucorodia-baie-de-somme",
+    "taxonId": "platalea-leucorodia",
+    "zoneId": "zone-baie-de-somme",
+    "statut": "non_estime",
+    "sourceId": "src-somme-ramsar-fr925",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-recurvirostra-avosetta-baie-de-somme",
+    "taxonId": "recurvirostra-avosetta",
+    "zoneId": "zone-baie-de-somme",
+    "statut": "non_estime",
+    "sourceId": "src-somme-ramsar-fr925",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-tadorna-tadorna-baie-de-somme",
+    "taxonId": "tadorna-tadorna",
+    "zoneId": "zone-baie-de-somme",
+    "statut": "non_estime",
+    "sourceId": "src-somme-ramsar-fr925",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-spatula-clypeata-baie-de-somme",
+    "taxonId": "spatula-clypeata",
+    "zoneId": "zone-baie-de-somme",
+    "statut": "non_estime",
+    "sourceId": "src-somme-ramsar-fr925",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-anas-acuta-baie-de-somme",
+    "taxonId": "anas-acuta",
+    "zoneId": "zone-baie-de-somme",
+    "statut": "non_estime",
+    "sourceId": "src-somme-ramsar-fr925",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-charadrius-alexandrinus-baie-de-somme",
+    "taxonId": "charadrius-alexandrinus",
+    "zoneId": "zone-baie-de-somme",
+    "statut": "non_estime",
+    "sourceId": "src-somme-ramsar-fr925-risformer",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-haematopus-ostralegus-baie-de-somme",
+    "taxonId": "haematopus-ostralegus",
+    "zoneId": "zone-baie-de-somme",
+    "statut": "non_estime",
+    "sourceId": "src-somme-routard",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-numenius-arquata-baie-de-somme",
+    "taxonId": "numenius-arquata",
+    "zoneId": "zone-baie-de-somme",
+    "statut": "non_estime",
+    "sourceId": "src-somme-routard",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-botaurus-stellaris-baie-de-somme",
+    "taxonId": "botaurus-stellaris",
+    "zoneId": "zone-baie-de-somme",
+    "statut": "non_estime",
+    "sourceId": "src-somme-ramsar-fr925-risformer",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-hippophae-rhamnoides-baie-de-somme",
+    "taxonId": "hippophae-rhamnoides",
+    "zoneId": "zone-baie-de-somme",
+    "statut": "non_estime",
+    "sourceId": "src-somme-eunis-fr2200346",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-luscinia-svecica-briere",
+    "taxonId": "luscinia-svecica",
+    "zoneId": "zone-briere",
+    "statut": "non_estime",
+    "sourceId": "src-briere-pnr-presentation",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-chlidonias-niger-briere",
+    "taxonId": "chlidonias-niger",
+    "zoneId": "zone-briere",
+    "statut": "non_estime",
+    "sourceId": "src-briere-pnr-presentation",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-locustella-luscinioides-briere",
+    "taxonId": "locustella-luscinioides",
+    "zoneId": "zone-briere",
+    "statut": "non_estime",
+    "sourceId": "src-briere-pnr-presentation",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-platalea-leucorodia-briere",
+    "taxonId": "platalea-leucorodia",
+    "zoneId": "zone-briere",
+    "statut": "non_estime",
+    "sourceId": "src-briere-pnr-presentation",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-botaurus-stellaris-briere",
+    "taxonId": "botaurus-stellaris",
+    "zoneId": "zone-briere",
+    "statut": "non_estime",
+    "sourceId": "src-briere-pnr-presentation",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-fagus-sylvatica-volcans-auvergne",
+    "taxonId": "fagus-sylvatica",
+    "zoneId": "zone-volcans-auvergne",
+    "statut": "non_estime",
+    "sourceId": "src-volcans-guide-nature",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-abies-alba-volcans-auvergne",
+    "taxonId": "abies-alba",
+    "zoneId": "zone-volcans-auvergne",
+    "statut": "non_estime",
+    "sourceId": "src-volcans-guide-nature",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-quercus-robur-volcans-auvergne",
+    "taxonId": "quercus-robur",
+    "zoneId": "zone-volcans-auvergne",
+    "statut": "non_estime",
+    "sourceId": "src-volcans-guide-nature",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-quercus-petraea-volcans-auvergne",
+    "taxonId": "quercus-petraea",
+    "zoneId": "zone-volcans-auvergne",
+    "statut": "non_estime",
+    "sourceId": "src-volcans-guide-nature",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-pinus-sylvestris-volcans-auvergne",
+    "taxonId": "pinus-sylvestris",
+    "zoneId": "zone-volcans-auvergne",
+    "statut": "non_estime",
+    "sourceId": "src-volcans-depliant-tourbieres",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-parnassius-apollo-volcans-auvergne",
+    "taxonId": "parnassius-apollo",
+    "zoneId": "zone-volcans-auvergne",
+    "statut": "non_estime",
+    "sourceId": "src-volcans-inpn-parnassius-apollo",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-lycaena-helle-volcans-auvergne",
+    "taxonId": "lycaena-helle",
+    "zoneId": "zone-volcans-auvergne",
+    "statut": "non_estime",
+    "sourceId": "src-volcans-pna-papillons",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-falco-peregrinus-volcans-auvergne",
+    "taxonId": "falco-peregrinus",
+    "zoneId": "zone-volcans-auvergne",
+    "statut": "non_estime",
+    "sourceId": "src-volcans-reserve-chaudefour-fiche",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-corvus-corax-volcans-auvergne",
+    "taxonId": "corvus-corax",
+    "zoneId": "zone-volcans-auvergne",
+    "statut": "non_estime",
+    "sourceId": "src-volcans-inpn-fr3800466",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-tichodroma-muraria-volcans-auvergne",
+    "taxonId": "tichodroma-muraria",
+    "zoneId": "zone-volcans-auvergne",
+    "statut": "non_estime",
+    "sourceId": "src-volcans-inpn-fr3800466",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-ptyonoprogne-rupestris-volcans-auvergne",
+    "taxonId": "ptyonoprogne-rupestris",
+    "zoneId": "zone-volcans-auvergne",
+    "statut": "non_estime",
+    "sourceId": "src-volcans-sancy-chaudefour-presentation",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-turdus-torquatus-volcans-auvergne",
+    "taxonId": "turdus-torquatus",
+    "zoneId": "zone-volcans-auvergne",
+    "statut": "non_estime",
+    "sourceId": "src-volcans-sancy-chaudefour-presentation",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-bubo-bubo-volcans-auvergne",
+    "taxonId": "bubo-bubo",
+    "zoneId": "zone-volcans-auvergne",
+    "statut": "non_estime",
+    "sourceId": "src-volcans-sancy-chaudefour-presentation",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-pinus-pinaster-landes-de-gascogne",
+    "taxonId": "pinus-pinaster",
+    "zoneId": "zone-landes-de-gascogne",
+    "statut": "non_estime",
+    "sourceId": "src-landes-petite-amazonie",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-alcedo-atthis-landes-de-gascogne",
+    "taxonId": "alcedo-atthis",
+    "zoneId": "zone-landes-de-gascogne",
+    "statut": "non_estime",
+    "sourceId": "src-landes-depliant-leyre",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-grus-grus-landes-de-gascogne",
+    "taxonId": "grus-grus",
+    "zoneId": "zone-landes-de-gascogne",
+    "statut": "non_estime",
+    "sourceId": "src-landes-dossier-presse-tourisme",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-onychogomphus-uncatus-landes-de-gascogne",
+    "taxonId": "onychogomphus-uncatus",
+    "zoneId": "zone-landes-de-gascogne",
+    "statut": "non_estime",
+    "sourceId": "src-landes-depliant-leyre",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-quercus-petraea-broceliande",
+    "taxonId": "quercus-petraea",
+    "zoneId": "zone-broceliande",
+    "statut": "non_estime",
+    "sourceId": "src-broceliande-onf-amenagement",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-pinus-sylvestris-broceliande",
+    "taxonId": "pinus-sylvestris",
+    "zoneId": "zone-broceliande",
+    "statut": "non_estime",
+    "sourceId": "src-broceliande-onf-amenagement",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-pinus-pinaster-broceliande",
+    "taxonId": "pinus-pinaster",
+    "zoneId": "zone-broceliande",
+    "statut": "non_estime",
+    "sourceId": "src-broceliande-onf-amenagement",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-pinus-nigra-laricio-broceliande",
+    "taxonId": "pinus-nigra-laricio",
+    "zoneId": "zone-broceliande",
+    "statut": "non_estime",
+    "sourceId": "src-broceliande-onf-amenagement",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-castanea-sativa-broceliande",
+    "taxonId": "castanea-sativa",
+    "zoneId": "zone-broceliande",
+    "statut": "non_estime",
+    "sourceId": "src-broceliande-onf-amenagement",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-pseudotsuga-menziesii-broceliande",
+    "taxonId": "pseudotsuga-menziesii",
+    "zoneId": "zone-broceliande",
+    "statut": "non_estime",
+    "sourceId": "src-broceliande-onf-amenagement",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-fagus-sylvatica-broceliande",
+    "taxonId": "fagus-sylvatica",
+    "zoneId": "zone-broceliande",
+    "statut": "non_estime",
+    "sourceId": "src-broceliande-onf-amenagement",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-caprimulgus-europaeus-broceliande",
+    "taxonId": "caprimulgus-europaeus",
+    "zoneId": "zone-broceliande",
+    "statut": "non_estime",
+    "sourceId": "src-broceliande-etude-engoulevent",
+    "dateEstimation": "2026-11-30"
+  },
+  {
+    "id": "occ-euphydryas-aurinia-broceliande",
+    "taxonId": "euphydryas-aurinia",
+    "zoneId": "zone-broceliande",
+    "statut": "non_estime",
+    "sourceId": "src-broceliande-natura2000-fr5300005",
+    "dateEstimation": "2026-11-30"
   }
 ]

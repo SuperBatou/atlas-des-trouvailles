@@ -3,6 +3,10 @@
   import {
     sacocheUpgradeCost,
     jumellesUpgradeCost,
+    loupeUpgradeCost,
+    LOUPE_MAX_LEVEL,
+    loupeSpotBonus,
+    loupeDecoyReduction,
     assistantCost,
     guideUpgradeCost,
     expeditionDurationMs,
@@ -20,6 +24,9 @@
 
   const nextSacocheCost = $derived(sacocheUpgradeCost(game.upgrades.sacocheLevel));
   const nextJumellesCost = $derived(jumellesUpgradeCost(game.upgrades.jumellesLevel));
+  const nextLoupeCost = $derived(loupeUpgradeCost(game.upgrades.loupeLevel));
+  const loupeSpotBonusNow = $derived(loupeSpotBonus(game.upgrades.loupeLevel));
+  const loupeDecoyReductionNow = $derived(loupeDecoyReduction(game.upgrades.loupeLevel));
   const nextAssistantCost = $derived(assistantCost(game.upgrades.assistants));
   const nextGuideCost = $derived(guideUpgradeCost(game.upgrades.guideLevel));
   const jumellesBoostPct = $derived(game.upgrades.jumellesLevel * 50);
@@ -50,6 +57,7 @@
   <p class="muted">Équipement de terrain — les coûts et effets sont provisoires, à calibrer.</p>
 </section>
 
+<h3 class="category-banner"><Icon name="map" size={18} /> Expédition</h3>
 <div class="grid">
   <section class="card item item-sacoche">
     <span class="item-icon"><Icon name="backpack" size={24} /></span>
@@ -57,18 +65,6 @@
     <p class="muted">Niveau {game.upgrades.sacocheLevel} — {game.capacity} trouvailles par expédition</p>
     <button disabled={game.money < nextSacocheCost} onclick={() => game.buySacocheUpgrade()}>
       <Icon name="coin" size={16} /> Améliorer — {nextSacocheCost}
-    </button>
-  </section>
-
-  <section class="card item item-jumelles">
-    <span class="item-icon"><Icon name="binoculars" size={24} /></span>
-    <h3>Jumelles</h3>
-    <p class="muted">
-      Niveau {game.upgrades.jumellesLevel} · +{jumellesBoostPct}% de détection pour les plumes.
-      N'affecte ni la présence ni la fréquence scientifique des espèces.
-    </p>
-    <button disabled={game.money < nextJumellesCost} onclick={() => game.buyJumelles()}>
-      <Icon name="coin" size={16} /> Améliorer — {nextJumellesCost}
     </button>
   </section>
 
@@ -110,7 +106,45 @@
       <Icon name="coin" size={16} /> Améliorer — {nextAutoExpeditionCost}
     </button>
   </section>
+</div>
 
+<h3 class="category-banner"><Icon name="search" size={18} /> Recherche</h3>
+<div class="grid">
+  <section class="card item item-jumelles">
+    <span class="item-icon"><Icon name="binoculars" size={24} /></span>
+    <h3>Jumelles</h3>
+    <p class="muted">
+      Niveau {game.upgrades.jumellesLevel} · +{jumellesBoostPct}% de détection pour les plumes.
+      N'affecte ni la présence ni la fréquence scientifique des espèces.
+    </p>
+    <button disabled={game.money < nextJumellesCost} onclick={() => game.buyJumelles()}>
+      <Icon name="coin" size={16} /> Améliorer — {nextJumellesCost}
+    </button>
+  </section>
+
+  <section class="card item item-loupe">
+    <span class="item-icon"><Icon name="search" size={24} /></span>
+    <h3>Loupe de recherche</h3>
+    {#if game.upgrades.loupeLevel > 0}
+      <p class="muted">
+        Niveau {game.upgrades.loupeLevel} · +{loupeSpotBonusNow} indice{loupeSpotBonusNow > 1 ? 's' : ''} et
+        -{loupeDecoyReductionNow} leurre{loupeDecoyReductionNow > 1 ? 's' : ''} par scène de fouille à la main.
+      </p>
+    {:else}
+      <p class="muted">Plus d'indices-trouvailles et moins de leurres dans les scènes de fouille à la main.</p>
+    {/if}
+    {#if game.upgrades.loupeLevel < LOUPE_MAX_LEVEL}
+      <button disabled={game.money < nextLoupeCost} onclick={() => game.buyLoupeUpgrade()}>
+        <Icon name="coin" size={16} /> Améliorer — {nextLoupeCost}
+      </button>
+    {:else}
+      <p class="muted">Niveau maximum atteint.</p>
+    {/if}
+  </section>
+</div>
+
+<h3 class="category-banner"><Icon name="repeat" size={18} /> Automatisation</h3>
+<div class="grid">
   <section class="card item item-auto-open">
     <span class="item-icon"><Icon name="backpack" size={24} /></span>
     <h3>Auto-ouverture de sacoche</h3>
@@ -156,9 +190,26 @@
   </section>
 </div>
 
-<p class="muted coming-soon">D'autres équipements (loupe, guides, transport…) arriveront plus tard.</p>
+<p class="muted coming-soon">D'autres équipements (spécialisation, transport…) arriveront plus tard.</p>
 
 <style>
+  .category-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 0 10px;
+    padding: 8px 16px;
+    background: var(--vert-foret-dark);
+    color: var(--texte-sur-fonce);
+    border-radius: var(--radius-md);
+    box-shadow: 4px 4px 0 rgba(var(--ombre-teinte), 0.25);
+    font-family: var(--police-titre);
+    font-size: 1rem;
+  }
+  .category-banner:first-of-type {
+    margin-top: 10px;
+  }
+
   .item {
     --item-color: var(--vert-foret);
     text-align: center;
@@ -170,6 +221,9 @@
   }
   .item-jumelles {
     --item-color: var(--bleu-dark);
+  }
+  .item-loupe {
+    --item-color: var(--rarete-exceptionnel);
   }
   .item-guide {
     --item-color: var(--rarete-rare);

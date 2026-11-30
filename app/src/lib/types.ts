@@ -25,10 +25,24 @@ export interface LooseFind {
   collectibleId: string;
 }
 
+// Compteurs cumulatifs (jamais décrémentés) utilisés par les succès et les
+// quêtes : distincts des valeurs "en cours" (argent, niveaux...) déjà suivies
+// ailleurs, pour pouvoir récompenser le volume total joué, pas le solde actuel.
+export interface GameStats {
+  expeditionsStarted: number;
+  miniGamesPlayed: number;
+  salesCount: number;
+  moneyEarnedTotal: number;
+  upgradesPurchased: number;
+}
+
 export interface Upgrades {
   sacocheLevel: number;
   // Niveau de jumelles : booste la détection des oiseaux (catégorie "plume") à l'idle.
   jumellesLevel: number;
+  // Niveau de loupe de recherche : à la fouille manuelle, plus d'indices par scène
+  // et moins de leurres (voir economy.loupeSpotBonus / loupeDecoyReduction).
+  loupeLevel: number;
   // Nombre d'assistants embauchés : chacun autorise une expédition simultanée de plus.
   assistants: number;
   // Niveau de "Guide de terrain" : réduit la durée des expéditions.
@@ -64,4 +78,11 @@ export interface SaveDataV1 {
   // Dernière zone utilisée pour lancer une expédition (manuelle ou auto) : sert de
   // cible par défaut à l'auto-expédition, qui ne choisit pas de zone elle-même.
   lastExpeditionZoneId: string | null;
+  // Régions accessibles (voir economy.zoneUnlockCost) : les parties déjà en cours
+  // avant l'ajout de ce système gardent toutes leurs zones (voir migration dans
+  // gameState.applySave), seules les nouvelles parties démarrent avec une région.
+  unlockedZoneIds: string[];
+  stats: GameStats;
+  questsClaimed: Record<string, true>;
+  achievementsUnlocked: Record<string, true>;
 }

@@ -18,6 +18,11 @@ import {
   autoExpeditionIntervalMs,
   autoOpenUpgradeCost,
   autoOpenIntervalMs,
+  zoneUnlockCost,
+  loupeUpgradeCost,
+  loupeSpotBonus,
+  loupeDecoyReduction,
+  LOUPE_MAX_LEVEL,
 } from './economy';
 
 describe('weightedDraw', () => {
@@ -144,6 +149,30 @@ describe('auto-vente par palier (économie)', () => {
 
   it("le coût d'amélioration croît avec le niveau", () => {
     expect(autoSellUpgradeCost(0)).toBeLessThan(autoSellUpgradeCost(1));
+  });
+});
+
+describe('déblocage des régions', () => {
+  it('la première zone (zone de départ) est gratuite', () => {
+    expect(zoneUnlockCost(0)).toBe(0);
+  });
+
+  it('chaque région suivante coûte plus cher que la précédente', () => {
+    expect(zoneUnlockCost(1)).toBeGreaterThan(zoneUnlockCost(0));
+    expect(zoneUnlockCost(2)).toBeGreaterThan(zoneUnlockCost(1));
+  });
+});
+
+describe('loupe de recherche (fouille à la main)', () => {
+  it("le coût d'amélioration croît avec le niveau", () => {
+    expect(loupeUpgradeCost(0)).toBeLessThan(loupeUpgradeCost(1));
+  });
+
+  it('le bonus d\'indices et la réduction de leurres sont plafonnés au niveau max', () => {
+    expect(loupeSpotBonus(LOUPE_MAX_LEVEL)).toBe(LOUPE_MAX_LEVEL);
+    expect(loupeSpotBonus(LOUPE_MAX_LEVEL + 10)).toBe(LOUPE_MAX_LEVEL);
+    expect(loupeDecoyReduction(0)).toBe(0);
+    expect(loupeDecoyReduction(LOUPE_MAX_LEVEL + 10)).toBeLessThanOrEqual(LOUPE_MAX_LEVEL);
   });
 });
 

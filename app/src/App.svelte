@@ -9,15 +9,23 @@
   import RechercheManuelle from './lib/RechercheManuelle.svelte';
   import Collection from './lib/Collection.svelte';
   import Encyclopedie from './lib/Encyclopedie.svelte';
+  import MiniJeux from './lib/MiniJeux.svelte';
+  import Succes from './lib/Succes.svelte';
   import Boutique from './lib/Boutique.svelte';
   import Parametres from './lib/Parametres.svelte';
   import { zoneById } from './lib/content';
 
-  type Tab = 'zone' | 'collection' | 'encyclopedie' | 'boutique' | 'parametres';
-  const TABS: { id: Tab; label: string; icon: 'map' | 'herbier' | 'book' | 'basket' | 'gear' }[] = [
+  type Tab = 'zone' | 'collection' | 'encyclopedie' | 'minijeux' | 'succes' | 'boutique' | 'parametres';
+  const TABS: {
+    id: Tab;
+    label: string;
+    icon: 'map' | 'herbier' | 'book' | 'dice' | 'flag' | 'basket' | 'gear';
+  }[] = [
     { id: 'zone', label: 'Carte', icon: 'map' },
     { id: 'collection', label: 'Collection', icon: 'herbier' },
     { id: 'encyclopedie', label: 'Encyclopédie', icon: 'book' },
+    { id: 'minijeux', label: 'Mini-jeux', icon: 'dice' },
+    { id: 'succes', label: 'Succès', icon: 'flag' },
     { id: 'boutique', label: 'Boutique', icon: 'basket' },
     { id: 'parametres', label: 'Paramètres', icon: 'gear' },
   ];
@@ -155,6 +163,10 @@
       <Collection />
     {:else if tab === 'encyclopedie'}
       <Encyclopedie />
+    {:else if tab === 'minijeux'}
+      <MiniJeux />
+    {:else if tab === 'succes'}
+      <Succes />
     {:else if tab === 'boutique'}
       <Boutique />
     {:else if tab === 'parametres'}
