@@ -23,7 +23,7 @@ Statut : prototype P1 jouable. Voir [README.md](README.md) pour lancer l'app et
 Critères : boucle entière jouable ; aucune espèce non attestée dans les données validées ; aucune revente ACCIDENTELLE de l'unique exemplaire (une vente délibérée reste possible, avec confirmation) ; pas de double récompense après rechargement ; aucune monnaie négative ; interface utilisable souris et tactile.
 
 ## P2 — Profondeur idle et finitions
-- [ ] Expéditions parallèles/récurrentes, spécialisation, capacité, transport, guides, vente groupée/automatique.
+- [ ] Expéditions parallèles/récurrentes, spécialisation, capacité, transport, guides, vente groupée/automatique. (guide de terrain qui réduit la durée, auto-expédition et auto-ouverture de sacoche récurrentes, auto-vente par palier de rareté fait ; spécialisation/transport restent à faire — retour utilisateur 2026-11-29)
 - [ ] Simuler production, prix, chances et temps de progression ; tester la détection, les distributions et les doublons.
 - [ ] Rangement fluide, variantes authentiques, filtres, personnalisation, sons et accessibilité.
 - [ ] Tests des sauvegardes, migrations, horloge, transactions, tirages, import scientifique et navigation.

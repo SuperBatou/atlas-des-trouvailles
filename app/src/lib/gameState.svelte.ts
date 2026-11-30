@@ -7,8 +7,14 @@ import {
   guideUpgradeCost,
   expeditionDurationMs,
   maxConcurrentExpeditions,
-  AUTO_SELL_UNLOCK_COST,
+  autoSellUpgradeCost,
+  AUTO_SELL_MAX_LEVEL,
+  autoExpeditionUpgradeCost,
+  autoExpeditionIntervalMs,
+  autoOpenUpgradeCost,
+  autoOpenIntervalMs,
   duplicateSellPrice,
+  rareteRank,
   weightedDraw,
   applyDetectionBoosts,
   sortByRarityAscending,
@@ -56,13 +62,18 @@ function defaultSaveData(): SaveDataV1 {
       sacocheLevel: 1,
       jumellesLevel: 0,
       assistants: 0,
-      autoSellUnlocked: false,
-      autoSellEnabled: false,
       guideLevel: 0,
+      autoExpeditionLevel: 0,
+      autoOpenLevel: 0,
+      autoSellLevel: 0,
+      autoSellEnabled: false,
     },
     expeditions: [],
     pendingReveal: null,
     log: [],
+    lastAutoExpeditionAt: 0,
+    lastAutoOpenAt: 0,
+    lastExpeditionZoneId: null,
   };
 }
 
@@ -76,13 +87,18 @@ export class GameState {
     sacocheLevel: 1,
     jumellesLevel: 0,
     assistants: 0,
-    autoSellUnlocked: false,
-    autoSellEnabled: false,
     guideLevel: 0,
+    autoExpeditionLevel: 0,
+    autoOpenLevel: 0,
+    autoSellLevel: 0,
+    autoSellEnabled: false,
   });
   expeditions = $state<Expedition[]>([]);
   pendingReveal = $state<Draw[] | null>(null);
   log = $state<string[]>([]);
+  lastAutoExpeditionAt = $state(0);
+  lastAutoOpenAt = $state(0);
+  lastExpeditionZoneId = $state<string | null>(null);
   // Horloge pilotée depuis l'UI (setInterval) pour que les getters temporels
   // se recalculent sans dépendre d'un Date.now() non réactif.
   now = $state(Date.now());
@@ -94,6 +110,8 @@ export class GameState {
 
   tick() {
     this.now = Date.now();
+    this.runAutoExpedition();
+    this.runAutoOpenSacoche();
   }
 
   private applySave(saved: SaveDataV1) {
@@ -102,10 +120,29 @@ export class GameState {
     this.duplicates = saved.duplicates;
     this.unplaced = saved.unplaced ?? [];
     this.claimed = saved.claimed ?? {};
-    this.upgrades = { guideLevel: 0, ...saved.upgrades };
+    // Migration : l'ancienne auto-vente était un simple déblocage (tout vendre),
+    // devenu un niveau par rareté. Un déblocage antérieur équivaut au niveau max
+    // (toutes les raretés), pour ne pas revenir en arrière sur une partie en cours.
+    const legacy = saved.upgrades as unknown as { autoSellUnlocked?: boolean };
+    const autoSellLevel =
+      typeof saved.upgrades.autoSellLevel === 'number'
+        ? saved.upgrades.autoSellLevel
+        : legacy.autoSellUnlocked
+          ? AUTO_SELL_MAX_LEVEL
+          : 0;
+    this.upgrades = {
+      guideLevel: 0,
+      autoExpeditionLevel: 0,
+      autoOpenLevel: 0,
+      ...saved.upgrades,
+      autoSellLevel,
+    };
     this.expeditions = saved.expeditions ?? [];
     this.pendingReveal = saved.pendingReveal;
     this.log = saved.log;
+    this.lastAutoExpeditionAt = saved.lastAutoExpeditionAt ?? 0;
+    this.lastAutoOpenAt = saved.lastAutoOpenAt ?? 0;
+    this.lastExpeditionZoneId = saved.lastExpeditionZoneId ?? null;
   }
 
   private toSaveData(): SaveDataV1 {
@@ -120,7 +157,52 @@ export class GameState {
       expeditions: this.expeditions,
       pendingReveal: this.pendingReveal,
       log: this.log,
+      lastAutoExpeditionAt: this.lastAutoExpeditionAt,
+      lastAutoOpenAt: this.lastAutoOpenAt,
+      lastExpeditionZoneId: this.lastExpeditionZoneId,
     };
+  }
+
+  // Relance automatiquement une expédition dès qu'un emplacement est libre,
+  // vers la dernière zone utilisée. N'avance l'horodatage que lorsqu'un
+  // emplacement est réellement libre : sinon l'auto-expédition se contente
+  // d'attendre (elle ne "rate" jamais son prochain lancement faute de place).
+  private runAutoExpedition() {
+    if (this.upgrades.autoExpeditionLevel <= 0) return;
+    const interval = autoExpeditionIntervalMs(this.upgrades.autoExpeditionLevel);
+    if (this.now - this.lastAutoExpeditionAt < interval) return;
+    if (this.expeditions.length >= this.maxConcurrentExpeditions) return;
+    this.lastAutoExpeditionAt = this.now;
+    this.startExpedition(this.lastExpeditionZoneId ?? pilotZone.id);
+  }
+
+  // Ouvre automatiquement chaque expédition prête, directement vers le plan de
+  // travail (sans passer par la pile de révélation / le booster). En pause
+  // tant qu'une révélation manuelle est en cours, pour ne pas faire apparaître
+  // des cartes sur le plan de travail pendant que le joueur regarde le booster.
+  private runAutoOpenSacoche() {
+    if (this.upgrades.autoOpenLevel <= 0) return;
+    if (this.pendingReveal) return;
+    const interval = autoOpenIntervalMs(this.upgrades.autoOpenLevel);
+    if (this.now - this.lastAutoOpenAt < interval) return;
+    this.lastAutoOpenAt = this.now;
+    const readyIds = this.expeditions.filter((e) => this.isExpeditionReady(e)).map((e) => e.id);
+    for (const id of readyIds) this.autoClaimExpedition(id);
+    if (readyIds.length > 0) this.save();
+  }
+
+  private autoClaimExpedition(expeditionId: string) {
+    const expedition = this.expeditions.find((e) => e.id === expeditionId);
+    if (!expedition) return;
+    const zoneId = expedition.zoneId ?? pilotZone.id;
+    const weights = applyDetectionBoosts(weightsWithCategoryForZone(zoneId), this.upgrades.jumellesLevel);
+    const draws = weightedDraw(weights, expedition.capacity);
+    this.expeditions = this.expeditions.filter((e) => e.id !== expeditionId);
+    for (const collectibleId of draws) this.claimOrDuplicate(collectibleId);
+    this.log = [
+      `Sacoche ouverte automatiquement (${zoneById.get(zoneId)?.nom ?? zoneId}).`,
+      ...this.log,
+    ].slice(0, 20);
   }
 
   private save() {
@@ -191,6 +273,7 @@ export class GameState {
         zoneId,
       },
     ];
+    this.lastExpeditionZoneId = zoneId;
     this.log = [`Expédition lancée vers ${zoneById.get(zoneId)?.nom ?? zoneId}.`, ...this.log].slice(0, 20);
     this.save();
   }
@@ -225,7 +308,10 @@ export class GameState {
       this.claimed = { ...this.claimed, [collectibleId]: true };
       this.unplaced = [...this.unplaced, { uid: crypto.randomUUID(), collectibleId }];
       this.log = [`Nouvelle découverte : ${nom} (en vrac, à ranger).`, ...this.log].slice(0, 20);
-    } else if (this.upgrades.autoSellUnlocked && this.upgrades.autoSellEnabled) {
+    } else if (
+      this.upgrades.autoSellEnabled &&
+      rareteRank(rareteOf(collectibleId)) < this.upgrades.autoSellLevel
+    ) {
       this.creditSale(collectibleId, 'Doublon vendu automatiquement');
     } else {
       this.unplaced = [...this.unplaced, { uid: crypto.randomUUID(), collectibleId }];
@@ -348,16 +434,47 @@ export class GameState {
     this.save();
   }
 
-  buyAutoSellUnlock() {
-    if (this.upgrades.autoSellUnlocked || this.money < AUTO_SELL_UNLOCK_COST) return;
-    this.money -= AUTO_SELL_UNLOCK_COST;
-    this.upgrades = { ...this.upgrades, autoSellUnlocked: true, autoSellEnabled: true };
-    this.log = ['Auto-vente des doublons débloquée.', ...this.log].slice(0, 20);
+  buyAutoExpeditionUpgrade() {
+    const cost = autoExpeditionUpgradeCost(this.upgrades.autoExpeditionLevel);
+    if (this.money < cost) return;
+    this.money -= cost;
+    const wasInactive = this.upgrades.autoExpeditionLevel === 0;
+    this.upgrades = { ...this.upgrades, autoExpeditionLevel: this.upgrades.autoExpeditionLevel + 1 };
+    // Premier achat : l'horloge part de maintenant (sinon le premier lancement
+    // automatique arriverait instantanément, l'intervalle étant mesuré depuis 0).
+    if (wasInactive) this.lastAutoExpeditionAt = this.now;
+    this.log = [`Auto-expédition améliorée (niveau ${this.upgrades.autoExpeditionLevel}).`, ...this.log].slice(0, 20);
+    this.save();
+  }
+
+  buyAutoOpenUpgrade() {
+    const cost = autoOpenUpgradeCost(this.upgrades.autoOpenLevel);
+    if (this.money < cost) return;
+    this.money -= cost;
+    const wasInactive = this.upgrades.autoOpenLevel === 0;
+    this.upgrades = { ...this.upgrades, autoOpenLevel: this.upgrades.autoOpenLevel + 1 };
+    if (wasInactive) this.lastAutoOpenAt = this.now;
+    this.log = [`Auto-ouverture de sacoche améliorée (niveau ${this.upgrades.autoOpenLevel}).`, ...this.log].slice(0, 20);
+    this.save();
+  }
+
+  buyAutoSellUpgrade() {
+    if (this.upgrades.autoSellLevel >= AUTO_SELL_MAX_LEVEL) return;
+    const cost = autoSellUpgradeCost(this.upgrades.autoSellLevel);
+    if (this.money < cost) return;
+    this.money -= cost;
+    const wasInactive = this.upgrades.autoSellLevel === 0;
+    this.upgrades = {
+      ...this.upgrades,
+      autoSellLevel: this.upgrades.autoSellLevel + 1,
+      autoSellEnabled: wasInactive ? true : this.upgrades.autoSellEnabled,
+    };
+    this.log = [`Auto-vente des doublons améliorée (niveau ${this.upgrades.autoSellLevel}).`, ...this.log].slice(0, 20);
     this.save();
   }
 
   setAutoSellEnabled(enabled: boolean) {
-    if (!this.upgrades.autoSellUnlocked) return;
+    if (this.upgrades.autoSellLevel <= 0) return;
     this.upgrades = { ...this.upgrades, autoSellEnabled: enabled };
     this.save();
   }

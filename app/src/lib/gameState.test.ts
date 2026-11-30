@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
 import { pilotCollectibles } from './content';
+import { AUTO_SELL_MAX_LEVEL } from './economy';
 
 function createFakeLocalStorage() {
   const store = new Map<string, string>();
@@ -117,9 +118,11 @@ describe('vente de doublons', () => {
 describe('auto-vente', () => {
   it('un doublon est vendu immédiatement une fois l’auto-vente débloquée et activée', () => {
     const game = new GameState();
-    game.money = 1000;
-    game.buyAutoSellUnlock();
-    expect(game.upgrades.autoSellUnlocked).toBe(true);
+    game.money = 1_000_000;
+    // Toutes les raretés couvertes, pour que le test ne dépende pas de la rareté
+    // réelle (data/real) de "feather" dans le jeu de données du moment.
+    for (let i = 0; i < AUTO_SELL_MAX_LEVEL; i++) game.buyAutoSellUpgrade();
+    expect(game.upgrades.autoSellLevel).toBe(AUTO_SELL_MAX_LEVEL);
     expect(game.upgrades.autoSellEnabled).toBe(true);
 
     const moneyBeforeDuplicate = game.money;
@@ -131,8 +134,8 @@ describe('auto-vente', () => {
 
   it('désactiver l’auto-vente revient à devoir ranger les doublons en vrac', () => {
     const game = new GameState();
-    game.money = 1000;
-    game.buyAutoSellUnlock();
+    game.money = 1_000_000;
+    for (let i = 0; i < AUTO_SELL_MAX_LEVEL; i++) game.buyAutoSellUpgrade();
     game.setAutoSellEnabled(false);
     game.collectManualFind(insect);
     game.collectManualFind(insect);
@@ -140,6 +143,27 @@ describe('auto-vente', () => {
     game.placeItem(uidOf(game, insect, 0));
     game.placeItem(uidOf(game, insect, 0));
     expect(game.duplicates[insect]).toBe(1);
+  });
+
+  it('un niveau ne couvre que les raretés les moins rares, pas les suivantes', () => {
+    // leaf et feather sont "tres_commun" (rang 0), insect est "commun" (rang 1)
+    // dans data/real : le niveau 1 doit vendre les deux premiers mais pas le troisième.
+    const game = new GameState();
+    game.money = 1_000_000;
+    game.buyAutoSellUpgrade(); // niveau 1 : tres_commun seulement
+    expect(game.upgrades.autoSellLevel).toBe(1);
+
+    game.collectManualFind(leaf); // première fois : jamais auto-vendue, reste à ranger
+    game.collectManualFind(leaf); // doublon tres_commun -> auto-vendu
+    expect(ids(game).filter((id) => id === leaf)).toHaveLength(1);
+
+    game.collectManualFind(insect); // première fois : jamais auto-vendue, reste à ranger
+    game.collectManualFind(insect); // doublon commun -> pas encore couvert, reste en vrac
+    expect(ids(game).filter((id) => id === insect)).toHaveLength(2);
+
+    game.buyAutoSellUpgrade(); // niveau 2 : + commun
+    game.collectManualFind(insect); // nouveau doublon commun -> désormais auto-vendu
+    expect(ids(game).filter((id) => id === insect)).toHaveLength(2); // les 2 précédents restent, pas rétroactif
   });
 });
 
@@ -206,6 +230,44 @@ describe('expéditions', () => {
     // une seconde tentative sur le même id ne fait rien (déjà consommée)
     game.claimExpedition(expedition.id);
     expect(game.pendingReveal).toHaveLength(expedition.capacity);
+  });
+});
+
+describe('auto-expédition', () => {
+  it("relance automatiquement une expédition une fois l'intervalle écoulé", () => {
+    const game = new GameState();
+    game.money = 1_000_000;
+    game.buyAutoExpeditionUpgrade();
+    expect(game.expeditions).toHaveLength(0);
+    game.lastAutoExpeditionAt = Date.now() - 999_999_999; // intervalle largement dépassé
+    game.tick();
+    expect(game.expeditions).toHaveLength(1);
+  });
+
+  it("n'avance pas tant qu'aucun emplacement n'est libre", () => {
+    const game = new GameState();
+    game.money = 1_000_000;
+    game.startExpedition(); // occupe le seul emplacement (sans assistant)
+    game.buyAutoExpeditionUpgrade();
+    game.lastAutoExpeditionAt = Date.now() - 999_999_999;
+    game.tick();
+    expect(game.expeditions).toHaveLength(1); // toujours la même, aucune nouvelle lancée
+  });
+});
+
+describe('auto-ouverture de sacoche', () => {
+  it('ouvre automatiquement une expédition prête, direct vers le plan de travail', () => {
+    const game = new GameState();
+    game.money = 1_000_000;
+    game.startExpedition();
+    const [expedition] = game.expeditions;
+    expedition.startedAt -= expedition.durationMs; // prête
+    game.buyAutoOpenUpgrade();
+    game.lastAutoOpenAt = Date.now() - 999_999_999;
+    game.tick();
+    expect(game.expeditions).toHaveLength(0);
+    expect(game.pendingReveal).toBeNull(); // jamais passé par la pile de révélation
+    expect(game.unplaced.length).toBeGreaterThan(0);
   });
 });
 

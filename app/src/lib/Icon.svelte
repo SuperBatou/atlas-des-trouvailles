@@ -42,7 +42,8 @@
     | 'compass'
     | 'binoculars'
     | 'backpack'
-    | 'clock';
+    | 'clock'
+    | 'repeat';
 </script>
 
 <script lang="ts">
@@ -87,6 +88,11 @@
     {:else if name === 'clock'}
       <circle cx="12" cy="12" r="8.5" />
       <path d="M12 7v5l3.5 2" />
+    {:else if name === 'repeat'}
+      <path d="M4 7h11a4 4 0 0 1 4 4v1" />
+      <path d="M15 4l3 3-3 3" />
+      <path d="M20 17H9a4 4 0 0 1-4-4v-1" />
+      <path d="M9 20l-3-3 3-3" />
     {/if}
   </svg>
 {/if}

@@ -46,8 +46,6 @@ export function maxConcurrentExpeditions(assistants: number): number {
   return 1 + assistants;
 }
 
-export const AUTO_SELL_UNLOCK_COST = 300;
-
 // Prix de vente par rareté : plafond resserré (le plus rare ne vaut plus qu'une
 // cinquantaine de fois le plus commun au lieu d'être livré en plus financer trois
 // paliers d'amélioration d'un coup) ; voir la courbe des coûts ci-dessus.
@@ -75,6 +73,60 @@ const RARETE_ORDER: Record<RareteNiveau, number> = {
 
 export function rareteRank(rarete: RareteNiveau): number {
   return RARETE_ORDER[rarete];
+}
+
+// Du moins rare au plus rare : sert à l'auto-vente par palier (un niveau =
+// une rareté de plus couverte, en commençant par la moins rare).
+export const RARETE_ORDER_LIST: RareteNiveau[] = [
+  'tres_commun',
+  'commun',
+  'peu_commun',
+  'rare',
+  'tres_rare',
+  'exceptionnel',
+];
+
+export const AUTO_SELL_MAX_LEVEL = RARETE_ORDER_LIST.length;
+
+// Auto-vente des doublons : un niveau = une rareté de plus vendue automatiquement,
+// en partant de la moins rare. Coût exponentiel (même logique que les autres
+// paliers) pour que débloquer l'auto-vente des raretés élevées reste un objectif
+// de milieu/fin de partie, pas un achat trivial.
+export function autoSellUpgradeCost(level: number): number {
+  return Math.round(150 * 2.2 ** level);
+}
+
+// Auto-expédition : relance automatiquement une expédition dès qu'un
+// emplacement est libre, toutes les N (réduit par niveau, rendement
+// décroissant, jamais linéaire — même logique que le guide de terrain).
+const AUTO_EXPEDITION_BASE_INTERVAL_MS = 5 * 60_000;
+const AUTO_EXPEDITION_REDUCTION_PER_LEVEL = 0.15;
+const AUTO_EXPEDITION_MIN_INTERVAL_MS = 60_000;
+
+export function autoExpeditionUpgradeCost(level: number): number {
+  return Math.round(220 * 2 ** level);
+}
+
+// level 0 = désactivé ; level 1 = intervalle de base ; au-delà, réduit.
+export function autoExpeditionIntervalMs(level: number): number {
+  const factor = (1 - AUTO_EXPEDITION_REDUCTION_PER_LEVEL) ** Math.max(0, level - 1);
+  return Math.max(AUTO_EXPEDITION_MIN_INTERVAL_MS, Math.round(AUTO_EXPEDITION_BASE_INTERVAL_MS * factor));
+}
+
+// Auto-ouverture de sacoche : ouvre automatiquement chaque expédition prête
+// (directement vers le plan de travail, sans passer par la pile de révélation),
+// toutes les N (réduit par niveau, même logique que ci-dessus).
+const AUTO_OPEN_BASE_INTERVAL_MS = 5 * 60_000;
+const AUTO_OPEN_REDUCTION_PER_LEVEL = 0.15;
+const AUTO_OPEN_MIN_INTERVAL_MS = 60_000;
+
+export function autoOpenUpgradeCost(level: number): number {
+  return Math.round(260 * 2 ** level);
+}
+
+export function autoOpenIntervalMs(level: number): number {
+  const factor = (1 - AUTO_OPEN_REDUCTION_PER_LEVEL) ** Math.max(0, level - 1);
+  return Math.max(AUTO_OPEN_MIN_INTERVAL_MS, Math.round(AUTO_OPEN_BASE_INTERVAL_MS * factor));
 }
 
 // Ordre d'ouverture façon booster : du plus commun au plus rare, la rareté la plus

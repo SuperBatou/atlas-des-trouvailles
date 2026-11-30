@@ -31,11 +31,18 @@ export interface Upgrades {
   jumellesLevel: number;
   // Nombre d'assistants embauchés : chacun autorise une expédition simultanée de plus.
   assistants: number;
-  // Auto-vente des doublons : débloquée une fois (achat), puis activable/désactivable.
-  autoSellUnlocked: boolean;
-  autoSellEnabled: boolean;
   // Niveau de "Guide de terrain" : réduit la durée des expéditions.
   guideLevel: number;
+  // Niveau d'auto-expédition : 0 = désactivé. Au-delà, relance automatiquement une
+  // expédition dès qu'un emplacement est libre, à intervalle réduit par niveau.
+  autoExpeditionLevel: number;
+  // Niveau d'auto-ouverture de sacoche : 0 = désactivé. Au-delà, ouvre automatiquement
+  // chaque expédition prête (direct vers le plan de travail), intervalle réduit par niveau.
+  autoOpenLevel: number;
+  // Niveau d'auto-vente des doublons : 0 = désactivé. Chaque niveau ajoute une rareté
+  // vendable automatiquement, de la moins rare vers la plus rare.
+  autoSellLevel: number;
+  autoSellEnabled: boolean;
 }
 
 export interface SaveDataV1 {
@@ -50,4 +57,11 @@ export interface SaveDataV1 {
   expeditions: Expedition[];
   pendingReveal: Draw[] | null;
   log: string[];
+  // Horodatages du dernier déclenchement auto (0 = jamais) : comparés à Date.now()
+  // à chaque tick, donc fonctionnent aussi après une longue absence (hors ligne).
+  lastAutoExpeditionAt: number;
+  lastAutoOpenAt: number;
+  // Dernière zone utilisée pour lancer une expédition (manuelle ou auto) : sert de
+  // cible par défaut à l'auto-expédition, qui ne choisit pas de zone elle-même.
+  lastExpeditionZoneId: string | null;
 }

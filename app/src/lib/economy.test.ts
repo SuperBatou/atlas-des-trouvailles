@@ -12,6 +12,12 @@ import {
   applyDetectionBoosts,
   duplicateSellPrice,
   sortByRarityAscending,
+  autoSellUpgradeCost,
+  AUTO_SELL_MAX_LEVEL,
+  autoExpeditionUpgradeCost,
+  autoExpeditionIntervalMs,
+  autoOpenUpgradeCost,
+  autoOpenIntervalMs,
 } from './economy';
 
 describe('weightedDraw', () => {
@@ -109,6 +115,35 @@ describe('guide de terrain (durée des expéditions)', () => {
 
   it("le coût d'amélioration croît avec le niveau", () => {
     expect(guideUpgradeCost(0)).toBeLessThan(guideUpgradeCost(1));
+  });
+});
+
+describe('auto-expédition et auto-ouverture (intervalles)', () => {
+  it('niveau 1 = intervalle de base (5 minutes), réduit ensuite par niveau', () => {
+    expect(autoExpeditionIntervalMs(1)).toBe(5 * 60_000);
+    expect(autoExpeditionIntervalMs(2)).toBeLessThan(autoExpeditionIntervalMs(1));
+    expect(autoOpenIntervalMs(1)).toBe(5 * 60_000);
+    expect(autoOpenIntervalMs(2)).toBeLessThan(autoOpenIntervalMs(1));
+  });
+
+  it('plancher à 60 secondes même à très haut niveau', () => {
+    expect(autoExpeditionIntervalMs(50)).toBeGreaterThanOrEqual(60_000);
+    expect(autoOpenIntervalMs(50)).toBeGreaterThanOrEqual(60_000);
+  });
+
+  it("le coût d'amélioration croît avec le niveau", () => {
+    expect(autoExpeditionUpgradeCost(0)).toBeLessThan(autoExpeditionUpgradeCost(1));
+    expect(autoOpenUpgradeCost(0)).toBeLessThan(autoOpenUpgradeCost(1));
+  });
+});
+
+describe('auto-vente par palier (économie)', () => {
+  it('6 raretés = 6 niveaux possibles', () => {
+    expect(AUTO_SELL_MAX_LEVEL).toBe(6);
+  });
+
+  it("le coût d'amélioration croît avec le niveau", () => {
+    expect(autoSellUpgradeCost(0)).toBeLessThan(autoSellUpgradeCost(1));
   });
 });
 

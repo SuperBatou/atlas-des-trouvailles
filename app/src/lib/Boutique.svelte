@@ -7,8 +7,15 @@
     guideUpgradeCost,
     expeditionDurationMs,
     EXPEDITION_DURATION_MS,
-    AUTO_SELL_UNLOCK_COST,
+    autoExpeditionUpgradeCost,
+    autoExpeditionIntervalMs,
+    autoOpenUpgradeCost,
+    autoOpenIntervalMs,
+    autoSellUpgradeCost,
+    AUTO_SELL_MAX_LEVEL,
+    RARETE_ORDER_LIST,
   } from './economy';
+  import { RARETE_LABEL } from './content';
   import Icon from './Icon.svelte';
 
   const nextSacocheCost = $derived(sacocheUpgradeCost(game.upgrades.sacocheLevel));
@@ -18,6 +25,24 @@
   const jumellesBoostPct = $derived(game.upgrades.jumellesLevel * 50);
   const currentDurationS = $derived(Math.round(expeditionDurationMs(game.upgrades.guideLevel) / 1000));
   const baseDurationS = Math.round(EXPEDITION_DURATION_MS / 1000);
+
+  const nextAutoExpeditionCost = $derived(autoExpeditionUpgradeCost(game.upgrades.autoExpeditionLevel));
+  const autoExpeditionIntervalS = $derived(
+    Math.round(autoExpeditionIntervalMs(Math.max(1, game.upgrades.autoExpeditionLevel)) / 1000)
+  );
+
+  const nextAutoOpenCost = $derived(autoOpenUpgradeCost(game.upgrades.autoOpenLevel));
+  const autoOpenIntervalS = $derived(
+    Math.round(autoOpenIntervalMs(Math.max(1, game.upgrades.autoOpenLevel)) / 1000)
+  );
+
+  const nextAutoSellCost = $derived(autoSellUpgradeCost(game.upgrades.autoSellLevel));
+  const autoSellCoveredLabel = $derived(
+    RARETE_ORDER_LIST.slice(0, game.upgrades.autoSellLevel)
+      .map((r) => RARETE_LABEL[r])
+      .join(', ')
+  );
+  const autoSellNextLabel = $derived(RARETE_LABEL[RARETE_ORDER_LIST[game.upgrades.autoSellLevel]]);
 </script>
 
 <section class="card">
@@ -70,11 +95,46 @@
     </button>
   </section>
 
+  <section class="card item item-auto-expedition">
+    <span class="item-icon"><Icon name="repeat" size={24} /></span>
+    <h3>Auto-expédition</h3>
+    {#if game.upgrades.autoExpeditionLevel > 0}
+      <p class="muted">
+        Niveau {game.upgrades.autoExpeditionLevel} · relance une expédition toutes les
+        {autoExpeditionIntervalS}s dès qu'un emplacement est libre.
+      </p>
+    {:else}
+      <p class="muted">Relance automatiquement une expédition toutes les 5 minutes, sans action du joueur.</p>
+    {/if}
+    <button disabled={game.money < nextAutoExpeditionCost} onclick={() => game.buyAutoExpeditionUpgrade()}>
+      <Icon name="coin" size={16} /> Améliorer — {nextAutoExpeditionCost}
+    </button>
+  </section>
+
+  <section class="card item item-auto-open">
+    <span class="item-icon"><Icon name="backpack" size={24} /></span>
+    <h3>Auto-ouverture de sacoche</h3>
+    {#if game.upgrades.autoOpenLevel > 0}
+      <p class="muted">
+        Niveau {game.upgrades.autoOpenLevel} · ouvre chaque sacoche prête toutes les
+        {autoOpenIntervalS}s, direct vers le plan de travail.
+      </p>
+    {:else}
+      <p class="muted">
+        Ouvre automatiquement les sacoches prêtes toutes les 5 minutes et dépose les trouvailles
+        sur le plan de travail, sans passer par la pile de révélation.
+      </p>
+    {/if}
+    <button disabled={game.money < nextAutoOpenCost} onclick={() => game.buyAutoOpenUpgrade()}>
+      <Icon name="coin" size={16} /> Améliorer — {nextAutoOpenCost}
+    </button>
+  </section>
+
   <section class="card item item-autovente">
     <span class="item-icon"><Icon name="sparkle" size={24} /></span>
     <h3>Auto-vente des doublons</h3>
-    {#if game.upgrades.autoSellUnlocked}
-      <p class="muted">Débloquée : chaque nouveau doublon est vendu automatiquement.</p>
+    {#if game.upgrades.autoSellLevel > 0}
+      <p class="muted">Vend automatiquement les doublons : {autoSellCoveredLabel}.</p>
       <label class="toggle">
         <input
           type="checkbox"
@@ -84,10 +144,14 @@
         Activer l'auto-vente
       </label>
     {:else}
-      <p class="muted">Vend automatiquement chaque doublon dès sa découverte, au même prix qu'une vente manuelle.</p>
-      <button disabled={game.money < AUTO_SELL_UNLOCK_COST} onclick={() => game.buyAutoSellUnlock()}>
-        <Icon name="coin" size={16} /> Débloquer — {AUTO_SELL_UNLOCK_COST}
+      <p class="muted">Vend automatiquement les doublons d'une rareté, au même prix qu'une vente manuelle.</p>
+    {/if}
+    {#if game.upgrades.autoSellLevel < AUTO_SELL_MAX_LEVEL}
+      <button disabled={game.money < nextAutoSellCost} onclick={() => game.buyAutoSellUpgrade()}>
+        <Icon name="coin" size={16} /> + {autoSellNextLabel} — {nextAutoSellCost}
       </button>
+    {:else}
+      <p class="muted">Toutes les raretés sont couvertes.</p>
     {/if}
   </section>
 </div>
@@ -112,6 +176,12 @@
   }
   .item-assistant {
     --item-color: var(--ambre-dark);
+  }
+  .item-auto-expedition {
+    --item-color: var(--rarete-tres-rare);
+  }
+  .item-auto-open {
+    --item-color: var(--rarete-peu-commun);
   }
   .item-autovente {
     --item-color: var(--terre-cuite-dark);
