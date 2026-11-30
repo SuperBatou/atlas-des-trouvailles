@@ -18,6 +18,7 @@
     autoSellUpgradeCost,
     AUTO_SELL_MAX_LEVEL,
     RARETE_ORDER_LIST,
+    BOOSTER_SKIP_COST,
   } from './economy';
   import { RARETE_LABEL } from './content';
   import Icon from './Icon.svelte';
@@ -188,6 +189,19 @@
       <p class="muted">Toutes les raretés sont couvertes.</p>
     {/if}
   </section>
+
+  <section class="card item item-booster-skip">
+    <span class="item-icon"><Icon name="fast-forward" size={24} /></span>
+    <h3>Passer l'ouverture</h3>
+    {#if game.upgrades.boosterSkipUnlocked}
+      <p class="muted">Débloqué : un bouton dans le booster envoie d'un coup le reste vers le plan de travail.</p>
+    {:else}
+      <p class="muted">Débloque un bouton dans le booster pour envoyer d'un coup le reste des trouvailles vers le plan de travail, sans les révéler une à une.</p>
+      <button disabled={game.money < BOOSTER_SKIP_COST} onclick={() => game.buyBoosterSkip()}>
+        <Icon name="coin" size={16} /> Débloquer — {BOOSTER_SKIP_COST}
+      </button>
+    {/if}
+  </section>
 </div>
 
 <p class="muted coming-soon">D'autres équipements (spécialisation, transport…) arriveront plus tard.</p>
@@ -239,6 +253,9 @@
   }
   .item-autovente {
     --item-color: var(--terre-cuite-dark);
+  }
+  .item-booster-skip {
+    --item-color: var(--vert-tendre-dark);
   }
   .item-icon {
     display: inline-flex;

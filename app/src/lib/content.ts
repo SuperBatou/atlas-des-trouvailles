@@ -54,6 +54,18 @@ export function collectiblesForZone(zoneId: string): CollectibleType[] {
   );
 }
 
+// Toutes les sources citées pour une zone (sa fiche officielle + celles de ses
+// estimations d'occurrence), dédupliquées — pour le panneau "Crédits" de la carte.
+export function sourcesForZone(zoneId: string): Source[] {
+  const ids = new Set<string>();
+  const zone = zoneById.get(zoneId);
+  if (zone) ids.add(zone.sourceId);
+  for (const o of occurrences) if (o.zoneId === zoneId) ids.add(o.sourceId);
+  return [...ids]
+    .map((id) => sourceById.get(id))
+    .filter((s): s is Source => s !== undefined);
+}
+
 export function weightsForZone(zoneId: string): EncounterWeight[] {
   const occIds = new Set(occurrences.filter((o) => o.zoneId === zoneId).map((o) => o.id));
   return encounterWeights.filter((w) => occIds.has(w.occurrenceEstimateId));

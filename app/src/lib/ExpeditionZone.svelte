@@ -1,7 +1,7 @@
 <script lang="ts">
   import { game } from './gameState.svelte';
   import { zoneById, collectiblesForZone } from './content';
-  import { EXPEDITION_CLICK_REDUCTION_MS } from './economy';
+  import { expeditionClickReductionMs } from './economy';
   import Icon from './Icon.svelte';
   import BoosterModal from './BoosterModal.svelte';
 
@@ -76,7 +76,7 @@
             class:pulse={pulseExpeditionId === expedition.id}
             onclick={() => boost(expedition.id)}
           >
-            <Icon name="sparkle" size={15} /> Explorer plus vite (-{EXPEDITION_CLICK_REDUCTION_MS / 1000}s)
+            <Icon name="sparkle" size={15} /> Explorer plus vite (-{expeditionClickReductionMs(game.upgrades.guideLevel) / 1000}s)
           </button>
         </div>
       {/if}

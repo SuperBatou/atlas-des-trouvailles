@@ -37,8 +37,20 @@
     }
   }
 
+  // "Passer l'ouverture" (amélioration boutique) : envoie d'un coup le reste des
+  // trouvailles vers le plan de travail, sans les révéler une à une.
+  function skipRemaining() {
+    const draws = game.revealAll();
+    for (const draw of draws) {
+      totalRevealed += 1;
+      if (draw.isNewDiscovery) newDiscoveries += 1;
+    }
+    revealedDraw = null;
+  }
+
   const remainingBehind = $derived(Math.min(game.pendingReveal?.length ?? 0, 3));
   const allDone = $derived(!game.pendingReveal && !revealedDraw);
+  const canSkip = $derived(game.upgrades.boosterSkipUnlocked && !allDone);
 </script>
 
 <div
@@ -49,7 +61,14 @@
   }}
 >
   <div class="dialog" role="dialog" aria-modal="true" aria-label="Ouverture de la sacoche" tabindex="-1">
-    <h2><Icon name="sparkle" /> Ouverture façon booster</h2>
+    <div class="header-row">
+      <h2><Icon name="sparkle" /> Ouverture façon booster</h2>
+      {#if canSkip}
+        <button class="skip-btn" onclick={skipRemaining}>
+          <Icon name="fast-forward" size={15} /> Passer
+        </button>
+      {/if}
+    </div>
     <p class="muted">Du plus commun au plus rare — la dernière carte est la plus précieuse.</p>
 
     <div class="stack">
@@ -82,7 +101,7 @@
             class:flipped={!!revealedDraw}
             onclick={handleCardClick}
             aria-label={revealedDraw ? 'Carte suivante' : 'Révéler la trouvaille suivante'}
-            in:fly={{ y: 30, duration: 260, easing: quintOut }}
+            in:fly={{ y: 40, duration: 280, easing: quintOut }}
             out:fly={{ x: 260, duration: 240, easing: quintOut }}
           >
             <div class="flip-inner">
@@ -172,7 +191,13 @@
   .flip-card:focus-visible,
   .flip-card:active {
     all: unset;
-    position: relative;
+    /* Positionnement absolu + centré (plutôt qu'un flex item ordinaire) : pendant le
+       court chevauchement entre la carte sortante (out:fly) et l'entrante (in:fly),
+       les deux coexistent dans le DOM — en flex item, cela décalait l'entrante hors
+       du centre jusqu'à la fin de la transition, d'où l'arrivée "par le bas" bizarre. */
+    position: absolute;
+    inset: 0;
+    margin: auto;
     z-index: 10;
     display: block;
     width: 300px;
@@ -183,9 +208,9 @@
   .flip-card:focus-visible {
     transform: scale(1.02);
   }
-  .flip-card {
-    transition: transform 0.15s ease;
-  }
+  /* Pas de transition CSS sur .flip-card : elle entrerait en conflit avec le
+     transform animé image par image par les transitions Svelte (in:fly/out:fly)
+     posées sur ce même élément, provoquant un rendu saccadé/retardé. */
 
   .flip-inner {
     position: relative;
@@ -277,6 +302,35 @@
     font-family: var(--police-corps);
     font-size: 0.95rem;
     color: var(--texte-doux);
+  }
+
+  .header-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+  }
+  .header-row h2 {
+    grid-column: 2;
+    margin: 0;
+    font-size: 1.15rem;
+  }
+  .skip-btn {
+    grid-column: 3;
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 2px solid var(--vert-tendre-dark);
+    background: var(--papier-blanc);
+    color: var(--vert-tendre-dark);
+    box-shadow: 2px 2px 0 var(--vert-tendre-dark);
+    cursor: pointer;
+    white-space: nowrap;
   }
 
   .action-slot {

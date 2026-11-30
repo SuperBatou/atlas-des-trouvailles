@@ -23,6 +23,7 @@ import {
   loupeSpotBonus,
   loupeDecoyReduction,
   LOUPE_MAX_LEVEL,
+  expeditionClickReductionMs,
 } from './economy';
 
 describe('weightedDraw', () => {
@@ -173,6 +174,17 @@ describe('loupe de recherche (fouille à la main)', () => {
     expect(loupeSpotBonus(LOUPE_MAX_LEVEL + 10)).toBe(LOUPE_MAX_LEVEL);
     expect(loupeDecoyReduction(0)).toBe(0);
     expect(loupeDecoyReduction(LOUPE_MAX_LEVEL + 10)).toBeLessThanOrEqual(LOUPE_MAX_LEVEL);
+  });
+});
+
+describe('clic d’accélération (temps gagné par clic)', () => {
+  it('vaut 1 seconde sans amélioration de guide de terrain', () => {
+    expect(expeditionClickReductionMs(0)).toBe(1_000);
+  });
+
+  it('double à chaque niveau de guide de terrain', () => {
+    expect(expeditionClickReductionMs(1)).toBe(2_000);
+    expect(expeditionClickReductionMs(2)).toBe(4_000);
   });
 });
 

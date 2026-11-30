@@ -2,7 +2,7 @@
   import { onMount, onDestroy } from 'svelte';
   import 'leaflet/dist/leaflet.css';
   import Icon, { GAME_ICON_PATHS } from './Icon.svelte';
-  import { activeZoneIds, collectiblesForZone, zones } from './content';
+  import { activeZoneIds, collectiblesForZone, sourcesForZone, zoneById, zones } from './content';
   import { zoneUnlockCost } from './economy';
   import { game } from './gameState.svelte';
 
@@ -27,7 +27,8 @@
     const active = activeZoneIds.has(z.id);
     const unlocked = game.isZoneUnlocked(z.id);
     const unlockCost = zoneUnlockCost(zones.findIndex((zz) => zz.id === z.id));
-    return { ...z, active, unlocked, unlockCost, total, found };
+    const zoneInfo = zoneById.get(z.id);
+    return { ...z, active, unlocked, unlockCost, total, found, type: zoneInfo?.type, region: zoneInfo?.region };
   });
 
   let { onSelectZone }: { onSelectZone: (zoneId: string) => void } = $props();
@@ -111,14 +112,166 @@
   </p>
 
   <div class="map-container" bind:this={mapContainer}></div>
+
+  <ul class="zone-list">
+    {#each ZONES as zone (zone.id)}
+      <li>
+        {#if zone.active}
+          <button
+            class="zone-row"
+            class:zone-row-locked={!zone.unlocked}
+            class:zone-row-complete={zone.unlocked && zone.total > 0 && zone.found >= zone.total}
+            onclick={() => onSelectZone(zone.id)}
+          >
+            <Icon name="map" size={16} />
+            <span class="zone-row-text">
+              <span class="zone-row-name">{zone.nom}</span>
+              <span class="zone-row-meta">
+                {zone.type} — {zone.region}
+                {#if zone.unlocked}
+                  · {zone.found}/{zone.total} découvertes
+                {:else}
+                  · verrouillée, {zone.unlockCost} pièces
+                {/if}
+              </span>
+            </span>
+          </button>
+        {:else}
+          <div class="zone-row zone-row-disabled">
+            <Icon name="map" size={16} />
+            <span class="zone-row-text">
+              <span class="zone-row-name">{zone.nom}</span>
+              <span class="zone-row-meta">{zone.type} — {zone.region} · bientôt</span>
+            </span>
+          </div>
+        {/if}
+      </li>
+    {/each}
+  </ul>
+
+  <details class="credits">
+    <summary>Crédits et sources</summary>
+    <p class="muted credits-intro">
+      Fond de carte :
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer"
+        >© contributeurs OpenStreetMap</a
+      >
+      · <a href="https://leafletjs.com/" target="_blank" rel="noreferrer">Leaflet</a>
+    </p>
+    {#each ZONES as zone (zone.id)}
+      {@const sources = sourcesForZone(zone.id)}
+      {#if sources.length > 0}
+        <p class="credits-zone"><strong>{zone.nom}</strong></p>
+        <ul class="credits-links">
+          {#each sources as s (s.id)}
+            <li><a href={s.url} target="_blank" rel="noreferrer">{s.nom}</a></li>
+          {/each}
+        </ul>
+      {/if}
+    {/each}
+  </details>
 </section>
 
 <style>
   .map-container {
-    height: 340px;
+    height: clamp(420px, 70vh, 820px);
     border-radius: var(--radius-md);
     border: 1px solid var(--papier-fonce);
     overflow: hidden;
+  }
+
+  .zone-list {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .zone-row,
+  .zone-row:hover,
+  .zone-row:focus-visible,
+  .zone-row:active {
+    all: unset;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--papier-blanc);
+    border: 2px solid var(--vert-foret);
+    color: var(--vert-foret);
+    cursor: pointer;
+  }
+  .zone-row:hover,
+  .zone-row:focus-visible {
+    background: var(--papier-fonce);
+  }
+
+  .zone-row-locked {
+    border-color: var(--terre-cuite);
+    color: var(--terre-cuite-dark);
+  }
+
+  .zone-row-complete {
+    border-color: var(--ambre-dark);
+    color: var(--ambre-dark);
+  }
+
+  .zone-row-disabled {
+    border-color: var(--papier-fonce);
+    color: var(--texte-doux);
+    cursor: not-allowed;
+  }
+
+  .zone-row-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .zone-row-name {
+    font-weight: 700;
+    color: var(--texte);
+  }
+
+  .zone-row-meta {
+    font-size: 0.8rem;
+    color: var(--texte-doux);
+  }
+
+  .credits {
+    margin-top: 18px;
+  }
+
+  .credits summary {
+    display: inline-block;
+    cursor: pointer;
+    color: var(--texte-doux);
+    font-size: 0.8rem;
+    text-decoration: underline;
+  }
+
+  .credits-intro {
+    margin-top: 10px;
+  }
+
+  .credits-zone {
+    margin: 10px 0 2px;
+    font-size: 0.85rem;
+  }
+
+  .credits-links {
+    margin: 0 0 4px;
+    padding-left: 18px;
+    font-size: 0.8rem;
+  }
+
+  .credits-links a {
+    color: var(--texte-doux);
   }
 
   /* Leaflet applique par défaut .leaflet-div-icon (taille fixe 12x12, fond blanc,

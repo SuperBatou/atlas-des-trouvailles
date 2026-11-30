@@ -30,7 +30,8 @@ import {
   zoneUnlockCost,
   loupeUpgradeCost,
   LOUPE_MAX_LEVEL,
-  EXPEDITION_CLICK_REDUCTION_MS,
+  BOOSTER_SKIP_COST,
+  expeditionClickReductionMs,
   EXPEDITION_CLICK_COOLDOWN_MS,
 } from './economy';
 import { ACHIEVEMENTS, QUESTS, type ProgressionSnapshot } from './progression';
@@ -91,6 +92,7 @@ function defaultSaveData(): SaveDataV1 {
       autoOpenLevel: 0,
       autoSellLevel: 0,
       autoSellEnabled: false,
+      boosterSkipUnlocked: false,
     },
     expeditions: [],
     pendingReveal: null,
@@ -131,6 +133,7 @@ export class GameState {
     autoOpenLevel: 0,
     autoSellLevel: 0,
     autoSellEnabled: false,
+    boosterSkipUnlocked: false,
   });
   expeditions = $state<Expedition[]>([]);
   // Horodatage du dernier clic d'accélération par expédition (anti-double-clic
@@ -246,6 +249,7 @@ export class GameState {
       autoExpeditionLevel: 0,
       autoOpenLevel: 0,
       loupeLevel: 0,
+      boosterSkipUnlocked: false,
       ...saved.upgrades,
       autoSellLevel,
     };
@@ -437,7 +441,8 @@ export class GameState {
     const now = Date.now();
     if (now - (this.lastExpeditionClickAt[expeditionId] ?? 0) < EXPEDITION_CLICK_COOLDOWN_MS) return false;
     this.lastExpeditionClickAt[expeditionId] = now;
-    const boosted = { ...expedition, startedAt: expedition.startedAt - EXPEDITION_CLICK_REDUCTION_MS };
+    const reduction = expeditionClickReductionMs(this.upgrades.guideLevel);
+    const boosted = { ...expedition, startedAt: expedition.startedAt - reduction };
     this.expeditions = [...this.expeditions.slice(0, index), boosted, ...this.expeditions.slice(index + 1)];
     this.save();
     return true;
@@ -507,6 +512,16 @@ export class GameState {
     this.pendingReveal = rest.length > 0 ? rest : null;
     this.save();
     return draw;
+  }
+
+  // "Passer l'ouverture" (amélioration boutique) : envoie d'un coup le reste des
+  // trouvailles en attente vers le plan de travail, sans révélation une à une.
+  revealAll(): Draw[] {
+    if (!this.pendingReveal) return [];
+    const draws = this.pendingReveal.map((d) => this.claimOrDuplicate(d.collectibleId));
+    this.pendingReveal = null;
+    this.save();
+    return draws;
   }
 
   collectManualFind(collectibleId: string): Draw {
@@ -600,6 +615,16 @@ export class GameState {
     this.upgrades = { ...this.upgrades, loupeLevel: this.upgrades.loupeLevel + 1 };
     this.countUpgradePurchase();
     this.log = [`Loupe de recherche améliorée (niveau ${this.upgrades.loupeLevel}).`, ...this.log].slice(0, 20);
+    this.save();
+  }
+
+  buyBoosterSkip() {
+    if (this.upgrades.boosterSkipUnlocked) return;
+    if (this.money < BOOSTER_SKIP_COST) return;
+    this.money -= BOOSTER_SKIP_COST;
+    this.upgrades = { ...this.upgrades, boosterSkipUnlocked: true };
+    this.countUpgradePurchase();
+    this.log = [`Bouton "Passer l'ouverture" débloqué.`, ...this.log].slice(0, 20);
     this.save();
   }
 

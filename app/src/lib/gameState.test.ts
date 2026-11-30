@@ -405,6 +405,37 @@ describe('loupe de recherche', () => {
   });
 });
 
+describe('"Passer l’ouverture" (déblocage boutique + revealAll)', () => {
+  it('le déblocage ne peut être acheté qu’une fois', () => {
+    const game = new GameState();
+    game.money = 1000;
+    game.buyBoosterSkip();
+    expect(game.upgrades.boosterSkipUnlocked).toBe(true);
+    const moneyAfterFirstBuy = game.money;
+    game.buyBoosterSkip();
+    expect(game.money).toBe(moneyAfterFirstBuy); // pas débité deux fois
+  });
+
+  it('revealAll distribue tout le reste en une fois et vide pendingReveal', () => {
+    const game = new GameState();
+    game.startExpedition();
+    const [expedition] = game.expeditions;
+    expedition.startedAt -= expedition.durationMs;
+    game.now = Date.now();
+    game.claimExpedition(expedition.id);
+    const pending = game.pendingReveal?.length ?? 0;
+    expect(pending).toBeGreaterThan(0);
+    const draws = game.revealAll();
+    expect(draws).toHaveLength(pending);
+    expect(game.pendingReveal).toBeNull();
+  });
+
+  it('revealAll ne fait rien sans révélation en attente', () => {
+    const game = new GameState();
+    expect(game.revealAll()).toEqual([]);
+  });
+});
+
 describe('sauvegarde (export/import/reset)', () => {
   it('exportSave puis importSave restaure un état identique', () => {
     const game = new GameState();

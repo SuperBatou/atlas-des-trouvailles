@@ -130,5 +130,148 @@
     "fichier": "dendrocopos-major--plume--aile--detail.jpg",
     "creditId": "dendrocopos-major--plume--aile--detail",
     "statut": "approved"
+  },
+  {
+    "id": "tamarix-gallica--feuille--rameau--complete",
+    "taxonId": "tamarix-gallica",
+    "categorie": "feuille",
+    "variante": "rameau",
+    "vue": "complete",
+    "sourceKind": "historical_illustration",
+    "fichier": "tamarix-gallica--feuille--rameau--complete.png",
+    "creditId": "tamarix-gallica--feuille--rameau--complete",
+    "statut": "approved"
+  },
+  {
+    "id": "fraxinus-angustifolia--feuille--rameau--complete",
+    "taxonId": "fraxinus-angustifolia",
+    "categorie": "feuille",
+    "variante": "rameau",
+    "vue": "complete",
+    "sourceKind": "historical_illustration",
+    "fichier": "fraxinus-angustifolia--feuille--rameau--complete.jpg",
+    "creditId": "fraxinus-angustifolia--feuille--rameau--complete",
+    "statut": "approved"
+  },
+  {
+    "id": "pinus-halepensis--feuille--aiguilles--face",
+    "taxonId": "pinus-halepensis",
+    "categorie": "feuille",
+    "variante": "aiguilles",
+    "vue": "face",
+    "sourceKind": "historical_illustration",
+    "fichier": "pinus-halepensis--feuille--aiguilles--face.jpg",
+    "creditId": "pinus-halepensis--feuille--aiguilles--face",
+    "statut": "approved"
+  },
+  {
+    "id": "hippophae-rhamnoides--feuille--rameau--complete",
+    "taxonId": "hippophae-rhamnoides",
+    "categorie": "feuille",
+    "variante": "rameau",
+    "vue": "complete",
+    "sourceKind": "historical_illustration",
+    "fichier": "hippophae-rhamnoides--feuille--rameau--complete.jpg",
+    "creditId": "hippophae-rhamnoides--feuille--rameau--complete",
+    "statut": "approved"
+  },
+  {
+    "id": "abies-alba--feuille--aiguilles--face",
+    "taxonId": "abies-alba",
+    "categorie": "feuille",
+    "variante": "aiguilles",
+    "vue": "face",
+    "sourceKind": "historical_illustration",
+    "fichier": "abies-alba--feuille--aiguilles--face.jpg",
+    "creditId": "abies-alba--feuille--aiguilles--face",
+    "statut": "approved"
+  },
+  {
+    "id": "pinus-pinaster--feuille--aiguilles--face",
+    "taxonId": "pinus-pinaster",
+    "categorie": "feuille",
+    "variante": "aiguilles",
+    "vue": "face",
+    "sourceKind": "historical_illustration",
+    "fichier": "pinus-pinaster--feuille--aiguilles--face.png",
+    "creditId": "pinus-pinaster--feuille--aiguilles--face",
+    "statut": "approved"
+  },
+  {
+    "id": "pinus-nigra-laricio--feuille--aiguilles--face",
+    "taxonId": "pinus-nigra-laricio",
+    "categorie": "feuille",
+    "variante": "aiguilles",
+    "vue": "face",
+    "sourceKind": "historical_illustration",
+    "fichier": "pinus-nigra-laricio--feuille--aiguilles--face.jpg",
+    "creditId": "pinus-nigra-laricio--feuille--aiguilles--face",
+    "statut": "approved"
+  },
+  {
+    "id": "castanea-sativa--feuille--rameau--complete",
+    "taxonId": "castanea-sativa",
+    "categorie": "feuille",
+    "variante": "rameau",
+    "vue": "complete",
+    "sourceKind": "historical_illustration",
+    "fichier": "castanea-sativa--feuille--rameau--complete.jpg",
+    "creditId": "castanea-sativa--feuille--rameau--complete",
+    "statut": "approved"
+  },
+  {
+    "id": "pseudotsuga-menziesii--feuille--aiguilles--face",
+    "taxonId": "pseudotsuga-menziesii",
+    "categorie": "feuille",
+    "variante": "aiguilles",
+    "vue": "face",
+    "sourceKind": "historical_illustration",
+    "fichier": "pseudotsuga-menziesii--feuille--aiguilles--face.jpg",
+    "creditId": "pseudotsuga-menziesii--feuille--aiguilles--face",
+    "statut": "approved"
+  },
+  {
+    "id": "parnassius-apollo--insecte--adulte--dorsale",
+    "taxonId": "parnassius-apollo",
+    "categorie": "insecte",
+    "variante": "adulte",
+    "vue": "dorsale",
+    "sourceKind": "historical_illustration",
+    "fichier": "parnassius-apollo--insecte--adulte--dorsale.jpg",
+    "creditId": "parnassius-apollo--insecte--adulte--dorsale",
+    "statut": "approved"
+  },
+  {
+    "id": "lycaena-helle--insecte--adulte--dorsale",
+    "taxonId": "lycaena-helle",
+    "categorie": "insecte",
+    "variante": "adulte",
+    "vue": "dorsale",
+    "sourceKind": "scientific_photo",
+    "fichier": "lycaena-helle--insecte--adulte--dorsale.jpg",
+    "creditId": "lycaena-helle--insecte--adulte--dorsale",
+    "statut": "approved"
+  },
+  {
+    "id": "euphydryas-aurinia--insecte--adulte--dorsale",
+    "taxonId": "euphydryas-aurinia",
+    "categorie": "insecte",
+    "variante": "adulte",
+    "vue": "dorsale",
+    "sourceKind": "historical_illustration",
+    "fichier": "euphydryas-aurinia--insecte--adulte--dorsale.jpg",
+    "creditId": "euphydryas-aurinia--insecte--adulte--dorsale",
+    "statut": "approved"
+  },
+  {
+    "id": "lestes-macrostigma--insecte--adulte--laterale",
+    "taxonId": "lestes-macrostigma",
+    "categorie": "insecte",
+    "variante": "adulte",
+    "vue": "laterale",
+    "sourceKind": "scientific_photo",
+    "fichier": "lestes-macrostigma--insecte--adulte--laterale.jpg",
+    "creditId": "lestes-macrostigma--insecte--adulte--laterale",
+    "statut": "approved"
   }
 ]

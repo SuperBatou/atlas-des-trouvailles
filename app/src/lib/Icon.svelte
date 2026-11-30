@@ -45,7 +45,8 @@
     | 'clock'
     | 'repeat'
     | 'dice'
-    | 'flag';
+    | 'flag'
+    | 'fast-forward';
 </script>
 
 <script lang="ts">
@@ -105,6 +106,9 @@
     {:else if name === 'flag'}
       <path d="M5 21V4" />
       <path d="M5 4.5h13l-3 4 3 4H5" />
+    {:else if name === 'fast-forward'}
+      <path d="M4 5v14l9-7-9-7z" fill="currentColor" stroke="none" />
+      <path d="M13 5v14l9-7-9-7z" fill="currentColor" stroke="none" />
     {/if}
   </svg>
 {/if}

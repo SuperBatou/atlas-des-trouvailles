@@ -25,6 +25,7 @@ function emptySnapshot(overrides: Partial<ProgressionSnapshot> = {}): Progressio
       autoOpenLevel: 0,
       autoSellLevel: 0,
       autoSellEnabled: false,
+      boosterSkipUnlocked: false,
     },
     ...overrides,
   };

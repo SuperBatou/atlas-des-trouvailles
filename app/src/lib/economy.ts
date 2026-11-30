@@ -148,8 +148,15 @@ export function loupeDecoyReduction(level: number): number {
 
 // Clic manuel pendant une expédition : fait avancer la jauge sans attendre,
 // mécanique de clicker en plus de l'attente passive. Le délai est anti-double-clic
-// seulement (pas anti-triche : partie solo, sauvegarde locale).
-export const EXPEDITION_CLICK_REDUCTION_MS = 4_000;
+// seulement (pas anti-triche : partie solo, sauvegarde locale). Le gain de base
+// double à chaque niveau de Guide de terrain (retour utilisateur 2026-11-30 :
+// 4s fixes ramenés à 1s de base, doublés par amélioration plutôt que fixes).
+const EXPEDITION_CLICK_BASE_REDUCTION_MS = 1_000;
+
+export function expeditionClickReductionMs(guideLevel: number): number {
+  return EXPEDITION_CLICK_BASE_REDUCTION_MS * 2 ** guideLevel;
+}
+
 export const EXPEDITION_CLICK_COOLDOWN_MS = 120;
 
 // Déblocage des régions (ordre de data/real/zones.json) : la première zone est
@@ -164,6 +171,11 @@ export function zoneUnlockCost(zoneIndex: number): number {
   if (zoneIndex <= 0) return 0;
   return Math.round(400 * 1.7 ** (zoneIndex - 1));
 }
+
+// Déblocage (unique, pas de palier) du bouton "Passer l'ouverture" du booster :
+// envoie directement le reste des trouvailles vers le plan de travail sans les
+// révéler une à une. Coût fixe, pas de courbe (un seul achat possible).
+export const BOOSTER_SKIP_COST = 150;
 
 // Ordre d'ouverture façon booster : du plus commun au plus rare, la rareté la plus
 // élevée est donc révélée en dernier.

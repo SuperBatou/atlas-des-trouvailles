@@ -9,7 +9,7 @@
     RARETE_CSS_VAR,
   } from './content';
   import { illustrationForCollectible } from './illustrations';
-  import { duplicateSellPrice } from './economy';
+  import { duplicateSellPrice, rareteRank } from './economy';
   import { game } from './gameState.svelte';
   import Icon from './Icon.svelte';
 
@@ -55,6 +55,10 @@
   // rangée ailleurs (qui ne peut plus être rangé, seulement vendu). Le distinguer
   // ici évite de threader une prop sur chaque appelant (plan de travail, booster).
   const isDuplicate = $derived(cardState === 'claimed' && Boolean(game.placements[collectibleId]));
+  // Effet visuel (lueur + reflet) sur les trois raretés les plus hautes, dès que
+  // l'espèce est connue — jamais sur une carte "locked" (pas d'indice visuel avant
+  // découverte).
+  const isRareTier = $derived(cardState !== 'locked' && rareteRank(rarete) >= rareteRank('rare'));
 
   let flipped = $state(false);
 
@@ -114,6 +118,7 @@
       class:is-locked={cardState === 'locked'}
       class:is-claimed={cardState === 'claimed'}
       class:is-duplicate={isDuplicate}
+      class:is-rare-tier={isRareTier}
       class:flipped
       style={cardState !== 'locked' ? `--card-rarete: var(${RARETE_CSS_VAR[rarete]})` : ''}
       onclick={toggleFlip}
@@ -176,6 +181,7 @@
       class:is-locked={cardState === 'locked'}
       class:is-claimed={cardState === 'claimed'}
       class:is-duplicate={isDuplicate}
+      class:is-rare-tier={isRareTier}
       style={cardState !== 'locked' ? `--card-rarete: var(${RARETE_CSS_VAR[rarete]})` : ''}
       aria-hidden="true"
     >
@@ -269,6 +275,45 @@
   }
   .is-duplicate .card-face {
     border-color: var(--bleu-dark);
+  }
+
+  /* Effet "carte rare" (rare/très rare/exceptionnel) : lueur pulsante + reflet
+     qui balaye l'illustration, pour distinguer ces cartes au premier coup d'œil. */
+  .is-rare-tier .card-face {
+    animation: rare-glow-pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes rare-glow-pulse {
+    0%,
+    100% {
+      box-shadow: var(--shadow-md), 0 0 10px 1px var(--card-rarete);
+    }
+    50% {
+      box-shadow: var(--shadow-md), 0 0 20px 5px var(--card-rarete);
+    }
+  }
+  .is-rare-tier .art-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.65) 50%, transparent 65%);
+    transform: translateX(-120%);
+    animation: rare-shine-sweep 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes rare-shine-sweep {
+    0% {
+      transform: translateX(-120%);
+    }
+    55%,
+    100% {
+      transform: translateX(120%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .is-rare-tier .card-face,
+    .is-rare-tier .art-frame::after {
+      animation: none;
+    }
   }
 
   /* --- Face avant : cadre d'illustration + plaque de nom + pied de carte, comme

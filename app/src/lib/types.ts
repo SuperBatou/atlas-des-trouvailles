@@ -57,6 +57,9 @@ export interface Upgrades {
   // vendable automatiquement, de la moins rare vers la plus rare.
   autoSellLevel: number;
   autoSellEnabled: boolean;
+  // Déblocage unique : affiche le bouton "Passer l'ouverture" dans le booster
+  // (envoie directement le reste des trouvailles vers le plan de travail).
+  boosterSkipUnlocked: boolean;
 }
 
 export interface SaveDataV1 {
