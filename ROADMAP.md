@@ -31,11 +31,17 @@ Critères : boucle entière jouable ; aucune espèce non attestée dans les donn
 - [ ] Tests des sauvegardes, migrations, horloge, transactions, tirages, import scientifique et navigation.
 - [ ] Industrialiser la fabrique d'illustrations (BHL, OCR, revue des planches, lots et rapport des manquants) selon `ASSET_PIPELINE.md`.
 
+- [x] Comptes joueurs (pseudo + mot de passe) avec sauvegarde cloud, pour garder sa
+  progression sur n'importe quel appareil. (Supabase, optionnel : sans configuration
+  le jeu reste jouable sans compte comme avant — voir README.md "Comptes (Supabase)",
+  retour utilisateur 2026-11-30)
+
 ## P3 — Extension
 - [x] Étendre progressivement aux 6–10 zones candidates et nouveaux microhabitats. (6 zones ajoutées 2026-11-30 à partir de data/RECHERCHE_ZONES_ESPECES.md : Camargue, Baie de Somme, Brière, Volcans d'Auvergne, Landes de Gascogne, Brocéliande — les 9 zones candidates de GAME_DESIGN.md §3 ont désormais des espèces réelles ; voir data/AUDIT_SOURCES.md pour les exclusions et les poids non calibrés)
 - [ ] Nouvelles familles, cabinet et observations photographiques.
 - [ ] Collections thématiques, événements saisonniers documentés, muséum personnel.
-- [ ] Évaluer hébergement et synchronisation seulement si nécessaire.
+- [x] Évaluer hébergement et synchronisation seulement si nécessaire. (comptes + sauvegarde
+  cloud ajoutés en P2, voir ci-dessus ; hébergement du jeu lui-même toujours statique)
 
 ## Consigne de première session
 Lire CLAUDE.md et GAME_DESIGN.md ; faire un plan bref, identifier les décisions indispensables et réaliser P0 puis une tranche verticale de P1. Ne pas inventer de données pour accélérer la mise en ligne.

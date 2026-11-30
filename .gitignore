@@ -2,6 +2,7 @@ node_modules/
 dist/
 .vite/
 *.local
+.env
 .DS_Store
 
 # Fabrique d'illustrations (ASSET_PIPELINE.md §10) : originaux et preuves de

@@ -1,7 +1,10 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { game } from './lib/gameState.svelte';
+  import { auth } from './lib/auth.svelte';
+  import { supabaseConfigured } from './lib/supabase';
   import Icon from './lib/Icon.svelte';
+  import AuthGate from './lib/AuthGate.svelte';
   import Accueil from './lib/Accueil.svelte';
   import CarteFrance from './lib/CarteFrance.svelte';
   import ZoneChoice from './lib/ZoneChoice.svelte';
@@ -73,7 +76,11 @@
   });
 </script>
 
-{#if showHome}
+{#if supabaseConfigured && auth.status === 'loading'}
+  <div class="auth-loading" aria-live="polite">Chargement du carnet de terrain…</div>
+{:else if supabaseConfigured && auth.status === 'signed-out'}
+  <AuthGate />
+{:else if showHome}
   <Accueil onStart={startAdventure} />
 {:else}
   <div class="topbar">
@@ -81,7 +88,17 @@
       <Icon name="leaf" size={26} />
       L'Atlas des Trouvailles
     </button>
-    <span class="money-pill"><Icon name="coin" size={18} /> {game.money}</span>
+    <div class="topbar-right">
+      {#if supabaseConfigured && auth.pseudo}
+        <span class="pseudo-pill"><Icon name="binoculars" size={15} /> {auth.pseudo}</span>
+      {/if}
+      <span class="money-pill"><Icon name="coin" size={18} /> {game.money}</span>
+      {#if supabaseConfigured}
+        <button class="ghost logout" onclick={() => auth.signOut()} aria-label="Se déconnecter">
+          <Icon name="lock" size={15} />
+        </button>
+      {/if}
+    </div>
   </div>
 
   {#if game.expeditions.length > 0}
@@ -176,6 +193,44 @@
 {/if}
 
 <style>
+  .auth-loading {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--texte-doux);
+    font-family: var(--police-accent);
+    font-size: 1.3rem;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pseudo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    color: var(--texte-sur-fonce);
+    white-space: nowrap;
+  }
+
+  .logout {
+    color: var(--texte-sur-fonce);
+    padding: 8px;
+  }
+
+  .logout:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
   .exped-gauges {
     display: flex;
     flex-wrap: wrap;

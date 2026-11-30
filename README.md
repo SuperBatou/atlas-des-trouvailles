@@ -49,6 +49,31 @@ npm install
 npm run dev
 ```
 
+## Comptes (Supabase)
+
+Les joueurs se connectent avec un pseudo + mot de passe et retrouvent leur progression
+sur n'importe quel appareil. Hébergement statique (GitHub Pages) oblige, l'auth et la
+sauvegarde cloud passent par [Supabase](https://supabase.com) (offre gratuite, pas de
+serveur à maintenir). Sans configuration, le jeu reste jouable sans compte (sauvegarde
+locale au navigateur, comme avant) : c'est optionnel.
+
+Pour l'activer :
+
+1. Crée un projet sur [supabase.com](https://supabase.com) (gratuit).
+2. Dans l'éditeur SQL du projet, exécute [supabase/schema.sql](supabase/schema.sql).
+3. Dans *Authentication > Providers > Email*, désactive **Confirm email** (le jeu
+   utilise un pseudo, pas une vraie adresse : aucun email de confirmation ne peut
+   jamais être reçu).
+4. Dans *Project Settings > API*, récupère l'URL du projet et la clé `anon public`.
+5. En local : copie `app/.env.example` en `app/.env.local` et renseigne ces deux
+   valeurs. En déploiement GitHub Pages : ajoute-les comme secrets du dépôt
+   (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`) dans Settings > Secrets and
+   variables > Actions — le workflow les injecte déjà au build.
+
+La clé `anon` est publique par conception (protégée par les policies RLS de
+`schema.sql`, qui limitent chaque joueur à sa propre ligne) : l'exposer côté client
+est le fonctionnement normal de Supabase, pas une fuite de secret.
+
 Tests de l'app (logique d'économie : tirage pondéré, prix, coûts) :
 
 ```powershell

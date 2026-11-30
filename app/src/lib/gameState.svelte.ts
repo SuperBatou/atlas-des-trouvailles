@@ -35,8 +35,16 @@ import {
 } from './economy';
 import { ACHIEVEMENTS, QUESTS, type ProgressionSnapshot } from './progression';
 import type { SaveDataV1, Placement, Expedition, Draw, Upgrades, LooseFind, GameStats } from './types';
+import { supabase, supabaseConfigured } from './supabase';
 
-const SAVE_KEY = 'atlas-des-trouvailles-save-v1';
+// Clé historique (avant les comptes) : utilisée telle quelle quand Supabase
+// n'est pas configuré (jeu local sans connexion), et comme source de migration
+// ponctuelle vers le premier compte créé dans ce navigateur sinon.
+const LEGACY_SAVE_KEY = 'atlas-des-trouvailles-save-v1';
+
+function userSaveKey(userId: string): string {
+  return `${LEGACY_SAVE_KEY}:${userId}`;
+}
 
 function isValidSaveShape(data: unknown): data is SaveDataV1 {
   if (!data || typeof data !== 'object') return false;
@@ -54,9 +62,9 @@ function isValidSaveShape(data: unknown): data is SaveDataV1 {
   );
 }
 
-function loadSave(): SaveDataV1 | null {
+function loadFromLocalStorage(key: string): SaveDataV1 | null {
   try {
-    const raw = localStorage.getItem(SAVE_KEY);
+    const raw = localStorage.getItem(key);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     return isValidSaveShape(parsed) ? parsed : null;
@@ -141,9 +149,73 @@ export class GameState {
   // se recalculent sans dépendre d'un Date.now() non réactif.
   now = $state(Date.now());
 
+  // null = pas encore de sauvegarde possible (en attente de connexion) ;
+  // 'local' = mode sans compte (Supabase non configuré, comportement d'avant
+  // les comptes) ; sinon l'id utilisateur Supabase, propriétaire de la sauvegarde.
+  private currentUserId: string | null = null;
+  private currentPseudo: string | null = null;
+  private cloudSyncEnabled = false;
+  private cloudSyncTimer: ReturnType<typeof setTimeout> | null = null;
+
   constructor() {
-    const saved = loadSave();
-    if (saved) this.applySave(saved);
+    if (!supabaseConfigured) {
+      this.currentUserId = 'local';
+      const saved = loadFromLocalStorage(LEGACY_SAVE_KEY);
+      if (saved) this.applySave(saved);
+    }
+  }
+
+  // Appelé par auth.svelte.ts une fois la session Supabase connue : recharge
+  // la sauvegarde cloud de ce compte (ou la migre/crée si c'est la première
+  // connexion), puis active la synchronisation cloud pour les sauvegardes suivantes.
+  async loadForUser(userId: string, pseudo: string) {
+    this.currentUserId = userId;
+    this.currentPseudo = pseudo;
+    this.cloudSyncEnabled = true;
+
+    let saveData: SaveDataV1 | null = null;
+    if (supabase) {
+      const { data, error } = await supabase
+        .from('game_saves')
+        .select('data')
+        .eq('user_id', userId)
+        .maybeSingle();
+      if (!error && data && isValidSaveShape(data.data)) {
+        saveData = data.data;
+      }
+    }
+    if (!saveData) {
+      saveData = loadFromLocalStorage(userSaveKey(userId));
+    }
+    if (!saveData) {
+      // Migration ponctuelle : une partie jouée avant la création de comptes,
+      // récupérée une seule fois par le premier compte connecté sur ce navigateur.
+      const legacy = loadFromLocalStorage(LEGACY_SAVE_KEY);
+      if (legacy) {
+        saveData = legacy;
+        try {
+          localStorage.removeItem(LEGACY_SAVE_KEY);
+        } catch {
+          // tant pis, la migration retentera à la prochaine connexion
+        }
+      }
+    }
+    this.applySave(saveData ?? defaultSaveData());
+    this.save();
+  }
+
+  // Appelé à la déconnexion : repart d'une partie vierge en mémoire (celle du
+  // compte précédent ne doit pas rester affichée) et coupe la sauvegarde tant
+  // qu'aucun compte n'est connecté.
+  resetToSignedOut() {
+    this.currentUserId = null;
+    this.currentPseudo = null;
+    this.cloudSyncEnabled = false;
+    if (this.cloudSyncTimer) {
+      clearTimeout(this.cloudSyncTimer);
+      this.cloudSyncTimer = null;
+    }
+    this.applySave(defaultSaveData());
   }
 
   tick() {
@@ -257,11 +329,34 @@ export class GameState {
   }
 
   private save() {
+    if (!this.currentUserId) return;
+    const data = this.toSaveData();
+    const key = this.currentUserId === 'local' ? LEGACY_SAVE_KEY : userSaveKey(this.currentUserId);
     try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify(this.toSaveData()));
+      localStorage.setItem(key, JSON.stringify(data));
     } catch {
       // stockage indisponible (navigation privée, quota) : on continue sans persister
     }
+    if (this.cloudSyncEnabled) this.scheduleCloudSync(data);
+  }
+
+  // Débattu (1.5 s) pour éviter de synchroniser à chaque action pendant une
+  // rafale (ouvertures de sacoche en série, etc.) : le cache local ci-dessus
+  // est lui instantané, donc rien n'est perdu en cas de fermeture de l'onglet.
+  private scheduleCloudSync(data: SaveDataV1) {
+    const client = supabase;
+    if (!client || !this.currentUserId || this.currentUserId === 'local') return;
+    const userId = this.currentUserId;
+    const pseudo = this.currentPseudo;
+    if (this.cloudSyncTimer) clearTimeout(this.cloudSyncTimer);
+    this.cloudSyncTimer = setTimeout(() => {
+      client
+        .from('game_saves')
+        .upsert({ user_id: userId, pseudo, data, updated_at: new Date().toISOString() })
+        .then(({ error }) => {
+          if (error) console.error('Échec de la synchronisation cloud :', error.message);
+        });
+    }, 1500);
   }
 
   exportSave(): string {

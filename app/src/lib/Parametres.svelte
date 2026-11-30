@@ -1,5 +1,7 @@
 <script lang="ts">
   import { game } from './gameState.svelte';
+  import { auth } from './auth.svelte';
+  import { supabaseConfigured } from './supabase';
   import Icon from './Icon.svelte';
 
   let importFeedback = $state('');
@@ -45,11 +47,27 @@
   <h2><Icon name="gear" /> Paramètres</h2>
 </section>
 
+{#if supabaseConfigured}
+  <section class="card">
+    <h3><Icon name="lock" size={18} /> Compte</h3>
+    <p class="muted">
+      Connecté comme <strong>{auth.pseudo}</strong>. La progression est liée à ce compte et
+      synchronisée automatiquement.
+    </p>
+    <button class="terre-cuite" onclick={() => auth.signOut()}>Se déconnecter</button>
+  </section>
+{/if}
+
 <section class="card">
   <h3><Icon name="download" size={18} /> Sauvegarde</h3>
   <p class="muted">
-    La partie est sauvegardée automatiquement dans ce navigateur (localStorage). Exporte un
-    fichier pour la garder ou la transférer vers un autre appareil.
+    {#if supabaseConfigured}
+      La partie est synchronisée avec ton compte et mise en cache dans ce navigateur. Exporte un
+      fichier pour en garder une copie hors ligne.
+    {:else}
+      La partie est sauvegardée automatiquement dans ce navigateur (localStorage). Exporte un
+      fichier pour la garder ou la transférer vers un autre appareil.
+    {/if}
   </p>
   <div class="row-wrap">
     <button onclick={exportSave}><Icon name="download" size={16} /> Exporter la sauvegarde</button>
