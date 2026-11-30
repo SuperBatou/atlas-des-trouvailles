@@ -1,6 +1,8 @@
 <script lang="ts">
   import { zoneById, collectiblesForZone } from './content';
+  import { game } from './gameState.svelte';
   import Icon from './Icon.svelte';
+  import SpecimenCard from './SpecimenCard.svelte';
 
   let {
     zoneId,
@@ -16,6 +18,13 @@
 
   const zone = $derived(zoneById.get(zoneId));
   const collectibleCount = $derived(collectiblesForZone(zoneId).length);
+  // Seules les espèces déjà découvertes (claimed, rangées ou non) apparaissent ici :
+  // pas de spoil de ce qu'il reste à trouver.
+  const discovered = $derived(collectiblesForZone(zoneId).filter((c) => game.claimed[c.id]));
+
+  function cardStateFor(collectibleId: string): 'claimed' | 'placed' {
+    return game.placements[collectibleId] ? 'placed' : 'claimed';
+  }
 </script>
 
 {#if zone}
@@ -44,6 +53,21 @@
         </span>
       </button>
     </div>
+
+    {#if discovered.length > 0}
+      <h3 class="discovered-title">Déjà repéré ici ({discovered.length}/{collectibleCount})</h3>
+      <div class="card-grid">
+        {#each discovered as c (c.id)}
+          <SpecimenCard
+            collectibleId={c.id}
+            state={cardStateFor(c.id)}
+            duplicates={game.duplicates[c.id] ?? 0}
+            size="sm"
+            {zoneId}
+          />
+        {/each}
+      </div>
+    {/if}
   </section>
 {/if}
 
@@ -64,6 +88,18 @@
     flex-wrap: wrap;
     gap: 16px;
     margin-top: 6px;
+  }
+
+  .discovered-title {
+    font-family: var(--police-titre);
+    font-size: 1rem;
+    margin: 22px 0 10px;
+  }
+
+  .card-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
   }
 
   .choice-tile,

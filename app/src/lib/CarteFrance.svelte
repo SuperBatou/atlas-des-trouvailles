@@ -2,7 +2,8 @@
   import { onMount, onDestroy } from 'svelte';
   import 'leaflet/dist/leaflet.css';
   import Icon, { GAME_ICON_PATHS } from './Icon.svelte';
-  import { activeZoneIds } from './content';
+  import { activeZoneIds, collectiblesForZone } from './content';
+  import { game } from './gameState.svelte';
 
   // Coordonnées approximatives (siège ou centre de la commune du Parc), pas des
   // périmètres officiels vérifiés — voir data/AUDIT_SOURCES.md. "active" dérive de
@@ -13,19 +14,27 @@
     { id: 'zone-montagne-de-reims', nom: 'Montagne de Reims', lat: 49.072, lng: 3.97 },
     { id: 'zone-vosges-du-nord', nom: 'Vosges du Nord', lat: 48.8606, lng: 7.32 },
   ] as const;
-  const ZONES = ZONE_PINS.map((z) => ({ ...z, active: activeZoneIds.has(z.id) }));
+  const ZONES = ZONE_PINS.map((z) => {
+    const total = collectiblesForZone(z.id).length;
+    const found = collectiblesForZone(z.id).filter((c) => game.claimed[c.id]).length;
+    return { ...z, active: activeZoneIds.has(z.id), total, found };
+  });
 
   let { onSelectZone }: { onSelectZone: (zoneId: string) => void } = $props();
 
   let mapContainer: HTMLDivElement;
   let map: import('leaflet').Map | undefined;
 
-  function pinHtml(nom: string, active: boolean): string {
+  function pinHtml(nom: string, active: boolean, found: number, total: number): string {
     const iconPath = GAME_ICON_PATHS.map;
+    const complete = active && total > 0 && found >= total;
     return `
-      <div class="pin ${active ? '' : 'disabled'}">
+      <div class="pin ${active ? '' : 'disabled'} ${complete ? 'complete' : ''}">
         <svg viewBox="0 0 512 512" width="14" height="14" fill="currentColor"><path d="${iconPath}"/></svg>
-        <span>${nom}${active ? '' : ' <em>(bientôt)</em>'}</span>
+        <span class="pin-text">
+          <span class="pin-name">${nom}${active ? '' : ' <em>(bientôt)</em>'}</span>
+          ${active ? `<span class="pin-count">${found}/${total} découvertes</span>` : ''}
+        </span>
       </div>
     `;
   }
@@ -50,7 +59,7 @@
     for (const zone of ZONES) {
       const icon = L.divIcon({
         className: 'zone-pin-wrapper',
-        html: pinHtml(zone.nom, zone.active),
+        html: pinHtml(zone.nom, zone.active, zone.found, zone.total),
         iconAnchor: [6, 34],
       });
       const marker = L.marker([zone.lat, zone.lng], { icon }).addTo(map);
@@ -105,12 +114,28 @@
     gap: 6px;
     background: var(--vert-foret);
     color: white;
-    border-radius: 999px;
+    border-radius: 14px;
     padding: 6px 12px 6px 9px;
     font: 600 12px var(--police-corps, sans-serif);
     white-space: nowrap;
     box-shadow: var(--shadow-md);
     cursor: pointer;
+  }
+
+  :global(.zone-pin-wrapper .pin.complete) {
+    background: var(--ambre-dark);
+  }
+
+  :global(.zone-pin-wrapper .pin-text) {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+  }
+
+  :global(.zone-pin-wrapper .pin-count) {
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.8);
   }
 
   :global(.zone-pin-wrapper .pin::after) {

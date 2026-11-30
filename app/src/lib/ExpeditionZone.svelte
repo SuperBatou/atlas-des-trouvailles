@@ -2,7 +2,6 @@
   import { game } from './gameState.svelte';
   import { zoneById, collectiblesForZone } from './content';
   import Icon from './Icon.svelte';
-  import SpecimenCard from './SpecimenCard.svelte';
   import BoosterModal from './BoosterModal.svelte';
 
   let { zoneId }: { zoneId: string } = $props();
@@ -12,12 +11,6 @@
   const zoneExpeditions = $derived(game.expeditions.filter((e) => e.zoneId === zoneId));
 
   let showBoosterModal = $state(!!game.pendingReveal);
-
-  function cardStateFor(collectibleId: string): 'locked' | 'claimed' | 'placed' {
-    if (game.placements[collectibleId]) return 'placed';
-    if (game.claimed[collectibleId]) return 'claimed';
-    return 'locked';
-  }
 
   function formatRemaining(ms: number): string {
     const totalSeconds = Math.ceil(ms / 1000);
@@ -48,17 +41,6 @@
       {zoneCollectibles.filter((c) => game.placements[c.id]).length} / {zoneCollectibles.length}
       trouvailles connues de cette zone
     </p>
-
-    <div class="card-grid">
-      {#each zoneCollectibles as c (c.id)}
-        <SpecimenCard
-          collectibleId={c.id}
-          state={cardStateFor(c.id)}
-          duplicates={game.duplicates[c.id] ?? 0}
-          {zoneId}
-        />
-      {/each}
-    </div>
   </section>
 
   {#each zoneExpeditions as expedition (expedition.id)}
@@ -102,12 +84,6 @@
 {/if}
 
 <style>
-  .card-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-  }
-
   .timer {
     color: var(--terre-cuite-dark);
     font-variant-numeric: tabular-nums;
