@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: process.env.GITHUB_PAGES ? '/atlas-des-trouvailles/' : '/',
   plugins: [svelte()],
   resolve: {
     alias: {
