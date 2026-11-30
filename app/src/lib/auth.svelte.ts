@@ -4,9 +4,11 @@ import { game } from './gameState.svelte';
 
 export type AuthStatus = 'loading' | 'signed-out' | 'signed-in';
 
-// Domaine réservé par l'IANA pour les adresses non destinées à être livrées
-// (RFC 2606) : on ne fait jamais réellement d'envoi, c'est juste un identifiant
-// technique construit à partir du pseudo pour satisfaire l'API d'auth par email.
+// Domaine réservé par l'IANA (RFC 2606), jamais destiné à recevoir de courrier :
+// juste un identifiant technique construit à partir du pseudo pour satisfaire
+// l'API d'auth par email. Nécessite "Confirm email" désactivé côté Supabase
+// (Authentication > Providers > Email) : sinon Supabase tente de vérifier/envoyer
+// vers cette adresse et refuse (voir README.md "Comptes (Supabase)").
 const EMAIL_DOMAIN = 'atlas-trouvailles.invalid';
 
 function slugifyPseudo(pseudo: string): string {
