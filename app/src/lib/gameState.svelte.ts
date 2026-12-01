@@ -159,12 +159,25 @@ export class GameState {
   private currentPseudo: string | null = null;
   private cloudSyncEnabled = false;
   private cloudSyncTimer: ReturnType<typeof setTimeout> | null = null;
+  // Horodatage (updated_at) de la dernière donnée cloud connue de cet appareil,
+  // qu'on vient de recevoir ou qu'on vient d'y pousser : sert à ne rapatrier
+  // une sauvegarde d'un autre appareil que si elle est réellement plus récente.
+  private lastSyncedAt: string | null = null;
+  private lastCloudPullAt = 0;
 
   constructor() {
     if (!supabaseConfigured) {
       this.currentUserId = 'local';
       const saved = loadFromLocalStorage(LEGACY_SAVE_KEY);
       if (saved) this.applySave(saved);
+    }
+    // Pas besoin de se déconnecter/reconnecter pour voir la progression faite
+    // sur un autre appareil : on rapatrie la sauvegarde cloud dès qu'on revient
+    // sur cet onglet (changement d'appareil), en plus du sondage périodique ci-dessous.
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') void this.refreshFromCloud();
+      });
     }
   }
 
@@ -177,14 +190,16 @@ export class GameState {
     this.cloudSyncEnabled = true;
 
     let saveData: SaveDataV1 | null = null;
+    let updatedAt: string | null = null;
     if (supabase) {
       const { data, error } = await supabase
         .from('game_saves')
-        .select('data')
+        .select('data, updated_at')
         .eq('user_id', userId)
         .maybeSingle();
       if (!error && data && isValidSaveShape(data.data)) {
         saveData = data.data;
+        updatedAt = data.updated_at;
       }
     }
     if (!saveData) {
@@ -204,6 +219,7 @@ export class GameState {
       }
     }
     this.applySave(saveData ?? defaultSaveData());
+    this.lastSyncedAt = updatedAt;
     this.save();
   }
 
@@ -214,6 +230,7 @@ export class GameState {
     this.currentUserId = null;
     this.currentPseudo = null;
     this.cloudSyncEnabled = false;
+    this.lastSyncedAt = null;
     if (this.cloudSyncTimer) {
       clearTimeout(this.cloudSyncTimer);
       this.cloudSyncTimer = null;
@@ -226,6 +243,44 @@ export class GameState {
     this.runAutoExpedition();
     this.runAutoOpenSacoche();
     this.checkAchievements();
+    this.maybeRefreshFromCloud();
+  }
+
+  // Sondage léger (toutes les 20 s au plus, tant que l'onglet est ouvert) pour
+  // rapatrier une progression faite entre-temps sur un autre appareil, en plus
+  // du rapatriement immédiat au retour sur l'onglet (voir le constructeur).
+  private maybeRefreshFromCloud() {
+    if (!this.cloudSyncEnabled) return;
+    if (this.now - this.lastCloudPullAt < 20_000) return;
+    this.lastCloudPullAt = this.now;
+    void this.refreshFromCloud();
+  }
+
+  // Ne rapatrie que si le cloud a une version strictement plus récente que la
+  // dernière connue ici, et seulement s'il n'y a pas de sauvegarde locale en
+  // attente d'envoi (sinon on risquerait d'effacer une progression pas encore
+  // poussée au prochain sondage, une fois l'envoi passé).
+  private async refreshFromCloud() {
+    if (!this.cloudSyncEnabled || !this.currentUserId || this.currentUserId === 'local') return;
+    if (this.cloudSyncTimer) return;
+    const client = supabase;
+    if (!client) return;
+    const userId = this.currentUserId;
+    const { data, error } = await client
+      .from('game_saves')
+      .select('data, updated_at')
+      .eq('user_id', userId)
+      .maybeSingle();
+    if (this.currentUserId !== userId) return; // compte changé pendant la requête
+    if (error || !data || !isValidSaveShape(data.data)) return;
+    if (this.lastSyncedAt && data.updated_at <= this.lastSyncedAt) return;
+    this.applySave(data.data);
+    this.lastSyncedAt = data.updated_at;
+    try {
+      localStorage.setItem(userSaveKey(userId), JSON.stringify(data.data));
+    } catch {
+      // tant pis, le cache local n'est qu'une commodité hors-ligne
+    }
   }
 
   private applySave(saved: SaveDataV1) {
@@ -354,11 +409,14 @@ export class GameState {
     const pseudo = this.currentPseudo;
     if (this.cloudSyncTimer) clearTimeout(this.cloudSyncTimer);
     this.cloudSyncTimer = setTimeout(() => {
+      this.cloudSyncTimer = null;
+      const updatedAt = new Date().toISOString();
       client
         .from('game_saves')
-        .upsert({ user_id: userId, pseudo, data, updated_at: new Date().toISOString() })
+        .upsert({ user_id: userId, pseudo, data, updated_at: updatedAt })
         .then(({ error }) => {
           if (error) console.error('Échec de la synchronisation cloud :', error.message);
+          else this.lastSyncedAt = updatedAt;
         });
     }, 1500);
   }
