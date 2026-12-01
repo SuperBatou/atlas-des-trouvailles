@@ -75,12 +75,23 @@
   <section class="card item item-guide">
     <span class="item-icon"><Icon name="clock" size={24} /></span>
     <h3>Guide de terrain</h3>
-    <p class="muted">
-      Niveau {game.upgrades.guideLevel} · expéditions de {currentDurationS}s (base {baseDurationS}s)
-      · chaque clic sur une expédition en cours avance sa jauge de {clickBoostS}s.
-    </p>
+    <p class="muted">Niveau {game.upgrades.guideLevel} · expéditions de {currentDurationS}s (base {baseDurationS}s).</p>
+    <p class="muted highlight">Clic : +{clickBoostS}s par clic sur une expédition en cours.</p>
     <button disabled={game.money < nextGuideCost} onclick={() => game.buyGuideUpgrade()}>
       <Icon name="coin" size={16} /> Améliorer — {nextGuideCost}
+    </button>
+  </section>
+
+  <section class="card item item-jumelles">
+    <span class="item-icon"><Icon name="binoculars" size={24} /></span>
+    <h3>Jumelles</h3>
+    <p class="muted">
+      Niveau {game.upgrades.jumellesLevel} · augmente les chances de tirer une espèce rare à
+      l'ouverture : aucun effet sur le très commun, jusqu'à ×{jumellesMultiplier} sur l'exceptionnel.
+    </p>
+    <p class="muted dim">Équilibrage du tirage seulement, sans effet sur la présence ou la fréquence réelle.</p>
+    <button disabled={game.money < nextJumellesCost} onclick={() => game.buyJumelles()}>
+      <Icon name="coin" size={16} /> Améliorer — {nextJumellesCost}
     </button>
   </section>
 
@@ -115,20 +126,6 @@
 
 <h3 class="category-banner"><Icon name="search" size={18} /> Recherche</h3>
 <div class="grid">
-  <section class="card item item-jumelles">
-    <span class="item-icon"><Icon name="binoculars" size={24} /></span>
-    <h3>Jumelles</h3>
-    <p class="muted">
-      Niveau {game.upgrades.jumellesLevel} · à l'ouverture d'une sacoche d'expédition, augmente les
-      chances de tirer une espèce rare : aucun effet sur le très commun, jusqu'à ×{jumellesMultiplier}
-      sur l'exceptionnel. Sans effet en fouille à la main. N'affecte ni la présence ni la fréquence
-      scientifique réelle des espèces, seulement l'équilibrage du tirage.
-    </p>
-    <button disabled={game.money < nextJumellesCost} onclick={() => game.buyJumelles()}>
-      <Icon name="coin" size={16} /> Améliorer — {nextJumellesCost}
-    </button>
-  </section>
-
   <section class="card item item-loupe">
     <span class="item-icon"><Icon name="search" size={24} /></span>
     <h3>Loupe de recherche</h3>
@@ -228,6 +225,22 @@
   }
   .category-banner:first-of-type {
     margin-top: 10px;
+  }
+
+  .highlight {
+    color: var(--ambre-dark);
+    font-weight: 700;
+  }
+
+  .dim {
+    font-size: 0.8rem;
+    opacity: 0.8;
+  }
+
+  @media (max-width: 640px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   .item {
