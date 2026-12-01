@@ -3,7 +3,7 @@
   import {
     sacocheUpgradeCost,
     jumellesUpgradeCost,
-    jumellesWeightMultiplier,
+    jumellesMaxMultiplier,
     loupeUpgradeCost,
     LOUPE_MAX_LEVEL,
     loupeSpotBonus,
@@ -35,7 +35,7 @@
   const currentDurationS = $derived(Math.round(expeditionDurationMs(game.upgrades.guideLevel) / 1000));
   const baseDurationS = Math.round(EXPEDITION_DURATION_MS / 1000);
   const clickBoostS = $derived(Math.round(expeditionClickReductionMs(game.upgrades.guideLevel) / 1000));
-  const jumellesMultiplier = $derived(jumellesWeightMultiplier(game.upgrades.jumellesLevel).toFixed(1));
+  const jumellesMultiplier = $derived(jumellesMaxMultiplier(game.upgrades.jumellesLevel).toFixed(1));
 
   const nextAutoExpeditionCost = $derived(autoExpeditionUpgradeCost(game.upgrades.autoExpeditionLevel));
   const autoExpeditionIntervalS = $derived(
@@ -119,10 +119,10 @@
     <span class="item-icon"><Icon name="binoculars" size={24} /></span>
     <h3>Jumelles</h3>
     <p class="muted">
-      Niveau {game.upgrades.jumellesLevel} · à l'ouverture d'une sacoche d'expédition, multiplie par
-      ×{jumellesMultiplier} les chances de tirer une plume (oiseau) plutôt qu'une feuille ou un insecte.
-      Sans effet en fouille à la main. N'affecte ni la présence ni la fréquence scientifique réelle des
-      espèces, seulement l'équilibrage du tirage.
+      Niveau {game.upgrades.jumellesLevel} · à l'ouverture d'une sacoche d'expédition, augmente les
+      chances de tirer une espèce rare : aucun effet sur le très commun, jusqu'à ×{jumellesMultiplier}
+      sur l'exceptionnel. Sans effet en fouille à la main. N'affecte ni la présence ni la fréquence
+      scientifique réelle des espèces, seulement l'équilibrage du tirage.
     </p>
     <button disabled={game.money < nextJumellesCost} onclick={() => game.buyJumelles()}>
       <Icon name="coin" size={16} /> Améliorer — {nextJumellesCost}

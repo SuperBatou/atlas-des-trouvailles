@@ -37,11 +37,13 @@ export const pilotWeights = encounterWeights.filter((w) =>
   pilotCollectibles.some((c) => c.id === w.collectibleTypeId)
 );
 
-// Même poids, enrichis de la catégorie (pour les boosts de détection d'équipement).
+// Même poids, enrichis de la catégorie et de la rareté affichée (pour les
+// boosts d'équipement : jumelles = chance par rareté).
 export const pilotWeightsWithCategory = pilotWeights.map((w) => ({
   collectibleTypeId: w.collectibleTypeId,
   poidsLudique: w.poidsLudique,
   categorie: collectibleById.get(w.collectibleTypeId)?.categorie,
+  rareteAffichee: w.rareteAffichee,
 }));
 
 // Zones ayant au moins une espèce réellement sourcée : les seules sélectionnables
@@ -76,6 +78,7 @@ export function weightsWithCategoryForZone(zoneId: string) {
     collectibleTypeId: w.collectibleTypeId,
     poidsLudique: w.poidsLudique,
     categorie: collectibleById.get(w.collectibleTypeId)?.categorie,
+    rareteAffichee: w.rareteAffichee,
   }));
 }
 

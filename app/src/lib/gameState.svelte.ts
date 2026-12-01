@@ -25,7 +25,7 @@ import {
   duplicateSellPrice,
   rareteRank,
   weightedDraw,
-  applyDetectionBoosts,
+  applyRarityLuckBoost,
   sortByRarityAscending,
   zoneUnlockCost,
   loupeUpgradeCost,
@@ -322,7 +322,7 @@ export class GameState {
     const expedition = this.expeditions.find((e) => e.id === expeditionId);
     if (!expedition) return;
     const zoneId = expedition.zoneId ?? pilotZone.id;
-    const weights = applyDetectionBoosts(weightsWithCategoryForZone(zoneId), this.upgrades.jumellesLevel);
+    const weights = applyRarityLuckBoost(weightsWithCategoryForZone(zoneId), this.upgrades.jumellesLevel);
     const draws = weightedDraw(weights, expedition.capacity);
     this.expeditions = this.expeditions.filter((e) => e.id !== expeditionId);
     for (const collectibleId of draws) this.claimOrDuplicate(collectibleId);
@@ -453,7 +453,7 @@ export class GameState {
     const expedition = this.expeditions.find((e) => e.id === expeditionId);
     if (!expedition || !this.isExpeditionReady(expedition)) return;
     const zoneId = expedition.zoneId ?? pilotZone.id;
-    const weights = applyDetectionBoosts(weightsWithCategoryForZone(zoneId), this.upgrades.jumellesLevel);
+    const weights = applyRarityLuckBoost(weightsWithCategoryForZone(zoneId), this.upgrades.jumellesLevel);
     const draws = weightedDraw(weights, expedition.capacity);
     const sorted = sortByRarityAscending(draws, (collectibleId) => rareteOf(collectibleId, zoneId));
     // Ordre façon booster : du plus commun au plus rare, la rareté la plus haute

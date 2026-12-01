@@ -32,14 +32,8 @@ export function sacocheUpgradeCost(level: number): number {
   return Math.round(40 * 1.8 ** (level - 1));
 }
 
-const JUMELLES_BOOST_PER_LEVEL = 0.5;
-
 export function jumellesUpgradeCost(level: number): number {
   return Math.round(70 * 1.7 ** level);
-}
-
-export function jumellesWeightMultiplier(level: number): number {
-  return 1 + level * JUMELLES_BOOST_PER_LEVEL;
 }
 
 export function assistantCost(ownedAssistants: number): number {
@@ -91,6 +85,26 @@ export const RARETE_ORDER_LIST: RareteNiveau[] = [
 ];
 
 export const AUTO_SELL_MAX_LEVEL = RARETE_ORDER_LIST.length;
+
+// Amélioration "Jumelles" : augmente les chances de tirer une espèce rare à
+// l'ouverture d'une sacoche d'expédition, par un effet proportionnel au rang
+// de rareté — nul sur le très commun (rang 0), maximal sur l'exceptionnel
+// (rang 5). Remplace l'ancien boost fixe sur la seule catégorie "plume"
+// (retour utilisateur 2026-12-01 : la détection d'oiseaux n'intéressait pas,
+// seule la rareté compte). N'affecte ni la présence ni la fréquence
+// scientifique des espèces, seulement l'équilibrage du tirage.
+const JUMELLES_BOOST_PER_LEVEL = 0.5;
+const JUMELLES_MAX_RANK = RARETE_ORDER_LIST.length - 1;
+
+export function jumellesRarityMultiplier(level: number, rank: number): number {
+  return 1 + level * JUMELLES_BOOST_PER_LEVEL * (rank / JUMELLES_MAX_RANK);
+}
+
+// Multiplicateur maximal (espèces exceptionnelles) : sert d'indicateur simple
+// en boutique.
+export function jumellesMaxMultiplier(level: number): number {
+  return jumellesRarityMultiplier(level, JUMELLES_MAX_RANK);
+}
 
 // Auto-vente des doublons : un niveau = une rareté de plus vendue automatiquement,
 // en partant de la moins rare. Coût exponentiel (même logique que les autres
@@ -191,16 +205,16 @@ export interface Weighted {
   collectibleTypeId: string;
   poidsLudique: number;
   categorie?: string;
+  rareteAffichee?: RareteNiveau;
 }
 
-// Les jumelles améliorent la détectabilité des oiseaux (catégorie "plume") à l'idle ;
-// elles ne modifient ni la présence ni la fréquence scientifique des espèces.
-export function applyDetectionBoosts(weights: Weighted[], jumellesLevel: number): Weighted[] {
+export function applyRarityLuckBoost(weights: Weighted[], jumellesLevel: number): Weighted[] {
   if (jumellesLevel <= 0) return weights;
-  const multiplier = jumellesWeightMultiplier(jumellesLevel);
-  return weights.map((w) =>
-    w.categorie === 'plume' ? { ...w, poidsLudique: w.poidsLudique * multiplier } : w
-  );
+  return weights.map((w) => {
+    if (!w.rareteAffichee) return w;
+    const multiplier = jumellesRarityMultiplier(jumellesLevel, rareteRank(w.rareteAffichee));
+    return { ...w, poidsLudique: w.poidsLudique * multiplier };
+  });
 }
 
 export function weightedDraw(

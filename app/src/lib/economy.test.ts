@@ -9,7 +9,8 @@ import {
   expeditionDurationMs,
   EXPEDITION_DURATION_MS,
   maxConcurrentExpeditions,
-  applyDetectionBoosts,
+  applyRarityLuckBoost,
+  jumellesRarityMultiplier,
   duplicateSellPrice,
   sortByRarityAscending,
   autoSellUpgradeCost,
@@ -188,20 +189,31 @@ describe('clic d’accélération (temps gagné par clic)', () => {
   });
 });
 
-describe('applyDetectionBoosts', () => {
+describe('applyRarityLuckBoost (jumelles)', () => {
   it('ne modifie rien sans jumelles', () => {
-    const weights = [{ collectibleTypeId: 'a', poidsLudique: 10, categorie: 'plume' }];
-    expect(applyDetectionBoosts(weights, 0)).toEqual(weights);
+    const weights = [{ collectibleTypeId: 'a', poidsLudique: 10, rareteAffichee: 'rare' as const }];
+    expect(applyRarityLuckBoost(weights, 0)).toEqual(weights);
   });
 
-  it('booste uniquement la catégorie "plume"', () => {
+  it('ne modifie jamais le très commun', () => {
+    const weights = [{ collectibleTypeId: 'a', poidsLudique: 10, rareteAffichee: 'tres_commun' as const }];
+    expect(applyRarityLuckBoost(weights, 5)[0].poidsLudique).toBe(10);
+  });
+
+  it('booste d\'autant plus que la rareté est élevée', () => {
     const weights = [
-      { collectibleTypeId: 'oiseau', poidsLudique: 10, categorie: 'plume' },
-      { collectibleTypeId: 'feuille', poidsLudique: 10, categorie: 'feuille' },
+      { collectibleTypeId: 'rare', poidsLudique: 10, rareteAffichee: 'rare' as const },
+      { collectibleTypeId: 'except', poidsLudique: 10, rareteAffichee: 'exceptionnel' as const },
     ];
-    const boosted = applyDetectionBoosts(weights, 1);
-    expect(boosted.find((w) => w.collectibleTypeId === 'oiseau')?.poidsLudique).toBeGreaterThan(10);
-    expect(boosted.find((w) => w.collectibleTypeId === 'feuille')?.poidsLudique).toBe(10);
+    const boosted = applyRarityLuckBoost(weights, 2);
+    const rareBoost = boosted.find((w) => w.collectibleTypeId === 'rare')!.poidsLudique;
+    const exceptBoost = boosted.find((w) => w.collectibleTypeId === 'except')!.poidsLudique;
+    expect(rareBoost).toBeGreaterThan(10);
+    expect(exceptBoost).toBeGreaterThan(rareBoost);
+  });
+
+  it('le multiplicateur croît avec le niveau', () => {
+    expect(jumellesRarityMultiplier(2, 5)).toBeGreaterThan(jumellesRarityMultiplier(1, 5));
   });
 });
 
