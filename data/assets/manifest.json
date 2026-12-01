@@ -273,5 +273,60 @@
     "fichier": "lestes-macrostigma--insecte--adulte--laterale.jpg",
     "creditId": "lestes-macrostigma--insecte--adulte--laterale",
     "statut": "approved"
+  },
+  {
+    "id": "ardea-purpurea--plume--aile--detail",
+    "taxonId": "ardea-purpurea",
+    "categorie": "plume",
+    "variante": "aile",
+    "vue": "detail",
+    "sourceKind": "scientific_photo",
+    "fichier": "ardea-purpurea--plume--aile--detail.jpg",
+    "creditId": "ardea-purpurea--plume--aile--detail",
+    "statut": "approved"
+  },
+  {
+    "id": "sternula-albifrons--plume--aile--detail",
+    "taxonId": "sternula-albifrons",
+    "categorie": "plume",
+    "variante": "aile",
+    "vue": "detail",
+    "sourceKind": "scientific_photo",
+    "fichier": "sternula-albifrons--plume--aile--detail.jpg",
+    "creditId": "sternula-albifrons--plume--aile--detail",
+    "statut": "approved"
+  },
+  {
+    "id": "onychogomphus-uncatus--insecte--adulte--dorsale",
+    "taxonId": "onychogomphus-uncatus",
+    "categorie": "insecte",
+    "variante": "adulte",
+    "vue": "dorsale",
+    "sourceKind": "scientific_photo",
+    "fichier": "onychogomphus-uncatus--insecte--adulte--dorsale.jpg",
+    "creditId": "onychogomphus-uncatus--insecte--adulte--dorsale",
+    "statut": "approved"
+  },
+  {
+    "id": "bubo-bubo--plume--aile--detail",
+    "taxonId": "bubo-bubo",
+    "categorie": "plume",
+    "variante": "aile",
+    "vue": "detail",
+    "sourceKind": "scientific_photo",
+    "fichier": "bubo-bubo--plume--aile--detail.jpg",
+    "creditId": "bubo-bubo--plume--aile--detail",
+    "statut": "approved"
+  },
+  {
+    "id": "haematopus-ostralegus--plume--aile--detail",
+    "taxonId": "haematopus-ostralegus",
+    "categorie": "plume",
+    "variante": "aile",
+    "vue": "detail",
+    "sourceKind": "scientific_photo",
+    "fichier": "haematopus-ostralegus--plume--aile--detail.jpg",
+    "creditId": "haematopus-ostralegus--plume--aile--detail",
+    "statut": "approved"
   }
 ]

@@ -9,7 +9,7 @@ Statut : prototype P1 jouable. Voir [README.md](README.md) pour lancer l'app et
 - [x] Choisir une zone pilote, quelques espèces réellement attestées dans les trois catégories, types de trouvailles cohérents, illustrations autorisées et fiches sourcées. (11 espèces, Forêt d'Orient + Montagne de Reims ; illustrations encore à faire)
 - [x] Définir modèle, provenance, statut non estimé et distinction fréquence/détection/poids ludique.
 - [x] Créer import reproductible et validateurs ; séparer fixtures fictives des données réelles. (import encore manuel, pas de scraper automatisé)
-- [x] Mettre en place la tranche P0 de `ASSET_PIPELINE.md` : import manuel, Commons, extraction et crédits, validation et manifeste. (3 illustrations réelles importées et affichées en jeu ; extraction/détourage automatiques et BHL restent en P1)
+- [x] Mettre en place la tranche P0 de `ASSET_PIPELINE.md` : import manuel, Commons, extraction et crédits, validation et manifeste. (30 illustrations réelles importées et affichées en jeu au 2026-12-01, toutes via Wikimedia Commons ; extraction/détourage automatiques et BHL restent en P1)
 
 ## P1 — Prototype vertical jouable
 - [x] Définir palette et maquettes carte, scène, inventaire et rangement. (palette CSS simple, pas de DA finale)
