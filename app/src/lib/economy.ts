@@ -38,6 +38,10 @@ export function jumellesUpgradeCost(level: number): number {
   return Math.round(70 * 1.7 ** level);
 }
 
+export function jumellesWeightMultiplier(level: number): number {
+  return 1 + level * JUMELLES_BOOST_PER_LEVEL;
+}
+
 export function assistantCost(ownedAssistants: number): number {
   return Math.round(140 * 1.9 ** ownedAssistants);
 }
@@ -193,7 +197,7 @@ export interface Weighted {
 // elles ne modifient ni la présence ni la fréquence scientifique des espèces.
 export function applyDetectionBoosts(weights: Weighted[], jumellesLevel: number): Weighted[] {
   if (jumellesLevel <= 0) return weights;
-  const multiplier = 1 + jumellesLevel * JUMELLES_BOOST_PER_LEVEL;
+  const multiplier = jumellesWeightMultiplier(jumellesLevel);
   return weights.map((w) =>
     w.categorie === 'plume' ? { ...w, poidsLudique: w.poidsLudique * multiplier } : w
   );

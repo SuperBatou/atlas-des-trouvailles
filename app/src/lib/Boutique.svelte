@@ -3,6 +3,7 @@
   import {
     sacocheUpgradeCost,
     jumellesUpgradeCost,
+    jumellesWeightMultiplier,
     loupeUpgradeCost,
     LOUPE_MAX_LEVEL,
     loupeSpotBonus,
@@ -11,6 +12,7 @@
     guideUpgradeCost,
     expeditionDurationMs,
     EXPEDITION_DURATION_MS,
+    expeditionClickReductionMs,
     autoExpeditionUpgradeCost,
     autoExpeditionIntervalMs,
     autoOpenUpgradeCost,
@@ -30,9 +32,10 @@
   const loupeDecoyReductionNow = $derived(loupeDecoyReduction(game.upgrades.loupeLevel));
   const nextAssistantCost = $derived(assistantCost(game.upgrades.assistants));
   const nextGuideCost = $derived(guideUpgradeCost(game.upgrades.guideLevel));
-  const jumellesBoostPct = $derived(game.upgrades.jumellesLevel * 50);
   const currentDurationS = $derived(Math.round(expeditionDurationMs(game.upgrades.guideLevel) / 1000));
   const baseDurationS = Math.round(EXPEDITION_DURATION_MS / 1000);
+  const clickBoostS = $derived(Math.round(expeditionClickReductionMs(game.upgrades.guideLevel) / 1000));
+  const jumellesMultiplier = $derived(jumellesWeightMultiplier(game.upgrades.jumellesLevel).toFixed(1));
 
   const nextAutoExpeditionCost = $derived(autoExpeditionUpgradeCost(game.upgrades.autoExpeditionLevel));
   const autoExpeditionIntervalS = $derived(
@@ -73,7 +76,8 @@
     <span class="item-icon"><Icon name="clock" size={24} /></span>
     <h3>Guide de terrain</h3>
     <p class="muted">
-      Niveau {game.upgrades.guideLevel} · expéditions de {currentDurationS}s (base {baseDurationS}s).
+      Niveau {game.upgrades.guideLevel} · expéditions de {currentDurationS}s (base {baseDurationS}s)
+      · chaque clic sur une expédition en cours avance sa jauge de {clickBoostS}s.
     </p>
     <button disabled={game.money < nextGuideCost} onclick={() => game.buyGuideUpgrade()}>
       <Icon name="coin" size={16} /> Améliorer — {nextGuideCost}
@@ -115,8 +119,10 @@
     <span class="item-icon"><Icon name="binoculars" size={24} /></span>
     <h3>Jumelles</h3>
     <p class="muted">
-      Niveau {game.upgrades.jumellesLevel} · +{jumellesBoostPct}% de détection pour les plumes.
-      N'affecte ni la présence ni la fréquence scientifique des espèces.
+      Niveau {game.upgrades.jumellesLevel} · à l'ouverture d'une sacoche d'expédition, multiplie par
+      ×{jumellesMultiplier} les chances de tirer une plume (oiseau) plutôt qu'une feuille ou un insecte.
+      Sans effet en fouille à la main. N'affecte ni la présence ni la fréquence scientifique réelle des
+      espèces, seulement l'équilibrage du tirage.
     </p>
     <button disabled={game.money < nextJumellesCost} onclick={() => game.buyJumelles()}>
       <Icon name="coin" size={16} /> Améliorer — {nextJumellesCost}
