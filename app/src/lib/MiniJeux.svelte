@@ -1,6 +1,10 @@
 <script lang="ts">
   import MemoireIndices from './MemoireIndices.svelte';
   import ChasseEclair from './ChasseEclair.svelte';
+  import ExpeditionRisque from './ExpeditionRisque.svelte';
+  import Reperage from './Reperage.svelte';
+  import RythmeTerrain from './RythmeTerrain.svelte';
+  import ExpeditionTactique from './ExpeditionTactique.svelte';
   import Icon from './Icon.svelte';
 </script>
 
@@ -15,6 +19,10 @@
 <div class="minigames-grid">
   <MemoireIndices />
   <ChasseEclair />
+  <ExpeditionRisque />
+  <Reperage />
+  <RythmeTerrain />
+  <ExpeditionTactique />
 </div>
 
 <style>
