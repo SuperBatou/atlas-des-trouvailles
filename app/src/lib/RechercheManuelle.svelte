@@ -117,7 +117,12 @@
     font-family: var(--police-accent);
     font-size: 1.2rem;
     color: var(--vert-foret);
-    min-height: 1.4em;
+    height: 2.8em;
+    line-height: 1.4em;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
   }
   .message.is-decoy {
     color: var(--texte-doux);
