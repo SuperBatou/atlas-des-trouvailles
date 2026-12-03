@@ -320,5 +320,173 @@
     "url": "https://www.consultations-publiques.developpement-durable.gouv.fr/IMG/doc/FR5300005_Annexe.doc",
     "licence": "Document public de l'État, citation de la source requise.",
     "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "gbif-occ-fraxinus-excelsior-mdr",
+    "nom": "GBIF — recherche d'occurrences, Fraxinus excelsior, rayon 15 km autour de Pourcy",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Fraxinus%20excelsior&geoDistance=49.072,3.97,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre du massif, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "gbif-occ-carpinus-betulus-mdr",
+    "nom": "GBIF — recherche d'occurrences, Carpinus betulus, rayon 15 km autour de Pourcy",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Carpinus%20betulus&geoDistance=49.072,3.97,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre du massif, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "gbif-occ-quercus-robur-mdr",
+    "nom": "GBIF — recherche d'occurrences, Quercus robur, rayon 15 km autour de Pourcy",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Quercus%20robur&geoDistance=49.072,3.97,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre du massif, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "gbif-occ-betula-pendula-mdr",
+    "nom": "GBIF — recherche d'occurrences, Betula pendula, rayon 15 km autour de Pourcy",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Betula%20pendula&geoDistance=49.072,3.97,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre du massif, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "gbif-occ-sitta-europaea-mdr",
+    "nom": "GBIF — recherche d'occurrences, Sitta europaea, rayon 15 km autour de Pourcy",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Sitta%20europaea&geoDistance=49.072,3.97,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre du massif, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "gbif-occ-garrulus-glandarius-mdr",
+    "nom": "GBIF — recherche d'occurrences, Garrulus glandarius, rayon 15 km autour de Pourcy",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Garrulus%20glandarius&geoDistance=49.072,3.97,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre du massif, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "gbif-occ-vanessa-atalanta-mdr",
+    "nom": "GBIF — recherche d'occurrences, Vanessa atalanta, rayon 15 km autour de Pourcy",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Vanessa%20atalanta&geoDistance=49.072,3.97,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre du massif, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "gbif-occ-fagus-sylvatica-vdn",
+    "nom": "GBIF — recherche d'occurrences, Fagus sylvatica, rayon 15 km autour de La Petite-Pierre",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Fagus%20sylvatica&geoDistance=48.8606,7.32,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre du massif, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "gbif-occ-picea-abies-vdn",
+    "nom": "GBIF — recherche d'occurrences, Picea abies, rayon 15 km autour de La Petite-Pierre",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Picea%20abies&geoDistance=48.8606,7.32,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre du massif, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "gbif-occ-milvus-milvus-vdn",
+    "nom": "GBIF — recherche d'occurrences, Milvus milvus, rayon 15 km autour de La Petite-Pierre",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Milvus%20milvus&geoDistance=48.8606,7.32,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre du massif, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "gbif-occ-carpinus-betulus-fo",
+    "nom": "GBIF — recherche d'occurrences, Carpinus betulus, rayon 15 km autour de Mesnil-Saint-Père",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Carpinus%20betulus&geoDistance=48.2739,4.3703,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre du massif, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "gbif-occ-ardea-cinerea-fo",
+    "nom": "GBIF — recherche d'occurrences, Ardea cinerea, rayon 15 km autour de Mesnil-Saint-Père",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Ardea%20cinerea&geoDistance=48.2739,4.3703,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre du massif, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "src-somme-onf-crecy-en-ponthieu",
+    "nom": "Fiche de synthèse ONF — forêt domaniale de Crécy-en-Ponthieu (aménagement 2009-2028)",
+    "url": "https://onf.fr/++amgt++A000185C/++zfiles++64e78ffd",
+    "licence": "Office national des forêts : document de gestion public, citation de la source requise. Appartenance de Crécy-en-Ponthieu au Parc naturel régional Baie de Somme - Picardie maritime vérifiée le 2026-12-03 dans le texte consolidé du décret n° 2020-913 du 28/07/2020 (article 1er, modifié par le décret n° 2024-415 du 03/05/2024), via le mirroir AIDA/INERIS (https://aida.ineris.fr/reglementation/decret-ndeg-2020-913-280720-portant-classement-parc-naturel-regional-baie-somme) : la commune « Crecy-en-Ponthieu » figure nommément dans la liste de l'article 1er.",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "src-landes-reporterre-retour-oiseaux",
+    "nom": "Reporterre — « Après les incendies en Gironde, le retour inespéré d'un oiseau disparu »",
+    "url": "https://reporterre.net/Apres-les-incendies-en-Gironde-le-retour-inespere-d-un-oiseau-disparu",
+    "licence": "Article de presse public, citation de la source requise.",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "gbif-occ-quercus-robur-briere",
+    "nom": "GBIF — recherche d'occurrences, Quercus robur, rayon 15 km autour de La Grande Brière",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Quercus%20robur&geoDistance=47.371944,-2.214167,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre de la zone, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "gbif-occ-alnus-glutinosa-briere",
+    "nom": "GBIF — recherche d'occurrences, Alnus glutinosa, rayon 15 km autour de La Grande Brière",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Alnus%20glutinosa&geoDistance=47.371944,-2.214167,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre de la zone, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "gbif-occ-ciconia-ciconia-landes",
+    "nom": "GBIF — recherche d'occurrences, Ciconia ciconia, rayon 15 km autour de le massif des Landes de Gascogne",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Ciconia%20ciconia&geoDistance=44.489722,-0.790556,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre de la zone, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "gbif-occ-quercus-robur-landes",
+    "nom": "GBIF — recherche d'occurrences, Quercus robur, rayon 15 km autour de le massif des Landes de Gascogne",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Quercus%20robur&geoDistance=44.489722,-0.790556,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre de la zone, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "gbif-occ-anax-imperator-briere",
+    "nom": "GBIF — recherche d'occurrences, Anax imperator, rayon 15 km autour de La Grande Brière",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Anax%20imperator&geoDistance=47.371944,-2.214167,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre de la zone, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "gbif-occ-libellula-depressa-briere",
+    "nom": "GBIF — recherche d'occurrences, Libellula depressa, rayon 15 km autour de La Grande Brière",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Libellula%20depressa&geoDistance=47.371944,-2.214167,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre de la zone, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "gbif-occ-circus-aeruginosus-briere",
+    "nom": "GBIF — recherche d'occurrences, Circus aeruginosus, rayon 15 km autour de La Grande Brière",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Circus%20aeruginosus&geoDistance=47.371944,-2.214167,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre de la zone, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "gbif-occ-pernis-apivorus-landes",
+    "nom": "GBIF — recherche d'occurrences, Pernis apivorus, rayon 15 km autour de le massif des Landes de Gascogne",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Pernis%20apivorus&geoDistance=44.489722,-0.790556,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre de la zone, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "gbif-occ-anax-imperator-landes",
+    "nom": "GBIF — recherche d'occurrences, Anax imperator, rayon 15 km autour de le massif des Landes de Gascogne",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Anax%20imperator&geoDistance=44.489722,-0.790556,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre de la zone, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "gbif-occ-strix-aluco-broceliande",
+    "nom": "GBIF — recherche d'occurrences, Strix aluco, rayon 15 km autour de la forêt de Paimpont",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Strix%20aluco&geoDistance=48.019,-2.169,15km&facet=year&facetLimit=300",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre de la zone, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
+    "dateConsultation": "2026-12-03"
   }
 ]

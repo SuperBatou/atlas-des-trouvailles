@@ -39,6 +39,7 @@ Critères : boucle entière jouable ; aucune espèce non attestée dans les donn
 
 ## P3 — Extension
 - [x] Étendre progressivement aux 6–10 zones candidates et nouveaux microhabitats. (6 zones ajoutées 2026-11-30 à partir de data/RECHERCHE_ZONES_ESPECES.md : Camargue, Baie de Somme, Brière, Volcans d'Auvergne, Landes de Gascogne, Brocéliande — les 9 zones candidates de GAME_DESIGN.md §3 ont désormais des espèces réelles ; voir data/AUDIT_SOURCES.md pour les exclusions et les poids non calibrés)
+- [x] Porter les 9 zones à 10+ espèces chacune et corriger le déficit d'arbres communs (retour utilisateur 2026-12-03 : trop peu d'espèces dans 3 zones du Grand Est, et plusieurs zones sans arbre de rareté "commun" — la Brière n'en avait même aucun). 16 nouvelles espèces réellement sourcées (GBIF géofiltré + 1 fiche ONF, méthode déjà utilisée pour la zone pilote), voir data/AUDIT_SOURCES.md « Import 2026-12-03 ».
 - [ ] Nouvelles familles, cabinet et observations photographiques.
 - [ ] Collections thématiques, événements saisonniers documentés, muséum personnel.
 - [x] Évaluer hébergement et synchronisation seulement si nécessaire. (comptes + sauvegarde

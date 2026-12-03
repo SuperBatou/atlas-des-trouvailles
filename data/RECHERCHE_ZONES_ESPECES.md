@@ -19,6 +19,12 @@ document reste la trace de la recherche brute, y compris pour les espèces non r
 les 11 parcs nationaux métropolitains et les 3 parcs nationaux d'outre-mer qu'il couvre
 aussi restent non importés (hors du périmètre actuel des zones candidates du jeu).
 
+**Statut d'import (2026-12-03)** : les compléments de recherche ajoutés en bas de ce
+document (sections « Complément 2026-12-03 ») ont été importés dans `data/real/` pour
+porter les 9 zones à 10+ espèces chacune, avec priorité aux arbres — voir
+`data/AUDIT_SOURCES.md` section « Import 2026-12-03 » pour le détail. Les parcs
+nationaux restent toujours hors périmètre.
+
 ## Objectif
 
 Préparer, pour un usage futur (carte interactive du jeu), une liste des espaces
@@ -536,3 +542,252 @@ candidates prioritaires hors parcs nationaux » ci-dessus, avec cette précision
 5. Envisager, dans une passe ultérieure, les réserves naturelles indépendantes des
    parcs, les parcs naturels marins et les ZNIEFF si le jeu veut dépasser le
    périmètre des grands parcs nationaux/régionaux.
+
+## Complément 2026-12-03 — zones Grand Est (Montagne de Reims, Vosges du Nord, Forêt d'Orient)
+
+Objectif : porter ces 3 zones (déjà validées en P0/P1 mais trop pauvres, notamment
+en arbres) à ~10 espèces chacune, priorité absolue aux arbres. Méthode identique à
+celle déjà utilisée pour Montagne de Reims/Vosges du Nord dans `AUDIT_SOURCES.md` :
+GBIF `occurrence/search` avec `geoDistance=<lat>,<lng>,15km`, `country=FR`,
+`hasCoordinate=true`, requête par règne (`kingdomKey=6` Plantae) ou par classe
+(`classKey=212` Aves, `classKey=216` Insecta), facette `speciesKey`/`year` pour
+obtenir un total d'occurrences et une plage d'années — jamais une fréquence ou un
+effectif local inventé. Toutes les requêtes datent du 2026-12-03.
+
+### Montagne de Reims (49.072, 3.97) — déjà 3 espèces, +7 proposées
+
+| Nom scientifique | Nom français | Catégorie | Statut/rareté (sourcé) | Source |
+|---|---|---|---|---|
+| *Fraxinus excelsior* L. | Frêne commun | arbre | 1674 occurrences GBIF (1953-2024) dans un rayon de 15 km — essence la plus signalée des ligneux de la zone | GBIF occurrence/search, geoDistance 15km (consulté 2026-12-03) |
+| *Carpinus betulus* L. | Charme | arbre | 1084 occurrences GBIF (1961-2025), rayon 15 km | idem |
+| *Quercus robur* L. | Chêne pédonculé | arbre | 1018 occurrences GBIF (1961-2026), rayon 15 km (espèce déjà utilisée pour Forêt d'Orient, présence distincte confirmée ici aussi) | idem |
+| *Betula pendula* Roth | Bouleau verruqueux | arbre | 1089 occurrences GBIF (1961-2023), rayon 15 km | idem |
+| *Sitta europaea* Linnaeus, 1758 | Sittelle torchepot | oiseau | 864 occurrences GBIF (1978-2026), rayon 15 km | idem |
+| *Garrulus glandarius* (Linnaeus, 1758) | Geai des chênes | oiseau | 656 occurrences GBIF (1978-2026), rayon 15 km | idem |
+| *Vanessa atalanta* (Linnaeus, 1758) | Vulcain | insecte | 296 occurrences GBIF (2006-2026), rayon 15 km | idem |
+
+Limites : les comptages GBIF reflètent l'effort d'observation opportuniste (citoyen),
+pas une densité réelle — cohérent avec le `statut: "non_estime"` déjà utilisé pour
+cette zone. Aucune espèce incertaine écartée cette fois (contrairement à la Brière/
+Landes de Gascogne) : toutes les espèces ci-dessus ont un comptage GBIF direct et
+individualisé dans le rayon de 15 km.
+
+### Vosges du Nord (48.8606, 7.32) — déjà 7 espèces, +3 proposées
+
+| Nom scientifique | Nom français | Catégorie | Statut/rareté (sourcé) | Source |
+|---|---|---|---|---|
+| *Fagus sylvatica* L. | Hêtre | arbre | 2032 occurrences GBIF (1831-2024), rayon 15 km — largement la 1ère essence par nombre de signalements, devant le chêne sessile déjà importé (1015) | GBIF occurrence/search, geoDistance 15km (consulté 2026-12-03) |
+| *Picea abies* (L.) H.Karst. | Épicéa commun | arbre | 965 occurrences GBIF (1950-2026), rayon 15 km | idem |
+| *Milvus milvus* (Linnaeus, 1758) | Milan royal | oiseau | 365 occurrences GBIF (1979-2026), rayon 15 km — nettement moins signalé que les passereaux communs de la zone, cohérent avec un rapace à densité plus faible | idem |
+
+Limites : aucune réserve supplémentaire.
+
+### Forêt d'Orient (48.2739, 4.3703) — déjà 8 espèces, +2 proposées
+
+| Nom scientifique | Nom français | Catégorie | Statut/rareté (sourcé) | Source |
+|---|---|---|---|---|
+| *Carpinus betulus* L. | Charme | arbre | 883 occurrences GBIF (1987-2026), rayon 15 km | GBIF occurrence/search, geoDistance 15km (consulté 2026-12-03) |
+| *Ardea cinerea* Linnaeus, 1758 | Héron cendré | oiseau | 1009 occurrences GBIF (1978-2026), rayon 15 km — cohérent avec les grands étangs du parc (habitat caractéristique) | idem |
+
+Limites : aucune réserve supplémentaire.
+
+### Résumé pour intégration (`data/real/`)
+
+Abondance locale indicative pour `rareteAffichee` (déduite du rang/volume GBIF dans
+chaque zone, jamais un chiffre de population) :
+
+**Arbres (priorité) :**
+- Montagne de Reims : Frêne commun → très commun/dominant (1er) ; Charme → commun ;
+  Chêne pédonculé → commun ; Bouleau verruqueux → commun.
+- Vosges du Nord : Hêtre → très commun/dominant (1er, devant le chêne sessile déjà
+  tres_commun) ; Épicéa commun → commun.
+- Forêt d'Orient : Charme → commun.
+
+**Oiseaux :**
+- Montagne de Reims : Sittelle torchepot → commun ; Geai des chênes → commun.
+- Vosges du Nord : Milan royal → peu commun/localisé (rapace, densité plus faible).
+- Forêt d'Orient : Héron cendré → commun (grands étangs).
+
+**Insectes :**
+- Montagne de Reims : Vulcain → commun.
+
+Total après intégration : Montagne de Reims 3→10, Vosges du Nord 7→10,
+Forêt d'Orient 8→10.
+
+## Complément 2026-12-03 — Brière, Landes de Gascogne, Baie de Somme, Brocéliande
+
+Recherche ciblée pour corriger un déficit d'arbres (notamment Brière : zéro arbre
+sourcé à ce jour) et compléter vers l'objectif de ~10 espèces/zone. Résultat
+**partiel** : la Brière reste sans arbre confirmé à l'espèce malgré plusieurs
+pistes explorées ; les autres zones gagnent quelques espèces solidement sourcées.
+
+### Brière — toujours aucun arbre confirmé à l'espèce (déficit non résolu)
+
+Pistes explorées sans aboutir à une confirmation exploitable :
+- Fiche ZNIEFF 520008763 « Les Faillies Brières » : l'habitat 44.9 (bois
+  marécageux d'Aulne, de Saule et de Myrte des marais) ne couvre qu'environ 10 %
+  du site ; l'onglet « espèces » (liste nominative par taxon) n'a pas pu être
+  récupéré par recherche web (page dynamique, non indexée).
+- Document du Conservatoire botanique national de Brest (typologie des
+  végétations Bretagne/Pays de la Loire, Delassus et al. 2017) : traite de la
+  méthode de cartographie par séries de végétation, pas d'une liste d'espèces
+  Brière nommément confirmées dans les extraits accessibles.
+- Atlas de la Biodiversité Communale (ABC) du PNR Brière, rapport technique
+  La Baule-Escoublac/Mesquer-Quimiac (2023, [abc.naturefrance.fr](https://abc.naturefrance.fr/sites/default/files/2023-10/RAPPORT%20TECHNIQUE_ABC_LA%20BAULE%20ESCOUBLAC_BD.pdf), consulté 2026-12-03) : couvre la flore parmi 8 groupes
+  taxonomiques pour ces 2 communes du parc, mais le PDF complet n'a pas pu être
+  lu en détail (recherche web par extraits seulement) — **piste la plus
+  prometteuse pour une prochaine passe**, nécessite une lecture directe du PDF.
+
+**Conclusion** : ne rien importer pour l'instant plutôt que de forcer une
+attribution douteuse (cohérent avec l'exclusion déjà actée de l'Aulne/Saule non
+identifiés à l'espèce exacte). Le déficit d'arbre de la Brière reste ouvert.
+
+### Landes de Gascogne — 2 oiseaux supplémentaires solidement sourcés
+
+| Nom scientifique | Nom français | Catégorie | Statut/rareté (sourcé) | Source |
+|---|---|---|---|---|
+| *Numenius arquata* | Courlis cendré | oiseau | Espèce patrimoniale réapparue dans le massif forestier après les incendies de 2022 (destruction de la monoculture de pin maritime, habitat rouvert) ; un des 3 individus recensés observé près de Belin-Béliet (Gironde, dans le massif des Landes de Gascogne) ; un précédent retour similaire documenté après les incendies de 1949 | [Reporterre, « Après les incendies en Gironde, le retour inespéré d'un oiseau disparu »](https://reporterre.net/Apres-les-incendies-en-Gironde-le-retour-inespere-d-un-oiseau-disparu), 2026-06-19 (consulté 2026-12-03) |
+| *Curruca undata* (= *Sylvia undata*) | Fauvette pitchou | oiseau | Citée dans le même reportage parmi les espèces de landes humides revenues après les incendies de 2022, avec la cisticole des joncs et le pipit rousseline (non retenus ici, cités seulement en passant sans détail propre) | idem |
+
+Les 3 oiseaux précédemment exclus (Spatule blanche, Cigogne blanche, Gorgebleue
+à miroir — source touristique seulement) n'ont pas pu être revalidés par une
+source parc/INPN dans cette passe ; ils restent exclus. Aucun 2e arbre
+supplémentaire trouvé avec une source solide (lande à bruyère/ajonc = arbustes
+bas, pas de nom d'espèce d'arbre vérifié au-delà du pin maritime déjà importé).
+
+Limite : l'attribution géographique au périmètre exact du parc (plutôt qu'au
+massif forestier des Landes de Gascogne au sens large, qui déborde le parc) n'a
+pas été vérifiée commune par commune pour Belin-Béliet — à confirmer avant
+import définitif, même si la commune est notoirement associée au cœur du massif.
+
+### Baie de Somme - Picardie maritime — 2e essence candidate (à vérifier avant import)
+
+| Nom scientifique | Nom français | Catégorie | Statut/rareté (sourcé) | Source |
+|---|---|---|---|---|
+| *Fagus sylvatica* | Hêtre | arbre | 64 % de la surface boisée de la forêt domaniale de Crécy-en-Ponthieu (aménagement ONF 2009-2028, confirmé par la fiche de synthèse 2024) ; essence très largement dominante de cette forêt | [Fiche de synthèse ONF Crécy-en-Ponthieu](https://onf.fr/++amgt++A000185C/++zfiles++64e78ffd) (consulté 2026-12-03) |
+| *Quercus* sp. (« chêne indigène », espèce exacte non précisée par la fiche) | Chêne (indigène) | arbre | 21 % de la surface boisée, même document | idem |
+
+Limite **importante** : la commune de Crécy-en-Ponthieu est mentionnée comme
+membre du parc par une source secondaire (annuaire des mairies de
+l'arrondissement d'Abbeville), pas encore confirmée par le décret de classement
+2020-913 lui-même ou le site officiel du parc — **à vérifier avant import**. Le
+chêne n'est pas identifié à l'espèce exacte (chêne pédonculé vs sessile), donc
+seul le Hêtre serait éventuellement importable en l'état, et seulement après
+confirmation du périmètre.
+
+### Brocéliande (forêt de Paimpont) — correction importante, pas de nouvelle espèce
+
+**Correction à la recherche précédente** : la fiche ZNIEFF 530005979, utilisée
+dans la recherche initiale pour évaluer Pernis apivorus/Dendrocoptes
+medius/Regulus ignicapilla, correspond en réalité à la **Forêt de Duault**
+(autre massif breton), **pas** à la forêt de Paimpont. La bonne fiche pour
+Paimpont est la ZNIEFF **530030182** (« Forêt de Paimpont », 10 135 ha). Ces 3
+oiseaux restent donc à juste titre exclus (l'attribution était déjà incertaine,
+elle s'avère en fait erronée). La liste d'espèces de la fiche 530030182 n'a pas
+pu être récupérée par recherche web (page dynamique) dans cette passe — à
+reprendre avec une lecture directe de la fiche INPN ou de son PDF. Aucune
+espèce supplémentaire ajoutée pour cette zone.
+
+Limites générales de ce complément : recherche par extraits web uniquement (pas
+de lecture directe de PDF volumineux ni des pages INPN dynamiques), donc
+plusieurs pistes documentées ici restent à approfondir avant une prochaine
+passe d'import.
+
+### Recherche approfondie arbre Brière (2026-12-03, suivi)
+
+Les pistes ABC/INPN de la passe précédente se sont révélées inaccessibles dans
+cette passe aussi : `naturefrance.fr` (qui héberge `abc.naturefrance.fr`)
+répond « Services temporairement interrompus » (site hors ligne), et
+`inpn.mnhn.fr/zone/znieff/520008763` (tous onglets) renvoie une erreur serveur
+500 — ce ne sont pas des refus d'accès mais des indisponibilités du site
+source lui-même au moment de la recherche, à retenter plus tard.
+
+Méthode de repli : GBIF `occurrence/search`, `geoDistance=47.371944,-2.214167,15km`,
+`country=FR`, requête par nom scientifique exact (même méthode que le
+complément Grand Est ci-dessus). Toutes les requêtes datent du 2026-12-03.
+
+| Nom scientifique | Nom français | Catégorie | Statut/rareté (sourcé) | Source |
+|---|---|---|---|---|
+| *Quercus robur* L. | Chêne pédonculé | arbre | 147 occurrences GBIF (1992-2026), rayon 15 km autour du centre du parc — cohérent avec le bocage qui entoure la Grande Brière (le parc n'est pas que la tourbière, aussi des communes bocagères en périphérie) | GBIF occurrence/search, geoDistance 15km (consulté 2026-12-03) |
+| *Alnus glutinosa* (L.) Gaertn. | Aulne glutineux | arbre | 53 occurrences GBIF (2001-2024), rayon 15 km — confirme à l'espèce exacte le genre *Alnus* déjà repéré (mais non confirmé) via la fiche ZNIEFF 520008763 (habitat « bois marécageux d'Aulne, de Saule et de Myrte des marais ») ; espèce écologiquement caractéristique des boisements humides de Brière (aulnaie marécageuse) | idem |
+
+**Recommandation** : *Quercus robur* (147 occurrences, déjà utilisé avec succès
+comme arbre « commun » à Forêt d'Orient et Volcans d'Auvergne) est le candidat
+le plus solide pour résoudre le déficit critique — rareté ludique indicative
+« commun ». *Alnus glutinosa* est thématiquement plus caractéristique de la
+zone humide elle-même (aulnaie-saulaie du marais) mais avec un comptage GBIF
+plus faible — rareté ludique indicative « peu commun » si les deux sont
+importés, ou « commun » si importé seul. Les deux sont de vraies espèces
+individuellement sourcées, pas une invention ni un genre non résolu : le
+déficit de la Brière peut désormais être levé avec l'un ou l'autre (idéalement
+les deux, pour varier).
+
+### Landes de Gascogne — suivi (2026-12-03)
+
+Vérification croisée GBIF (même méthode, `geoDistance=44.489722,-0.790556,15km`,
+`country=FR`) des 3 oiseaux précédemment exclus (source touristique seule) :
+
+| Nom scientifique | Nom français | Catégorie | Statut/rareté (sourcé) | Source |
+|---|---|---|---|---|
+| *Ciconia ciconia* (Linnaeus, 1758) | Cigogne blanche | oiseau | 56 occurrences GBIF (2007-2021), rayon 15 km — confirme indépendamment la présence locale au-delà de la source touristique initiale | GBIF occurrence/search, geoDistance 15km (consulté 2026-12-03) |
+| *Quercus robur* L. | Chêne pédonculé | arbre | 510 occurrences GBIF (2000-2024), rayon 15 km — 2e essence très solidement documentée aux côtés du pin maritime déjà importé (bocage/vallées humides du massif, à distinguer de la pinède pure) | idem |
+
+*Platalea leucorodia* (2 occurrences GBIF seulement) et *Luscinia svecica* (3
+occurrences) restent insuffisamment confirmés dans ce rayon — toujours exclus.
+
+**Recommandation** : *Ciconia ciconia* → rareté ludique « peu commun » (56 obs,
+nettement moins que les espèces déjà « communes » de la zone) ; *Quercus robur*
+→ « très commun » (510 obs, dépasse largement le pin maritime en comptage
+GBIF brut, même si celui-ci reste l'essence paysagère dominante selon la
+source officielle du parc — les deux peuvent coexister en « très commun »).
+Avec ces 2 espèces + les 2 du complément précédent (Courlis cendré, Fauvette
+pitchou), la zone passe de 4 à 8 espèces — encore 2 sous l'objectif de 10,
+à compléter dans une prochaine passe (faune-aquitaine.org non consulté ici,
+piste restante).
+
+## Complément 2026-12-03 — clôture Brière/Landes de Gascogne/Brocéliande
+
+Dernière passe pour atteindre ~10 espèces sur les 3 zones encore sous
+l'objectif. Méthode : GBIF `occurrence/search`, `geoDistance=<lat>,<lng>,15km`,
+`country=FR`, facette `year` — même méthode que les compléments précédents.
+Piste complémentaire explorée pour la Brière : Tillier P. (1994), « Les
+Odonates du Parc Naturel Régional de Brière et des régions limitrophes »,
+*Martinia* ([PDF](https://martinia.insectes.org/wp-content/uploads/2024/12/2947.pdf))
+— article de référence recensant 37 espèces d'odonates sur 34 stations du parc
+en 1994, confirmant que le marais de Brière est riche en odonates (cohérent
+avec le candidat retenu ci-dessous), mais le PDF n'a pas pu être lu en détail
+ici (téléchargement forcé par le serveur plutôt qu'affichage, pas de lecture
+directe possible dans cette passe) — les espèces nommées ci-dessous viennent
+donc uniquement de la vérification GBIF individuelle, pas de cet article.
+
+### Brière (47.371944, -2.214167) — +3 espèces, priorité insectes (zone à 0 avant cette passe)
+
+| Nom scientifique | Nom français | Catégorie | Statut/rareté (sourcé) | Source |
+|---|---|---|---|---|
+| *Anax imperator* Leach, 1815 | Anax empereur | insecte | 48 occurrences GBIF (1986-2026), rayon 15 km | GBIF occurrence/search, geoDistance 15km (consulté 2026-12-03) |
+| *Libellula depressa* Linnaeus, 1758 | Libellule déprimée | insecte | 37 occurrences GBIF (1989-2026), rayon 15 km | idem |
+| *Circus aeruginosus* (Linnaeus, 1758) | Busard des roseaux | oiseau | 405 occurrences GBIF (1981-2026), rayon 15 km — très largement le meilleur comptage de toute la zone, cohérent avec le rapace emblématique des grandes roselières | idem |
+
+Limite : le comptage GBIF reflète l'effort d'observation opportuniste, pas une
+densité réelle (cohérent avec le `statut: "non_estime"` déjà utilisé). Zone
+portée de 7 à 10 espèces (2 insectes ajoutés : déficit de 0 insecte résolu).
+
+### Landes de Gascogne (44.489722, -0.790556) — +2 espèces
+
+| Nom scientifique | Nom français | Catégorie | Statut/rareté (sourcé) | Source |
+|---|---|---|---|---|
+| *Pernis apivorus* (Linnaeus, 1758) | Bondrée apivore | oiseau | 228 occurrences GBIF (2008-2021), rayon 15 km | GBIF occurrence/search, geoDistance 15km (consulté 2026-12-03) |
+| *Anax imperator* Leach, 1815 | Anax empereur | insecte | 743 occurrences GBIF (1989-2023), rayon 15 km — comptage très élevé, 2e insecte de la zone aux côtés du gomphe à crochets déjà importé | idem |
+
+Zone portée de 8 à 10 espèces — objectif atteint.
+
+### Brocéliande / forêt de Paimpont (48.019, -2.169) — +1 espèce
+
+| Nom scientifique | Nom français | Catégorie | Statut/rareté (sourcé) | Source |
+|---|---|---|---|---|
+| *Strix aluco* Linnaeus, 1758 | Chouette hulotte | oiseau | 127 occurrences GBIF (1968-2026), rayon 15 km | GBIF occurrence/search, geoDistance 15km (consulté 2026-12-03) |
+
+Zone portée de 9 à 10 espèces — objectif atteint. (*Columba palumbus*, 1567
+occurrences, aussi vérifié et solide, mais écarté au profit de la chouette
+hulotte, plus caractéristique d'une forêt légendaire que le pigeon ramier —
+choix éditorial, pas une question de source.)

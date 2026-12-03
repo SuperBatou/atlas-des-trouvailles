@@ -229,3 +229,83 @@ l'équilibrage cassait) :
 - Aucune illustration pour les 42 nouvelles espèces (la fabrique d'assets n'a traité que
   quelques espèces du lot initial) : elles s'affichent sans image, comme la majorité des
   espèces déjà en jeu avant l'illustration P2 de `ASSET_PIPELINE.md`.
+
+## Import 2026-12-03 — portée des 9 zones à ~10 espèces, correction du déficit d'arbres
+
+Retour utilisateur : trop peu d'espèces dans plusieurs zones (3 zones du Grand Est
+très pauvres : 3/7/8) et trop peu d'arbres au point que certaines zones (Brière) n'en
+avaient aucun, et que les raretés ludiques y étaient uniformément « rare »/« très rare »
+faute d'alternative. Objectif fixé par l'utilisateur : au moins 10 espèces par zone,
+avec un arbre de rareté affichée « commun » ou « très commun » disponible dans chacune.
+
+**Méthode** : recherches en arrière-plan (sous-agents), priorité systématique aux
+arbres. Deux approches selon les zones :
+- Grand Est (Forêt d'Orient, Montagne de Reims, Vosges du Nord) : GBIF
+  `occurrence/search?geoDistance=<centre zone>,15km&country=FR`, même méthode que
+  l'import P0/P1 initial de ces 3 zones — comptage d'occurrences agrégées publiques
+  comme proxy d'abondance locale réelle, jamais une fréquence inventée.
+- Les 6 zones candidates (Camargue → Brocéliande) : GBIF en complément, plus une
+  vérification croisée de 2 points bloquants avant import (voir ci-dessous).
+
+**16 nouvelles espèces importées, plus 4 espèces déjà en jeu réutilisées dans une
+nouvelle zone** (*Quercus robur*, *Fagus sylvatica*, *Numenius arquata*, *Ciconia
+ciconia*) — 59 → 75 `Taxon`, 71 → 96 `OccurrenceEstimate` :
+- Montagne de Reims (3→10) : *Fraxinus excelsior* (frêne commun, très commun/dominant),
+  *Carpinus betulus* (charme), *Quercus robur* (chêne pédonculé), *Betula pendula*
+  (bouleau verruqueux) — 4 arbres ; *Sitta europaea* (sittelle torchepot), *Garrulus
+  glandarius* (geai des chênes) ; *Vanessa atalanta* (vulcain).
+- Vosges du Nord (7→10) : *Fagus sylvatica* (hêtre, très commun/dominant — dépasse le
+  chêne sessile déjà importé), *Picea abies* (épicéa commun) ; *Milvus milvus* (milan
+  royal, peu commun).
+- Forêt d'Orient (8→10) : *Carpinus betulus* (charme) ; *Ardea cinerea* (héron cendré,
+  cohérent avec les grands étangs du parc).
+- Baie de Somme (10→11) : *Fagus sylvatica* (hêtre, 64 % de la forêt domaniale de
+  Crécy-en-Ponthieu selon une fiche de synthèse ONF) — seul arbre de la zone,
+  auparavant représentée uniquement par un arbuste dunaire (argousier, « peu commun »).
+- Brière (5→10, déficit critique résolu) : *Quercus robur* (chêne pédonculé, commun)
+  et *Alnus glutinosa* (aulne glutineux, peu commun — confirme à l'espèce exacte le
+  genre déjà repéré via la fiche ZNIEFF 520008763 mais écarté en 2026-11-30 faute
+  d'espèce précise) — 2 arbres, zone qui n'en avait aucun ; *Anax imperator* (anax
+  empereur) et *Libellula depressa* (libellule déprimée) — 2 insectes, zone qui n'en
+  avait aucun non plus ; *Circus aeruginosus* (busard des roseaux, très commun — 405
+  occurrences GBIF, le meilleur comptage de toute la zone).
+- Landes de Gascogne (4→10) : *Ciconia ciconia* (cigogne blanche, confirmée
+  indépendamment par GBIF après avoir été écartée en 2026-11-30 pour source
+  touristique seule) ; *Numenius arquata* (courlis cendré, rare — retour documenté
+  après les incendies de 2022, 3 individus) ; *Curruca undata* (fauvette pitchou,
+  peu commune, même contexte post-incendie) ; *Pernis apivorus* (bondrée apivore) ;
+  *Quercus robur* (chêne pédonculé, très commun, 2e arbre aux côtés du pin maritime) ;
+  *Anax imperator* (anax empereur, très commun, 2e insecte).
+- Brocéliande (9→10) : *Strix aluco* (chouette hulotte).
+
+**Point bloquant vérifié avant import** : la fiche ONF de Crécy-en-Ponthieu (Baie de
+Somme) ne suffisait pas seule — son appartenance au Parc naturel régional Baie de
+Somme - Picardie maritime n'était affirmée que par une source secondaire (annuaire de
+mairies). Vérifié le 2026-12-03 dans le texte consolidé du décret n° 2020-913 du
+28/07/2020 (article 1er, modifié par le décret n° 2024-415 du 03/05/2024) via le
+miroir AIDA/INERIS : la commune « Crecy-en-Ponthieu » y figure nommément. Sans cette
+vérification, l'espèce aurait été laissée de côté (comme pour les cas similaires
+ci-dessous).
+
+**Espèces toujours exclues** (recherche menée, aucune source solide trouvée) : un
+2e arbre pour la Baie de Somme (*Quercus* sp. à 21 % de la forêt de Crécy, mais
+espèce exacte — pédonculé ou sessile — non précisée par la fiche ONF) ; *Platalea
+leucorodia* et *Luscinia svecica* pour les Landes de Gascogne (toujours sourcées
+seulement par l'office de tourisme régional, confirmation GBIF insuffisante : 2 et 3
+occurrences). La Brière reste la seule zone sans arbre confirmé à l'espèce exacte
+jusqu'au 2026-12-03 : les pistes ABC (`abc.naturefrance.fr`, site hors ligne au
+moment de la recherche) et la fiche ZNIEFF 520008763 complète (erreur serveur) restent
+à reprendre dans une passe ultérieure si une meilleure source est souhaitée.
+
+**Rareté ludique** : `rareteAffichee` déduite du rang/volume d'occurrences GBIF dans
+chaque zone (ou d'un pourcentage de composition forestière sourcé pour Baie de Somme),
+jamais un chiffre de population inventé — même logique que le complément 2026-11-29
+(Forêt d'Orient/Montagne de Reims/Vosges du Nord). Chaque zone a désormais au moins un
+arbre en rareté « commun » ou « très commun », ce qui n'était pas le cas pour
+Montagne de Reims (1 seul arbre avant, déjà très commun en fait — gain en diversité),
+Brière (aucun arbre) et Baie de Somme (1 seul arbre, « peu commun » seulement).
+
+**Effet de bord** : aucun changement de code nécessaire cette fois (`content.ts`,
+`CarteFrance.svelte`, `illustrations.ts` dérivent déjà tout dynamiquement des données ;
+`economy.ts` ne dépend pas du nombre d'espèces par zone). Aucune illustration pour les
+19 nouvelles espèces — s'affichent sans image comme la majorité des espèces déjà en jeu.

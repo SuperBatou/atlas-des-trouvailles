@@ -477,5 +477,133 @@
     "codeTaxref": null,
     "statutProtection": "Espèce désignée pour le site Natura 2000 FR5300005, qui couvre la forêt de Paimpont.",
     "sourceId": "src-broceliande-natura2000-fr5300005"
+  },
+  {
+    "id": "fraxinus-excelsior",
+    "nomScientifique": "Fraxinus excelsior L., 1753",
+    "nomFrancais": "Frêne commun",
+    "classification": "Equisetopsida > Lamiales > Oleaceae > Fraxinus",
+    "codeTaxref": null,
+    "sourceId": "gbif-occ-fraxinus-excelsior-mdr"
+  },
+  {
+    "id": "carpinus-betulus",
+    "nomScientifique": "Carpinus betulus L., 1753",
+    "nomFrancais": "Charme",
+    "classification": "Equisetopsida > Fagales > Betulaceae > Carpinus",
+    "codeTaxref": null,
+    "sourceId": "gbif-occ-carpinus-betulus-mdr"
+  },
+  {
+    "id": "betula-pendula",
+    "nomScientifique": "Betula pendula Roth, 1788",
+    "nomFrancais": "Bouleau verruqueux",
+    "classification": "Equisetopsida > Fagales > Betulaceae > Betula",
+    "codeTaxref": null,
+    "sourceId": "gbif-occ-betula-pendula-mdr"
+  },
+  {
+    "id": "sitta-europaea",
+    "nomScientifique": "Sitta europaea Linnaeus, 1758",
+    "nomFrancais": "Sittelle torchepot",
+    "classification": "Aves > Passeriformes > Sittidae > Sitta",
+    "codeTaxref": null,
+    "sourceId": "gbif-occ-sitta-europaea-mdr"
+  },
+  {
+    "id": "garrulus-glandarius",
+    "nomScientifique": "Garrulus glandarius (Linnaeus, 1758)",
+    "nomFrancais": "Geai des chênes",
+    "classification": "Aves > Passeriformes > Corvidae > Garrulus",
+    "codeTaxref": null,
+    "sourceId": "gbif-occ-garrulus-glandarius-mdr"
+  },
+  {
+    "id": "vanessa-atalanta",
+    "nomScientifique": "Vanessa atalanta (Linnaeus, 1758)",
+    "nomFrancais": "Vulcain",
+    "classification": "Insecta > Lepidoptera > Nymphalidae > Vanessa",
+    "codeTaxref": null,
+    "sourceId": "gbif-occ-vanessa-atalanta-mdr"
+  },
+  {
+    "id": "picea-abies",
+    "nomScientifique": "Picea abies (L.) H.Karst., 1881",
+    "nomFrancais": "Épicéa commun",
+    "classification": "Equisetopsida > Pinales > Pinaceae > Picea",
+    "codeTaxref": null,
+    "sourceId": "gbif-occ-picea-abies-vdn"
+  },
+  {
+    "id": "milvus-milvus",
+    "nomScientifique": "Milvus milvus (Linnaeus, 1758)",
+    "nomFrancais": "Milan royal",
+    "classification": "Aves > Accipitriformes > Accipitridae > Milvus",
+    "codeTaxref": null,
+    "sourceId": "gbif-occ-milvus-milvus-vdn"
+  },
+  {
+    "id": "ardea-cinerea",
+    "nomScientifique": "Ardea cinerea Linnaeus, 1758",
+    "nomFrancais": "Héron cendré",
+    "classification": "Aves > Pelecaniformes > Ardeidae > Ardea",
+    "codeTaxref": null,
+    "sourceId": "gbif-occ-ardea-cinerea-fo"
+  },
+  {
+    "id": "curruca-undata",
+    "nomScientifique": "Curruca undata (Boddaert, 1783)",
+    "nomFrancais": "Fauvette pitchou",
+    "classification": "Aves > Passeriformes > Sylviidae > Curruca",
+    "codeTaxref": null,
+    "sourceId": "src-landes-reporterre-retour-oiseaux"
+  },
+  {
+    "id": "alnus-glutinosa",
+    "nomScientifique": "Alnus glutinosa (L.) Gaertn., 1790",
+    "nomFrancais": "Aulne glutineux",
+    "classification": "Equisetopsida > Fagales > Betulaceae > Alnus",
+    "codeTaxref": null,
+    "sourceId": "gbif-occ-alnus-glutinosa-briere"
+  },
+  {
+    "id": "anax-imperator",
+    "nomScientifique": "Anax imperator Leach, 1815",
+    "nomFrancais": "Anax empereur",
+    "classification": "Insecta > Odonata > Aeshnidae > Anax",
+    "codeTaxref": null,
+    "sourceId": "gbif-occ-anax-imperator-briere"
+  },
+  {
+    "id": "libellula-depressa",
+    "nomScientifique": "Libellula depressa Linnaeus, 1758",
+    "nomFrancais": "Libellule déprimée",
+    "classification": "Insecta > Odonata > Libellulidae > Libellula",
+    "codeTaxref": null,
+    "sourceId": "gbif-occ-libellula-depressa-briere"
+  },
+  {
+    "id": "circus-aeruginosus",
+    "nomScientifique": "Circus aeruginosus (Linnaeus, 1758)",
+    "nomFrancais": "Busard des roseaux",
+    "classification": "Aves > Accipitriformes > Accipitridae > Circus",
+    "codeTaxref": null,
+    "sourceId": "gbif-occ-circus-aeruginosus-briere"
+  },
+  {
+    "id": "pernis-apivorus",
+    "nomScientifique": "Pernis apivorus (Linnaeus, 1758)",
+    "nomFrancais": "Bondrée apivore",
+    "classification": "Aves > Accipitriformes > Accipitridae > Pernis",
+    "codeTaxref": null,
+    "sourceId": "gbif-occ-pernis-apivorus-landes"
+  },
+  {
+    "id": "strix-aluco",
+    "nomScientifique": "Strix aluco Linnaeus, 1758",
+    "nomFrancais": "Chouette hulotte",
+    "classification": "Aves > Strigiformes > Strigidae > Strix",
+    "codeTaxref": null,
+    "sourceId": "gbif-occ-strix-aluco-broceliande"
   }
 ]
