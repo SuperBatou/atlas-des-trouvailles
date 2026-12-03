@@ -251,19 +251,19 @@
     box-shadow: var(--shadow-md);
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 10px;
+    gap: 4px;
+    padding: 8px;
     text-align: center;
     overflow: hidden;
   }
   .size-sm .card-face {
-    gap: 3px;
-    padding: 6px;
+    gap: 2px;
+    padding: 5px;
     border-width: 3px;
   }
   .size-lg .card-face {
-    gap: 10px;
-    padding: 16px;
+    gap: 7px;
+    padding: 12px;
   }
 
   .is-locked .card-face,
@@ -343,7 +343,7 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
-    padding: 6px;
+    padding: 2px;
   }
   .art-frame.art-locked {
     background:
