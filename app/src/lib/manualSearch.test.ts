@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { generateScene, pickWeightedSceneIds } from './manualSearch';
+import { generateScene, pickWeightedSceneIds, maybeAddSpot } from './manualSearch';
 
 describe('generateScene', () => {
   it('creates one spot per collectible plus the requested decoys', () => {
@@ -62,5 +62,47 @@ describe('pickWeightedSceneIds', () => {
     const withZero = [...weights, { collectibleTypeId: 'absent', poidsLudique: 0 }];
     const ids = pickWeightedSceneIds(withZero, 10, Math.random);
     expect(ids).not.toContain('absent');
+  });
+});
+
+describe('maybeAddSpot (carnet de pistes)', () => {
+  const weights = [
+    { collectibleTypeId: 'a', poidsLudique: 50 },
+    { collectibleTypeId: 'b', poidsLudique: 10 },
+  ];
+
+  it('never adds a spot when the chance is zero', () => {
+    const scene = generateScene(['a'], 1, Math.random);
+    expect(maybeAddSpot(scene, weights, 0, Math.random)).toBe(scene);
+  });
+
+  it('never adds a spot when the roll fails', () => {
+    const scene = generateScene(['a'], 1, Math.random);
+    expect(maybeAddSpot(scene, weights, 0.5, () => 0.9)).toBe(scene);
+  });
+
+  it('adds a new collectible spot for a species not already present, when the roll succeeds', () => {
+    const scene = generateScene(['a'], 0, Math.random);
+    const updated = maybeAddSpot(scene, weights, 1, () => 0);
+    expect(updated).toHaveLength(2);
+    const added = updated.find((s) => !scene.includes(s));
+    expect(added?.kind).toBe('collectible');
+    expect(added?.collectibleId).toBe('b');
+  });
+
+  it('falls back to a decoy once every species is already present', () => {
+    const scene = generateScene(['a', 'b'], 0, Math.random);
+    const updated = maybeAddSpot(scene, weights, 1, () => 0);
+    expect(updated).toHaveLength(3);
+    const added = updated.find((s) => !scene.includes(s));
+    expect(added?.kind).toBe('decoy');
+  });
+
+  it('never grows the scene past the internal cap', () => {
+    let scene = generateScene(['a'], 0, Math.random);
+    for (let i = 0; i < 30; i++) {
+      scene = maybeAddSpot(scene, weights, 1, () => 0);
+    }
+    expect(scene.length).toBeLessThanOrEqual(16);
   });
 });

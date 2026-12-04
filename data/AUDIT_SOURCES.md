@@ -309,3 +309,86 @@ Brière (aucun arbre) et Baie de Somme (1 seul arbre, « peu commun » seulement
 `CarteFrance.svelte`, `illustrations.ts` dérivent déjà tout dynamiquement des données ;
 `economy.ts` ne dépend pas du nombre d'espèces par zone). Aucune illustration pour les
 19 nouvelles espèces — s'affichent sans image comme la majorité des espèces déjà en jeu.
+
+## Import 2026-12-03 — 8 nouvelles zones : les parcs nationaux métropolitains
+
+Demande utilisateur : « ajouter une dizaine de zones et une centaine d'espèces de
+toutes sortes ». Portée choisie et explicitée à l'utilisateur : les 8 parcs nationaux
+métropolitains (Cévennes, Calanques, Port-Cros, Parc national de forêts, Vanoise,
+Écrins, Mercantour, Pyrénées) — une catégorie complète et naturelle plutôt qu'un
+nombre arbitraire — à l'exclusion des 3 parcs nationaux ultramarins (Guadeloupe,
+Guyane, La Réunion), laissés pour une décision de portée séparée.
+
+**Méthode** : 5 recherches en arrière-plan indépendantes (une par zone ou groupe de
+zones), même méthodologie que les imports précédents — GBIF `occurrence/search`
+(`geoDistance=<centre zone>,20km&country=FR`) comme proxy réel et non inventé
+d'abondance locale, croisé avec les sites officiels des parcs, l'INPN, la LPO, les
+listes UICN et des fiches KBA. Chaque recherche documente aussi les espèces
+candidates écartées (voir `data/RECHERCHE_ZONES_ESPECES.md`, sections datées
+2026-12-03). 15 taxons déjà en jeu sont réutilisés dans une nouvelle zone (ex. *Fagus
+sylvatica*, *Aquila chrysaetos*, *Larix decidua*, *Pinus cembra*...) ; 41 taxons sont
+réellement nouveaux. 75 → 116 `Taxon`, 96 → 180 `OccurrenceEstimate`/`EncounterWeight`.
+
+**84 espèces importées, 8 zones portées à 10-12 espèces chacune :**
+
+- **Cévennes** (10) : *Gyps fulvus* (peu commun), *Aquila chrysaetos* (rare),
+  *Aegypius monachus* (très rare), *Gypaetus barbatus* (exceptionnel — réintroduction
+  suivie), *Turdus torquatus* (commun), *Aegolius funereus* (rare), *Circaetus
+  gallicus* (peu commun), *Castanea sativa* (très commun — châtaigneraie
+  cévenole), *Arcyptera microptera carpentieri* (rare, endémique locale), *Fagus
+  sylvatica* (très commun).
+- **Calanques** (10) : *Pinus halepensis* (très commun), *Quercus ilex* (commun),
+  *Juniperus oxycedrus* (peu commun), *Hieraaetus fasciatus* (rare — aigle de
+  Bonelli), *Garrulus glandarius* (commun), *Saga pedo* (rare, protégée), *Pistacia
+  lentiscus* (très commun), *Arbutus unedo* (très commun), *Charaxes jasius*
+  (commun), *Monticola solitarius* (rare).
+- **Port-Cros** (10) : *Puffinus yelkouan* (commun), *Calonectris diomedea* (peu
+  commun), *Falco peregrinus* (peu commun), *Pinus halepensis* (très commun), *Olea
+  europaea var. sylvestris* (commun), *Phillyrea angustifolia* (commun), *Erica
+  arborea* (commun), *Romulea florentii* (très rare, endémique), *Staphisagria
+  requienii* (rare, endémique), *Gryllotalpa septemdecimchromosomica* (très rare,
+  endémique — courtilière de Porquerolles).
+- **Parc national de forêts** (11) : *Ciconia nigra* (très rare), *Picus canus* (peu
+  commun), *Accipiter gentilis* (rare), *Glaucidium passerinum* (rare), *Dryocopus
+  martius* (peu commun), *Dendrocoptes medius* (peu commun), *Aegolius funereus*
+  (rare), *Euphydryas maturna* (très rare), *Quercus robur* (commun), *Quercus
+  petraea* (commun), *Fagus sylvatica* (très commun).
+- **Vanoise** (11) : *Gypaetus barbatus* (exceptionnel), *Lyrurus tetrix* (rare),
+  *Lagopus muta* (rare), *Carabus splendens* (peu commun), *Larix decidua* (très
+  commun), *Pinus cembra* (commun), *Picea abies* (très commun), *Parnassius apollo*
+  (peu commun), *Pinus sylvestris* (commun), *Pyrrhocorax graculus* (commun),
+  *Aquila chrysaetos* (peu commun).
+- **Écrins** (12) : *Rosalia alpina* (rare, protégée), *Larix decidua* (commun),
+  *Pinus uncinata* (commun), *Pinus cembra* (peu commun), *Fagus sylvatica* (commun),
+  *Lagopus muta* (très rare), *Aquila chrysaetos* (rare), *Alectoris graeca* (rare),
+  *Lyrurus tetrix* (rare), *Gyps fulvus* (rare), *Gypaetus barbatus* (rare),
+  *Circaetus gallicus* (peu commun).
+- **Mercantour** (10) : *Gypaetus barbatus* (exceptionnel), *Parnassius phoebus* (peu
+  commun), *Cicindela gallica* (peu commun), *Pinus cembra* (peu commun), *Larix
+  decidua* (très commun), *Abies alba* (commun), *Aquila chrysaetos* (très commun),
+  *Lyrurus tetrix* (très commun), *Lagopus muta* (commun), *Parnassius apollo* (très
+  commun).
+- **Pyrénées** (10) : *Tetrao urogallus* (rare), *Parnassius apollo* (peu commun),
+  *Pinus uncinata* (commun), *Fagus sylvatica* (commun), *Abies alba* (commun),
+  *Aquila chrysaetos* (commun), *Gyps fulvus* (très commun), *Neophron percnopterus*
+  (peu commun), *Milvus milvus* (très commun), *Rosalia alpina* (rare).
+
+**Espèces candidates écartées** : documentées individuellement dans les sections
+« Limites » de chaque recherche de `RECHERCHE_ZONES_ESPECES.md` (2026-12-03) — surtout
+des espèces à mention touristique ou associative seule, sans confirmation GBIF/INPN
+indépendante suffisante.
+
+**Rareté ludique** : `rareteAffichee` déduite du rang/volume d'occurrences GBIF dans
+chaque zone, jamais un chiffre de population inventé — même convention que les imports
+précédents. `OccurrenceEstimate.indiceSignalement` est omis (champ optionnel du schéma)
+pour les espèces sourcées seulement de façon qualitative, plutôt que rempli d'une
+valeur inventée.
+
+**Effet de bord (code)** : [`CarteFrance.svelte`](../app/src/lib/CarteFrance.svelte)
+(tableau `ZONE_PINS`, coordonnées des sièges de parc) et
+[`RechercheManuelle.svelte`](../app/src/lib/RechercheManuelle.svelte) (texte
+d'ambiance `ZONE_MICROHABITAT`) mis à jour avec les 8 nouvelles zones. Aucune
+illustration pour les 41 nouveaux taxons. Point de vigilance signalé à l'utilisateur,
+non corrigé ici : `zoneUnlockCost` (coût exponentiel, déjà marqué « non calibré » dans
+son propre commentaire) pousse le coût de déblocage de la zone la plus chère au-delà
+du million de pièces avec 17 zones au total — à revoir en passe d'équilibrage dédiée.

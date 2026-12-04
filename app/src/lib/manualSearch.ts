@@ -52,6 +52,10 @@ export function pickWeightedSceneIds(
 }
 
 const MIN_DISTANCE_PCT = 12;
+// Plafond total de points dans une scène, quel que soit le niveau de Carnet de
+// pistes : évite qu'une très longue session finisse avec une scène surchargée
+// où placeSpot ne trouve plus d'emplacement valable.
+const SCENE_MAX_SPOTS = 16;
 
 function placeSpot(existing: SceneSpot[], rng: () => number): { x: number; y: number } {
   for (let attempt = 0; attempt < 30; attempt++) {
@@ -83,4 +87,33 @@ export function generateScene(
   }
 
   return spots;
+}
+
+// Amélioration "Carnet de pistes" (economy.pisteRespawnChance) : après un clic,
+// une chance de faire apparaître un point de plus dans la scène en cours, plutôt
+// que d'obliger à en relancer une nouvelle. Préfère une espèce pas déjà présente
+// dans la scène (tirée par poids ludique) ; si toutes y sont déjà, ajoute un
+// leurre à la place. Ne dépasse jamais SCENE_MAX_SPOTS ni ne force un tirage si
+// le jet de chance échoue.
+export function maybeAddSpot(
+  scene: SceneSpot[],
+  weights: Weighted[],
+  chance: number,
+  rng: () => number = Math.random
+): SceneSpot[] {
+  if (chance <= 0 || scene.length >= SCENE_MAX_SPOTS || rng() >= chance) return scene;
+
+  const presentIds = new Set(scene.map((s) => s.collectibleId).filter((id): id is string => Boolean(id)));
+  const available = weights.filter((w) => w.poidsLudique > 0 && !presentIds.has(w.collectibleTypeId));
+  const { x, y } = placeSpot(scene, rng);
+
+  if (available.length > 0) {
+    const [pickedId] = pickWeightedSceneIds(available, 1, rng);
+    if (pickedId) {
+      return [...scene, { id: `c-${pickedId}`, kind: 'collectible', collectibleId: pickedId, xPct: x, yPct: y }];
+    }
+  }
+
+  const message = DECOY_MESSAGES[Math.floor(rng() * DECOY_MESSAGES.length)];
+  return [...scene, { id: `d-extra-${scene.length}`, kind: 'decoy', message, xPct: x, yPct: y }];
 }

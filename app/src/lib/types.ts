@@ -60,6 +60,13 @@ export interface Upgrades {
   // Déblocage unique : affiche le bouton "Passer l'ouverture" dans le booster
   // (envoie directement le reste des trouvailles vers le plan de travail).
   boosterSkipUnlocked: boolean;
+  // Niveau de "Carnet d'expertise" : augmente la valeur de vente des doublons
+  // (voir economy.expertiseSellMultiplier / effectiveSellPrice).
+  expertiseLevel: number;
+  // Niveau de "Carnet de pistes" : à la fouille manuelle, ajoute des points
+  // cliquables et donne une chance qu'un nouveau apparaisse après chaque clic
+  // (voir economy.pisteSpotBonus / pisteRespawnChance).
+  pisteLevel: number;
 }
 
 export interface SaveDataV1 {

@@ -2,7 +2,7 @@
   import { untrack } from 'svelte';
   import { game } from './gameState.svelte';
   import { pilotCollectibles, collectibleById, rareteOf } from './content';
-  import { duplicateSellPrice } from './economy';
+  import { effectiveSellPrice } from './economy';
   import Icon from './Icon.svelte';
   import SpecimenCard from './SpecimenCard.svelte';
 
@@ -148,7 +148,7 @@
     const isLastEverChance = !alreadyPlaced && !otherCopiesElsewhere;
     if (isLastEverChance && pendingConfirmSellUid !== uid) {
       pendingConfirmSellUid = uid;
-      const prix = duplicateSellPrice(rareteOf(entry.collectibleId));
+      const prix = effectiveSellPrice(rareteOf(entry.collectibleId), game.upgrades.expertiseLevel);
       feedback = `${item.nomAffiche} n'est pas encore dans ta collection — la vendre (${prix} pièces) renonce à sa fiche pour l'instant. Redépose-la ici pour confirmer.`;
       return;
     }

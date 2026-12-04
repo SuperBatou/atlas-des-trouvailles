@@ -60,6 +60,26 @@ export function duplicateSellPrice(rarete: RareteNiveau): number {
   return SELL_PRICE_BY_RARETE[rarete];
 }
 
+// Amélioration "Carnet d'expertise" : augmente la valeur de vente des doublons
+// par un bonus linéaire par niveau (même logique que les Jumelles), sans palier
+// maximal — la courbe de coût exponentielle suffit à ralentir la progression.
+const EXPERTISE_BOOST_PER_LEVEL = 0.15;
+
+export function expertiseUpgradeCost(level: number): number {
+  return Math.round(60 * 1.75 ** level);
+}
+
+export function expertiseSellMultiplier(level: number): number {
+  return 1 + level * EXPERTISE_BOOST_PER_LEVEL;
+}
+
+// Prix de vente effectif, boosté par le Carnet d'expertise : centralisé ici pour
+// que l'affichage (fiche, comptoir) et le crédit réel (gameState.creditSale)
+// utilisent toujours le même arrondi.
+export function effectiveSellPrice(rarete: RareteNiveau, expertiseLevel: number): number {
+  return Math.round(duplicateSellPrice(rarete) * expertiseSellMultiplier(expertiseLevel));
+}
+
 const RARETE_ORDER: Record<RareteNiveau, number> = {
   tres_commun: 0,
   commun: 1,
@@ -162,6 +182,26 @@ export function loupeSpotBonus(level: number): number {
 
 export function loupeDecoyReduction(level: number): number {
   return Math.min(Math.floor(level / 2), LOUPE_MAX_LEVEL);
+}
+
+// Amélioration "Carnet de pistes" : à la fouille manuelle, ajoute des points
+// cliquables en plus de ceux de la Loupe de recherche, et donne une chance
+// qu'un nouveau point apparaisse dans la scène après chaque clic (trouvaille ou
+// leurre) — prolonge une scène au lieu d'obliger à en relancer une nouvelle.
+export const PISTE_MAX_LEVEL = 6;
+const PISTE_RESPAWN_CHANCE_PER_LEVEL = 0.08;
+const PISTE_RESPAWN_CHANCE_MAX = 0.5;
+
+export function pisteUpgradeCost(level: number): number {
+  return Math.round(90 * 1.85 ** level);
+}
+
+export function pisteSpotBonus(level: number): number {
+  return Math.min(level, PISTE_MAX_LEVEL);
+}
+
+export function pisteRespawnChance(level: number): number {
+  return Math.min(PISTE_RESPAWN_CHANCE_MAX, level * PISTE_RESPAWN_CHANCE_PER_LEVEL);
 }
 
 // Clic manuel pendant une expédition : fait avancer la jauge sans attendre,

@@ -488,5 +488,418 @@
     "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Strix%20aluco&geoDistance=48.019,-2.169,15km&facet=year&facetLimit=300",
     "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre de la zone, pas le périmètre officiel du parc (à affiner, voir data/AUDIT_SOURCES.md).",
     "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "src-pnf-poster-galerie-vivant-insectes",
+    "nom": "Poster \"La Galerie du vivant\" — les insectes (réseau Parcs nationaux de France / OFB)",
+    "url": "https://preprod4-pnf.parcsnationaux.fr/sites/parcsnationaux.fr/files/documents/downloads/poster_la-galerie-du-vivant_1-les-insectes_bat.pdf",
+    "licence": "Document officiel du réseau des Parcs nationaux de France, citation de la source requise.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "src-cevennes-site-officiel",
+    "nom": "Site officiel du Parc national des Cévennes",
+    "url": "https://www.cevennes-parcnational.fr/",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "src-cevennes-bilan-ff-2022",
+    "nom": "Bilan synthétique Faune-Flore 2022 — Parc national des Cévennes",
+    "url": "https://www.cevennes-parcnational.fr/sites/cevennes-parcnational.fr/files/2023-09/Bilan%20synth%C3%A9tique%20Faune-Flore%202022.pdf",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-cevennes-guide-rapaces",
+    "nom": "Guide des rapaces — Parc national des Cévennes",
+    "url": "https://www.cevennes-parcnational.fr/sites/cevennes-parcnational.fr/files/2026-07/20260504-Guide%20rapaces.pdf",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-cevennes-life-gypconnect-lpo",
+    "nom": "Dossier de presse — séminaire LIFE Gypconnect (LPO, 2017)",
+    "url": "https://www-old.lpo.fr/images/actualites/2017/retour_seminaire_life_gypconnect/dp_seminaire_life_florac.pdf",
+    "licence": "Document associatif public, citation de la source requise.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-cevennes-biodiv-cevennes",
+    "nom": "Biodiv'Cévennes — atlas officiel du parc",
+    "url": "https://biodiversite.cevennes-parcnational.fr/",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-cevennes-rapport-abc",
+    "nom": "Rapport ABC Saint-Privat-de-Vallongue — Parc national des Cévennes",
+    "url": "https://www.cevennes-parcnational.fr/sites/cevennes-parcnational.fr/files/2024-11/2023_RapportABC_St-Privat-de-Vallongue.pdf",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-cevennes-plan-chataigneraie",
+    "nom": "Plan d'action châtaigneraie — Parc national des Cévennes",
+    "url": "https://www.cevennes-parcnational.fr/sites/cevennes-parcnational.fr/files/2025-11/2022_12_plan%20d%27action%20ch%C3%A2taigneraie.pdf",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-cevennes-amenagement-aigoual",
+    "nom": "Délibération d'aménagement de la forêt domaniale de l'Aigoual — Parc national des Cévennes",
+    "url": "https://www3.cevennes-parcnational.fr/sites/cevennes-parcnational.fr/files/raa/delib_20170067_amenagement_foret_aigoual.pdf",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "src-calanques-site-officiel",
+    "nom": "Site officiel du Parc national des Calanques",
+    "url": "https://calanques-parcnational.fr/",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "src-calanques-pin-alep",
+    "nom": "Fiche flore — Pin d'Alep, Parc national des Calanques",
+    "url": "https://calanques-parcnational.fr/explorer-comprendre/flore/flore-vasculaire/pin-dalep",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-calanques-chenaie-verte",
+    "nom": "Fiche habitat — forêts, pinède, chênaie verte, Parc national des Calanques",
+    "url": "https://calanques-parcnational.fr/fr/forets-pinede-chenaie-verte",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-calanques-garrigue-maquis",
+    "nom": "Fiche habitat — garrigue et maquis, Parc national des Calanques",
+    "url": "https://calanques-parcnational.fr/fr/garrigue-et-maquis",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-calanques-faune-terrestre",
+    "nom": "Fiche faune terrestre, Parc national des Calanques",
+    "url": "https://calanques-parcnational.fr/fr/faune-terrestre",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-calanques-livret-saint-marcel",
+    "nom": "Livret du sentier de Saint-Marcel, Parc national des Calanques",
+    "url": "https://calanques-parcnational.fr/",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-calanques-plaquette-patrimoine-2016",
+    "nom": "Plaquette patrimoine 2016, Parc national des Calanques",
+    "url": "https://www.calanques-parcnational.fr/sites/calanques-parcnational.fr/files/available_docs/plaquette_patrimoine-2016-web.pdf",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-calanques-monticole-bleu",
+    "nom": "Fiche Monticole bleu, Parc national des Calanques + BirdLife IBA factsheet",
+    "url": "https://calanques-parcnational.fr/fr/monticole-bleu",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "gbif-occ-pistacia-lentiscus-calanques",
+    "nom": "GBIF — recherche d'occurrences, Pistacia lentiscus, rayon 20 km autour de les Calanques",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Pistacia%20lentiscus&geoDistance=43.209444,5.449167,20km&country=FR",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre de la zone, pas le périmètre officiel du parc.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "gbif-occ-arbutus-unedo-calanques",
+    "nom": "GBIF — recherche d'occurrences, Arbutus unedo, rayon 20 km autour de les Calanques",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Arbutus%20unedo&geoDistance=43.209444,5.449167,20km&country=FR",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre de la zone, pas le périmètre officiel du parc.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "gbif-occ-charaxes-jasius-calanques",
+    "nom": "GBIF — recherche d'occurrences, Charaxes jasius, rayon 20 km autour de les Calanques",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Charaxes%20jasius&geoDistance=43.209444,5.449167,20km&country=FR",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre de la zone, pas le périmètre officiel du parc.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "src-portcros-site-officiel",
+    "nom": "Site officiel du Parc national de Port-Cros",
+    "url": "https://www.portcros-parcnational.fr/",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "src-portcros-dp-officiel",
+    "nom": "Dossier de presse officiel, Parc national de Port-Cros",
+    "url": "https://www.portcros-parcnational.fr/",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-portcros-flore-terrestre",
+    "nom": "Fiches espèces/habitats terrestres, Parc national de Port-Cros",
+    "url": "https://www.portcros-parcnational.fr/",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-portcros-romulee-florent",
+    "nom": "Fiche espèce — Romulée de Florent, Parc national de Port-Cros",
+    "url": "https://www.portcros-parcnational.fr/fr/des-connaissances/patrimoine-naturel/la-flore/flore-vasculaire/romulee-de-florent",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "src-portcros-flore-vasculaire",
+    "nom": "Page officielle Flore vasculaire, Parc national de Port-Cros",
+    "url": "https://www.portcros-parcnational.fr/fr/des-connaissances/patrimoine-naturel/la-flore/flore-vasculaire",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "src-portcros-courtiliere-provencale",
+    "nom": "Étude zones humides littorales + portail biodiversité, Parc national de Port-Cros",
+    "url": "https://biodiversite.portcros-parcnational.fr/espece/65898",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "src-pnfor-site-officiel",
+    "nom": "Site officiel du Parc national de forêts",
+    "url": "https://www.forets-parcnational.fr/",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "src-pnfor-echos-forets-cigogne",
+    "nom": "Échos des forêts n°2 + délibération suivi cigogne noire 2026, Parc national de forêts",
+    "url": "https://www3.forets-parcnational.fr/sites/forets-parcnational.fr/files/2025-05/E%CC%81CHOS%20DES%20FORE%CC%82TS%20N2%20WEB.pdf",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-pnfor-rapport-activite-2024",
+    "nom": "Rapport d'activité 2024 (PNFOR22), Parc national de forêts",
+    "url": "https://forets-parcnational.fr/sites/forets-parcnational.fr/files/2025-12/PNFOR22-Rapport-activit%C3%A9-2024-251113_BD.pdf",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "src-pnfor-kba-chatillon",
+    "nom": "Fiche KBA — Forêt de Châtillon et environs (site 2185)",
+    "url": "https://www.keybiodiversityareas.org/site/factsheet/2185/assessment",
+    "licence": "Réseau KBA (Key Biodiversity Areas), citation de la source requise.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "src-pnfor-enquete-damier-frene",
+    "nom": "Enquête Damier du frêne 2022-2023, Parc national de forêts / SHNA",
+    "url": "https://papillons.pnaopie.fr/wp-content/uploads/2022/06/Enquete_damier_du_frene_pnfor-shna-2022.pdf",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "src-pnfor-guide-essences",
+    "nom": "Guide des essences forestières (PNFOR03-05), Parc national de forêts",
+    "url": "https://www.forets-parcnational.fr/sites/forets-parcnational.fr/files/2023-10/PNFOR03-05-GUIDE-ESSENCES-FORESTIERES-BDEF.pdf",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "src-vanoise-site-officiel",
+    "nom": "Site officiel du Parc national de la Vanoise",
+    "url": "https://vanoise-parcnational.fr/",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "src-vanoise-pna-gypaete",
+    "nom": "PNA Gypaète barbu 2025-2034",
+    "url": "https://www.consultations-publiques.developpement-durable.gouv.fr/IMG/pdf/pna_gypaete_barbu_2025-2034_web.pdf",
+    "licence": "Document public, citation de la source requise.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-vanoise-liste-rouge-oiseaux-2016",
+    "nom": "Évolution liste rouge oiseaux nicheurs de métropole 2008-2016 (INPN)",
+    "url": "https://inpn.mnhn.fr/docs/LR_FCE/TableauListe_rouge_Oiseauxnicheurs_de_metropole_evolutions_2008-2016-15sept2016.pdf",
+    "licence": "INPN/MNHN, document public, citation de la source requise.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-vanoise-travaux-scientifiques-2009",
+    "nom": "Travaux scientifiques du Parc national de la Vanoise, tome XXIV (2009)",
+    "url": "https://vanoise-parcnational.fr/sites/vanoise-parcnational.fr/files/atoms/files/2009_travaux_scientifiques_tome_xxiv.pdf",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-vanoise-foret-ancienne",
+    "nom": "Forêt ancienne — Parc national de la Vanoise",
+    "url": "https://preprod4-pnf.parcsnationaux.fr/sites/parcsnationaux.fr/files/documents/downloads/foret_ancienne_pnv_web2.pdf",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-vanoise-fiche-apollon",
+    "nom": "Fiche Apollon, Parc national de la Vanoise",
+    "url": "https://vanoise-parcnational.fr/sites/vanoise-parcnational.fr/files/2024-06/Apollon.pdf",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "src-vanoise-znieff-habitats",
+    "nom": "Fiche habitat ZNIEFF/INPN du territoire du Parc national de la Vanoise",
+    "url": "https://inpn.mnhn.fr/zone/znieff/820031312/tab/habitats",
+    "licence": "INPN/MNHN, document public, citation de la source requise.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "src-vanoise-fiche-chocard",
+    "nom": "Fiche Chocard à bec jaune 2024, Parc national de la Vanoise",
+    "url": "https://vanoise-parcnational.fr/sites/vanoise-parcnational.fr/files/2024-06/Chocard%20%C3%A0%20bec%20jaune%202024.pdf",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "src-vanoise-natura2000-fr8210032",
+    "nom": "Fiche site Natura 2000 FR8210032 — La Vanoise (INPN)",
+    "url": "https://inpn.mnhn.fr/site/natura2000/FR8210032",
+    "licence": "INPN/MNHN, document public, citation de la source requise.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "src-ecrins-site-officiel",
+    "nom": "Site officiel du Parc national des Écrins",
+    "url": "https://www.ecrins-parcnational.fr/",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "src-ecrins-rosalie-alpine",
+    "nom": "Poster La Galerie du vivant + fiche DREAL Grand Est, Rosalie des Alpes",
+    "url": "https://www.grand-est.developpement-durable.gouv.fr/IMG/pdf/rosalie_des_alpes_cle21375c.pdf",
+    "licence": "Document public (DREAL), citation de la source requise.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-ecrins-arbres-arbustes",
+    "nom": "Fiches officielles « Arbres et arbustes », Parc national des Écrins",
+    "url": "https://www.ecrins-parcnational.fr/explorer-comprendre/flore/arbres-et-arbustes",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "src-ecrins-strategie-scientifique-2013",
+    "nom": "Stratégie scientifique du Parc national des Écrins (validée 08/03/2013)",
+    "url": "https://www.parcsnationaux.fr/sites/parcsnationaux.fr/files/available_docs/strategie_scientifique_ecrins.pdf",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "src-mercantour-site-officiel",
+    "nom": "Site officiel du Parc national du Mercantour",
+    "url": "https://mercantour-parcnational.fr/",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "src-mercantour-dp-2024",
+    "nom": "Dossier de presse PNM, mai 2024",
+    "url": "https://mercantour-parcnational.fr/sites/mercantour-parcnational.fr/files/2024-08/Dossier_presse_PNM__mai_2024_light.pdf",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-mercantour-butterflies-europe",
+    "nom": "Butterflies-Europe (Naturalis) — Parnassius phoebus",
+    "url": "https://butterflies-europe.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=114552",
+    "licence": "Portail scientifique public (Naturalis), citation de la source requise.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-mercantour-depliant-arbres",
+    "nom": "Dépliant Arbres, Parc national du Mercantour",
+    "url": "https://mercantour-parcnational.fr/sites/mercantour-parcnational.fr/files/2026-09/D%C3%A9pliant_arbres_PNM_PDF.pdf",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-mercantour-zps-fr9310035",
+    "nom": "Fiche ZPS FR9310035 (DREAL PACA/LPO PACA, 2019)",
+    "url": "https://www.dre.paca.developpement-durable.gouv.fr/IMG/pdf/zps_fr9310035_mercantour_.pdf",
+    "licence": "Document public (DREAL), citation de la source requise.",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "src-mercantour-depliant-especes-emblematiques",
+    "nom": "Dépliant « 10 espèces emblématiques du Mercantour »",
+    "url": "https://mercantour-parcnational.fr/sites/mercantour-parcnational.fr/files/2024-01/D%C3%A9pliant%2010%20Especes%20embl%C3%A9matiques%20du%20Mercantour.pdf",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "src-pyrenees-site-officiel",
+    "nom": "Site officiel du Parc national des Pyrénées",
+    "url": "https://www.pyrenees-parcnational.fr/",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-12-04"
+  },
+  {
+    "id": "src-pyrenees-avis-cnpn-grand-tetras",
+    "nom": "Avis CNPN Grand Tétras, 2026-07-08",
+    "url": "https://www.consultations-publiques.developpement-durable.gouv.fr/IMG/pdf/2026_20_avis_cnpn_grand_tetras_08_07_2026.pdf",
+    "licence": "Document public, citation de la source requise.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-pyrenees-liste-rouge-papillons-2012",
+    "nom": "Liste rouge papillons de jour de France métropolitaine (2012)",
+    "url": "https://cdnfiles1.biolovision.net/www.faune-france.org/userfiles/FauneFrance/FFEnSavoirPlus/ListerougeFrancePapillonsdejourdemetropole2012.pdf",
+    "licence": "Document public, citation de la source requise.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-pyrenees-fiche-milieux-forestiers",
+    "nom": "Fiche pédagogique « Milieux forestiers », Parc national des Pyrénées",
+    "url": "https://www.pyrenees-parcnational.fr/sites/pyrenees-parcnational.fr/files/available_docs/pp2_eleves_-_03-milieux_forestiers-bd.pdf",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-11-30"
+  },
+  {
+    "id": "src-pyrenees-depliant-officiel",
+    "nom": "Dépliant officiel, Parc national des Pyrénées",
+    "url": "https://www3.pyrenees-parcnational.fr/sites/pyrenees-parcnational.fr/files/2024-12/PNP-FR-BD.pdf",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "src-pyrenees-suivi-especes-2019",
+    "nom": "Présentation suivi espèces du parc (2019)",
+    "url": "https://www.pyrenees-parcnational.fr/sites/pyrenees-parcnational.fr/files/available_docs/cspnp_20191129_presentation_suivi_espece_et_longterme_mode_de_compatibilite.pdf",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "src-pyrenees-bilan-cop-2020",
+    "nom": "Bilan COP 2020, Parc national des Pyrénées",
+    "url": "https://www.pyrenees-parcnational.fr/sites/pyrenees-parcnational.fr/files/available_docs/bilan_cop_2020_-_parc_national_des_pyrenees.pdf",
+    "licence": "Établissement public, réutilisation des informations publiques (code des relations entre le public et l'administration, art. L321-1 et s.) : citation de la source et de la date de mise à jour obligatoire. Les contenus éditoriaux et photographiques du site restent protégés et ne sont pas repris ici.",
+    "dateConsultation": "2026-12-03"
+  },
+  {
+    "id": "gbif-occ-rosalia-alpina-pyrenees",
+    "nom": "GBIF — recherche d'occurrences, Rosalia alpina, rayon 20 km autour de les Pyrénées",
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Rosalia%20alpina&geoDistance=42.8275,-0.175833,20km&country=FR",
+    "licence": "GBIF.org : agrégation d'enregistrements sous licences mixtes par occurrence (CC0, CC BY, CC BY-NC) ; seul le comptage agrégé public est utilisé ici, aucune fiche individuelle republiée. Rayon approximatif autour du centre de la zone, pas le périmètre officiel du parc.",
+    "dateConsultation": "2026-12-04"
   }
 ]

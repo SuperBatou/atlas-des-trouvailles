@@ -366,7 +366,7 @@ describe('quêtes', () => {
 describe('succès', () => {
   it('se débloque tout seul (sans action du joueur) une fois la condition remplie', () => {
     const game = new GameState();
-    game.money = 1_000_000;
+    game.money = 5_000_000;
     for (const zone of zones.slice(1)) game.unlockZone(zone.id);
     const moneyBefore = game.money;
     game.tick(); // les succès ne sont vérifiés qu'au tick

@@ -989,5 +989,712 @@
       "premiereAnnee": 1968,
       "derniereAnnee": 2026
     }
+  },
+  {
+    "id": "occ-gyps-fulvus-cevennes",
+    "taxonId": "gyps-fulvus",
+    "zoneId": "zone-cevennes",
+    "statut": "non_estime",
+    "sourceId": "src-cevennes-bilan-ff-2022",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-aquila-chrysaetos-cevennes",
+    "taxonId": "aquila-chrysaetos",
+    "zoneId": "zone-cevennes",
+    "statut": "non_estime",
+    "sourceId": "src-cevennes-guide-rapaces",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-aegypius-monachus-cevennes",
+    "taxonId": "aegypius-monachus",
+    "zoneId": "zone-cevennes",
+    "statut": "non_estime",
+    "sourceId": "src-cevennes-life-gypconnect-lpo",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-gypaetus-barbatus-cevennes",
+    "taxonId": "gypaetus-barbatus",
+    "zoneId": "zone-cevennes",
+    "statut": "non_estime",
+    "sourceId": "src-cevennes-life-gypconnect-lpo",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-turdus-torquatus-cevennes",
+    "taxonId": "turdus-torquatus",
+    "zoneId": "zone-cevennes",
+    "statut": "non_estime",
+    "sourceId": "src-cevennes-biodiv-cevennes",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-aegolius-funereus-cevennes",
+    "taxonId": "aegolius-funereus",
+    "zoneId": "zone-cevennes",
+    "statut": "non_estime",
+    "sourceId": "src-cevennes-rapport-abc",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-circaetus-gallicus-cevennes",
+    "taxonId": "circaetus-gallicus",
+    "zoneId": "zone-cevennes",
+    "statut": "non_estime",
+    "sourceId": "src-cevennes-rapport-abc",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-castanea-sativa-cevennes",
+    "taxonId": "castanea-sativa",
+    "zoneId": "zone-cevennes",
+    "statut": "non_estime",
+    "sourceId": "src-cevennes-plan-chataigneraie",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-arcyptera-microptera-carpentieri-cevennes",
+    "taxonId": "arcyptera-microptera-carpentieri",
+    "zoneId": "zone-cevennes",
+    "statut": "non_estime",
+    "sourceId": "src-pnf-poster-galerie-vivant-insectes",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-fagus-sylvatica-cevennes",
+    "taxonId": "fagus-sylvatica",
+    "zoneId": "zone-cevennes",
+    "statut": "non_estime",
+    "sourceId": "src-cevennes-amenagement-aigoual",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-pinus-halepensis-calanques",
+    "taxonId": "pinus-halepensis",
+    "zoneId": "zone-calanques",
+    "statut": "non_estime",
+    "sourceId": "src-calanques-pin-alep",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-quercus-ilex-calanques",
+    "taxonId": "quercus-ilex",
+    "zoneId": "zone-calanques",
+    "statut": "non_estime",
+    "sourceId": "src-calanques-chenaie-verte",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-juniperus-oxycedrus-calanques",
+    "taxonId": "juniperus-oxycedrus",
+    "zoneId": "zone-calanques",
+    "statut": "non_estime",
+    "sourceId": "src-calanques-garrigue-maquis",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-hieraaetus-fasciatus-calanques",
+    "taxonId": "hieraaetus-fasciatus",
+    "zoneId": "zone-calanques",
+    "statut": "non_estime",
+    "sourceId": "src-calanques-faune-terrestre",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-garrulus-glandarius-calanques",
+    "taxonId": "garrulus-glandarius",
+    "zoneId": "zone-calanques",
+    "statut": "non_estime",
+    "sourceId": "src-calanques-livret-saint-marcel",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-saga-pedo-calanques",
+    "taxonId": "saga-pedo",
+    "zoneId": "zone-calanques",
+    "statut": "non_estime",
+    "sourceId": "src-calanques-plaquette-patrimoine-2016",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-pistacia-lentiscus-calanques",
+    "taxonId": "pistacia-lentiscus",
+    "zoneId": "zone-calanques",
+    "statut": "non_estime",
+    "sourceId": "gbif-occ-pistacia-lentiscus-calanques",
+    "dateEstimation": "2026-12-04",
+    "indiceSignalement": {
+      "nombreObservations": 3340,
+      "premiereAnnee": 1900,
+      "derniereAnnee": 2026
+    }
+  },
+  {
+    "id": "occ-arbutus-unedo-calanques",
+    "taxonId": "arbutus-unedo",
+    "zoneId": "zone-calanques",
+    "statut": "non_estime",
+    "sourceId": "gbif-occ-arbutus-unedo-calanques",
+    "dateEstimation": "2026-12-04",
+    "indiceSignalement": {
+      "nombreObservations": 1005,
+      "premiereAnnee": 1900,
+      "derniereAnnee": 2026
+    }
+  },
+  {
+    "id": "occ-charaxes-jasius-calanques",
+    "taxonId": "charaxes-jasius",
+    "zoneId": "zone-calanques",
+    "statut": "non_estime",
+    "sourceId": "gbif-occ-charaxes-jasius-calanques",
+    "dateEstimation": "2026-12-04",
+    "indiceSignalement": {
+      "nombreObservations": 555,
+      "premiereAnnee": 1885,
+      "derniereAnnee": 2026
+    }
+  },
+  {
+    "id": "occ-monticola-solitarius-calanques",
+    "taxonId": "monticola-solitarius",
+    "zoneId": "zone-calanques",
+    "statut": "non_estime",
+    "sourceId": "src-calanques-monticole-bleu",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-puffinus-yelkouan-port-cros",
+    "taxonId": "puffinus-yelkouan",
+    "zoneId": "zone-port-cros",
+    "statut": "non_estime",
+    "sourceId": "src-portcros-dp-officiel",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-calonectris-diomedea-port-cros",
+    "taxonId": "calonectris-diomedea",
+    "zoneId": "zone-port-cros",
+    "statut": "non_estime",
+    "sourceId": "src-portcros-dp-officiel",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-falco-peregrinus-port-cros",
+    "taxonId": "falco-peregrinus",
+    "zoneId": "zone-port-cros",
+    "statut": "non_estime",
+    "sourceId": "src-portcros-dp-officiel",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-pinus-halepensis-port-cros",
+    "taxonId": "pinus-halepensis",
+    "zoneId": "zone-port-cros",
+    "statut": "non_estime",
+    "sourceId": "src-portcros-flore-terrestre",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-olea-europaea-sylvestris-port-cros",
+    "taxonId": "olea-europaea-sylvestris",
+    "zoneId": "zone-port-cros",
+    "statut": "non_estime",
+    "sourceId": "src-portcros-flore-terrestre",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-phillyrea-angustifolia-port-cros",
+    "taxonId": "phillyrea-angustifolia",
+    "zoneId": "zone-port-cros",
+    "statut": "non_estime",
+    "sourceId": "src-portcros-flore-terrestre",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-erica-arborea-port-cros",
+    "taxonId": "erica-arborea",
+    "zoneId": "zone-port-cros",
+    "statut": "non_estime",
+    "sourceId": "src-portcros-flore-terrestre",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-romulea-florentii-port-cros",
+    "taxonId": "romulea-florentii",
+    "zoneId": "zone-port-cros",
+    "statut": "non_estime",
+    "sourceId": "src-portcros-romulee-florent",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-staphisagria-requienii-port-cros",
+    "taxonId": "staphisagria-requienii",
+    "zoneId": "zone-port-cros",
+    "statut": "non_estime",
+    "sourceId": "src-portcros-flore-vasculaire",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-gryllotalpa-septemdecimchromosomica-port-cros",
+    "taxonId": "gryllotalpa-septemdecimchromosomica",
+    "zoneId": "zone-port-cros",
+    "statut": "non_estime",
+    "sourceId": "src-portcros-courtiliere-provencale",
+    "dateEstimation": "2026-12-04",
+    "indiceSignalement": {
+      "nombreObservations": 3,
+      "premiereAnnee": 2016,
+      "derniereAnnee": 2019
+    }
+  },
+  {
+    "id": "occ-ciconia-nigra-parc-national-de-forets",
+    "taxonId": "ciconia-nigra",
+    "zoneId": "zone-parc-national-de-forets",
+    "statut": "non_estime",
+    "sourceId": "src-pnfor-echos-forets-cigogne",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-picus-canus-parc-national-de-forets",
+    "taxonId": "picus-canus",
+    "zoneId": "zone-parc-national-de-forets",
+    "statut": "non_estime",
+    "sourceId": "src-pnfor-rapport-activite-2024",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-accipiter-gentilis-parc-national-de-forets",
+    "taxonId": "accipiter-gentilis",
+    "zoneId": "zone-parc-national-de-forets",
+    "statut": "non_estime",
+    "sourceId": "src-pnfor-rapport-activite-2024",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-glaucidium-passerinum-parc-national-de-forets",
+    "taxonId": "glaucidium-passerinum",
+    "zoneId": "zone-parc-national-de-forets",
+    "statut": "non_estime",
+    "sourceId": "src-pnfor-rapport-activite-2024",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-dryocopus-martius-parc-national-de-forets",
+    "taxonId": "dryocopus-martius",
+    "zoneId": "zone-parc-national-de-forets",
+    "statut": "non_estime",
+    "sourceId": "src-pnfor-kba-chatillon",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-dendrocoptes-medius-parc-national-de-forets",
+    "taxonId": "dendrocoptes-medius",
+    "zoneId": "zone-parc-national-de-forets",
+    "statut": "non_estime",
+    "sourceId": "src-pnfor-kba-chatillon",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-aegolius-funereus-parc-national-de-forets",
+    "taxonId": "aegolius-funereus",
+    "zoneId": "zone-parc-national-de-forets",
+    "statut": "non_estime",
+    "sourceId": "src-pnfor-kba-chatillon",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-euphydryas-maturna-parc-national-de-forets",
+    "taxonId": "euphydryas-maturna",
+    "zoneId": "zone-parc-national-de-forets",
+    "statut": "non_estime",
+    "sourceId": "src-pnfor-enquete-damier-frene",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-quercus-robur-parc-national-de-forets",
+    "taxonId": "quercus-robur",
+    "zoneId": "zone-parc-national-de-forets",
+    "statut": "non_estime",
+    "sourceId": "src-pnfor-guide-essences",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-quercus-petraea-parc-national-de-forets",
+    "taxonId": "quercus-petraea",
+    "zoneId": "zone-parc-national-de-forets",
+    "statut": "non_estime",
+    "sourceId": "src-pnfor-guide-essences",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-fagus-sylvatica-parc-national-de-forets",
+    "taxonId": "fagus-sylvatica",
+    "zoneId": "zone-parc-national-de-forets",
+    "statut": "non_estime",
+    "sourceId": "src-pnfor-guide-essences",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-gypaetus-barbatus-vanoise",
+    "taxonId": "gypaetus-barbatus",
+    "zoneId": "zone-vanoise",
+    "statut": "non_estime",
+    "sourceId": "src-vanoise-pna-gypaete",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-lyrurus-tetrix-vanoise",
+    "taxonId": "lyrurus-tetrix",
+    "zoneId": "zone-vanoise",
+    "statut": "non_estime",
+    "sourceId": "src-vanoise-liste-rouge-oiseaux-2016",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-lagopus-muta-vanoise",
+    "taxonId": "lagopus-muta",
+    "zoneId": "zone-vanoise",
+    "statut": "non_estime",
+    "sourceId": "src-vanoise-liste-rouge-oiseaux-2016",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-carabus-splendens-vanoise",
+    "taxonId": "carabus-splendens",
+    "zoneId": "zone-vanoise",
+    "statut": "non_estime",
+    "sourceId": "src-pnf-poster-galerie-vivant-insectes",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-larix-decidua-vanoise",
+    "taxonId": "larix-decidua",
+    "zoneId": "zone-vanoise",
+    "statut": "non_estime",
+    "sourceId": "src-vanoise-travaux-scientifiques-2009",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-pinus-cembra-vanoise",
+    "taxonId": "pinus-cembra",
+    "zoneId": "zone-vanoise",
+    "statut": "non_estime",
+    "sourceId": "src-vanoise-travaux-scientifiques-2009",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-picea-abies-vanoise",
+    "taxonId": "picea-abies",
+    "zoneId": "zone-vanoise",
+    "statut": "non_estime",
+    "sourceId": "src-vanoise-foret-ancienne",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-parnassius-apollo-vanoise",
+    "taxonId": "parnassius-apollo",
+    "zoneId": "zone-vanoise",
+    "statut": "non_estime",
+    "sourceId": "src-vanoise-fiche-apollon",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-pinus-sylvestris-vanoise",
+    "taxonId": "pinus-sylvestris",
+    "zoneId": "zone-vanoise",
+    "statut": "non_estime",
+    "sourceId": "src-vanoise-znieff-habitats",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-pyrrhocorax-graculus-vanoise",
+    "taxonId": "pyrrhocorax-graculus",
+    "zoneId": "zone-vanoise",
+    "statut": "non_estime",
+    "sourceId": "src-vanoise-fiche-chocard",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-aquila-chrysaetos-vanoise",
+    "taxonId": "aquila-chrysaetos",
+    "zoneId": "zone-vanoise",
+    "statut": "non_estime",
+    "sourceId": "src-vanoise-natura2000-fr8210032",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-rosalia-alpina-ecrins",
+    "taxonId": "rosalia-alpina",
+    "zoneId": "zone-ecrins",
+    "statut": "non_estime",
+    "sourceId": "src-ecrins-rosalie-alpine",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-larix-decidua-ecrins",
+    "taxonId": "larix-decidua",
+    "zoneId": "zone-ecrins",
+    "statut": "non_estime",
+    "sourceId": "src-ecrins-arbres-arbustes",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-pinus-uncinata-ecrins",
+    "taxonId": "pinus-uncinata",
+    "zoneId": "zone-ecrins",
+    "statut": "non_estime",
+    "sourceId": "src-ecrins-arbres-arbustes",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-pinus-cembra-ecrins",
+    "taxonId": "pinus-cembra",
+    "zoneId": "zone-ecrins",
+    "statut": "non_estime",
+    "sourceId": "src-ecrins-arbres-arbustes",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-fagus-sylvatica-ecrins",
+    "taxonId": "fagus-sylvatica",
+    "zoneId": "zone-ecrins",
+    "statut": "non_estime",
+    "sourceId": "src-ecrins-arbres-arbustes",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-lagopus-muta-ecrins",
+    "taxonId": "lagopus-muta",
+    "zoneId": "zone-ecrins",
+    "statut": "non_estime",
+    "sourceId": "src-ecrins-strategie-scientifique-2013",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-aquila-chrysaetos-ecrins",
+    "taxonId": "aquila-chrysaetos",
+    "zoneId": "zone-ecrins",
+    "statut": "non_estime",
+    "sourceId": "src-ecrins-strategie-scientifique-2013",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-alectoris-graeca-ecrins",
+    "taxonId": "alectoris-graeca",
+    "zoneId": "zone-ecrins",
+    "statut": "non_estime",
+    "sourceId": "src-ecrins-strategie-scientifique-2013",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-lyrurus-tetrix-ecrins",
+    "taxonId": "lyrurus-tetrix",
+    "zoneId": "zone-ecrins",
+    "statut": "non_estime",
+    "sourceId": "src-ecrins-strategie-scientifique-2013",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-gyps-fulvus-ecrins",
+    "taxonId": "gyps-fulvus",
+    "zoneId": "zone-ecrins",
+    "statut": "non_estime",
+    "sourceId": "src-ecrins-strategie-scientifique-2013",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-gypaetus-barbatus-ecrins",
+    "taxonId": "gypaetus-barbatus",
+    "zoneId": "zone-ecrins",
+    "statut": "non_estime",
+    "sourceId": "src-ecrins-strategie-scientifique-2013",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-circaetus-gallicus-ecrins",
+    "taxonId": "circaetus-gallicus",
+    "zoneId": "zone-ecrins",
+    "statut": "non_estime",
+    "sourceId": "src-ecrins-strategie-scientifique-2013",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-gypaetus-barbatus-mercantour",
+    "taxonId": "gypaetus-barbatus",
+    "zoneId": "zone-mercantour",
+    "statut": "non_estime",
+    "sourceId": "src-mercantour-dp-2024",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-parnassius-phoebus-mercantour",
+    "taxonId": "parnassius-phoebus",
+    "zoneId": "zone-mercantour",
+    "statut": "non_estime",
+    "sourceId": "src-mercantour-butterflies-europe",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-cicindela-gallica-mercantour",
+    "taxonId": "cicindela-gallica",
+    "zoneId": "zone-mercantour",
+    "statut": "non_estime",
+    "sourceId": "src-pnf-poster-galerie-vivant-insectes",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-pinus-cembra-mercantour",
+    "taxonId": "pinus-cembra",
+    "zoneId": "zone-mercantour",
+    "statut": "non_estime",
+    "sourceId": "src-mercantour-depliant-arbres",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-larix-decidua-mercantour",
+    "taxonId": "larix-decidua",
+    "zoneId": "zone-mercantour",
+    "statut": "non_estime",
+    "sourceId": "src-mercantour-depliant-arbres",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-abies-alba-mercantour",
+    "taxonId": "abies-alba",
+    "zoneId": "zone-mercantour",
+    "statut": "non_estime",
+    "sourceId": "src-mercantour-depliant-arbres",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-aquila-chrysaetos-mercantour",
+    "taxonId": "aquila-chrysaetos",
+    "zoneId": "zone-mercantour",
+    "statut": "non_estime",
+    "sourceId": "src-mercantour-zps-fr9310035",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-lyrurus-tetrix-mercantour",
+    "taxonId": "lyrurus-tetrix",
+    "zoneId": "zone-mercantour",
+    "statut": "non_estime",
+    "sourceId": "src-mercantour-zps-fr9310035",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-lagopus-muta-mercantour",
+    "taxonId": "lagopus-muta",
+    "zoneId": "zone-mercantour",
+    "statut": "non_estime",
+    "sourceId": "src-mercantour-zps-fr9310035",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-parnassius-apollo-mercantour",
+    "taxonId": "parnassius-apollo",
+    "zoneId": "zone-mercantour",
+    "statut": "non_estime",
+    "sourceId": "src-mercantour-depliant-especes-emblematiques",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-tetrao-urogallus-pyrenees",
+    "taxonId": "tetrao-urogallus",
+    "zoneId": "zone-pyrenees",
+    "statut": "non_estime",
+    "sourceId": "src-pyrenees-avis-cnpn-grand-tetras",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-parnassius-apollo-pyrenees",
+    "taxonId": "parnassius-apollo",
+    "zoneId": "zone-pyrenees",
+    "statut": "non_estime",
+    "sourceId": "src-pyrenees-liste-rouge-papillons-2012",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-pinus-uncinata-pyrenees",
+    "taxonId": "pinus-uncinata",
+    "zoneId": "zone-pyrenees",
+    "statut": "non_estime",
+    "sourceId": "src-pyrenees-fiche-milieux-forestiers",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-fagus-sylvatica-pyrenees",
+    "taxonId": "fagus-sylvatica",
+    "zoneId": "zone-pyrenees",
+    "statut": "non_estime",
+    "sourceId": "src-pyrenees-fiche-milieux-forestiers",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-abies-alba-pyrenees",
+    "taxonId": "abies-alba",
+    "zoneId": "zone-pyrenees",
+    "statut": "non_estime",
+    "sourceId": "src-pyrenees-fiche-milieux-forestiers",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-aquila-chrysaetos-pyrenees",
+    "taxonId": "aquila-chrysaetos",
+    "zoneId": "zone-pyrenees",
+    "statut": "non_estime",
+    "sourceId": "src-pyrenees-depliant-officiel",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-gyps-fulvus-pyrenees",
+    "taxonId": "gyps-fulvus",
+    "zoneId": "zone-pyrenees",
+    "statut": "non_estime",
+    "sourceId": "src-pyrenees-depliant-officiel",
+    "dateEstimation": "2026-12-04"
+  },
+  {
+    "id": "occ-neophron-percnopterus-pyrenees",
+    "taxonId": "neophron-percnopterus",
+    "zoneId": "zone-pyrenees",
+    "statut": "non_estime",
+    "sourceId": "src-pyrenees-suivi-especes-2019",
+    "dateEstimation": "2026-12-04",
+    "indiceSignalement": {
+      "nombreObservations": 175,
+      "premiereAnnee": 1968,
+      "derniereAnnee": 2026
+    }
+  },
+  {
+    "id": "occ-milvus-milvus-pyrenees",
+    "taxonId": "milvus-milvus",
+    "zoneId": "zone-pyrenees",
+    "statut": "non_estime",
+    "sourceId": "src-pyrenees-bilan-cop-2020",
+    "dateEstimation": "2026-12-04",
+    "indiceSignalement": {
+      "nombreObservations": 1544,
+      "premiereAnnee": 1975,
+      "derniereAnnee": 2026
+    }
+  },
+  {
+    "id": "occ-rosalia-alpina-pyrenees",
+    "taxonId": "rosalia-alpina",
+    "zoneId": "zone-pyrenees",
+    "statut": "non_estime",
+    "sourceId": "gbif-occ-rosalia-alpina-pyrenees",
+    "dateEstimation": "2026-12-04",
+    "indiceSignalement": {
+      "nombreObservations": 99,
+      "premiereAnnee": 2001,
+      "derniereAnnee": 2026
+    }
   }
 ]

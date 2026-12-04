@@ -791,3 +791,257 @@ Zone portée de 9 à 10 espèces — objectif atteint. (*Columba palumbus*, 1567
 occurrences, aussi vérifié et solide, mais écarté au profit de la chouette
 hulotte, plus caractéristique d'une forêt légendaire que le pigeon ramier —
 choix éditorial, pas une question de source.)
+
+## Complément 2026-12-04 — Parc national de Port-Cros et Parc national de la Vanoise (complément espèces)
+
+Objectif : porter ces deux parcs nationaux à 10+ espèces chacun (portée du jeu
+vers les 8 parcs nationaux métropolitains), en comblant en priorité l'absence
+totale d'insecte nommé à Port-Cros et l'absence d'essence feuillue/pin à feuilles
+à la Vanoise. Méthode : site officiel du parc, INPN, GBIF/Natura 2000 — jamais de
+fréquence inventée.
+
+### Parc national de Port-Cros (43.004167, 6.395278) — +3 espèces (7 → 10)
+
+| Nom scientifique | Nom français | Catégorie | Statut/rareté (sourcé) | Source |
+|---|---|---|---|---|
+| *Romulea florentii* Moret | Romulée de Florent | plante (herbier) | Vulnérable (liste rouge régionale et nationale de la flore vasculaire) ; enjeu « Très Fort » dans la hiérarchisation PACA/territoire du parc ; endémique varoise (Port-Cros, Levant, Cap Bénat) | [Fiche espèce — Romulée de Florent, portcros-parcnational.fr](https://www.portcros-parcnational.fr/fr/des-connaissances/patrimoine-naturel/la-flore/flore-vasculaire/romulee-de-florent) ; [Quelques espèces de flore vasculaire patrimoniales (PNPC)](https://www.portcros-parcnational.fr/sites/portcros-parcnational.fr/files/2024-02/Quelques%20espe%CC%80ces%20de%20flore%20vasculaire%20patrimoniales%20BGD.pdf) (consultés 2026-12-04) |
+| *Staphisagria requienii* (DC.) Spach [= *Delphinium requienii* DC.] | Dauphinelle de Requien | plante (herbier) | Endémique stricte de l'archipel des îles d'Hyères (dont Port-Cros/Porquerolles) ; citée par le parc parmi les espèces remarquables de sa flore vasculaire | [Page officielle « Flore vasculaire », portcros-parcnational.fr](https://www.portcros-parcnational.fr/fr/des-connaissances/patrimoine-naturel/la-flore/flore-vasculaire) (consulté 2026-12-04) |
+| *Gryllotalpa septemdecimchromosomica* Ortiz, 1958 | Courtilière provençale | insecte | Fort enjeu de conservation (étude zones humides littorales du parc, 2021) ; espèce hygrophile signalée à Ramatuelle (Pampelonne) et Porquerolles ; seulement 3 observations sur 2 communes, 2016-2019, selon le portail biodiversité du parc | [Étude zones humides littorales (PNPC)](https://www.portcros-parcnational.fr/sites/portcros-parcnational.fr/files/09_morra-zone_humide.pdf) ; [Portail biodiversité du parc — fiche espèce](https://biodiversite.portcros-parcnational.fr/espece/65898) (consultés 2026-12-04) |
+
+Limites : le lépidoptère protégé évoqué dans la section initiale (181 lépidoptères
+nocturnes recensés sur l'île) n'a toujours pas de nom d'espèce individuel
+accessible — non ajouté. Romulea columnae et Romulea rollii (pelouses à romulées
+de Port-Cros, citées par PIM Atlas) repérées mais non retenues faute de fiche de
+statut propre trouvée dans le temps alloué.
+
+### Parc national de la Vanoise (45.3333, 6.83333) — +4 espèces (7 → 11)
+
+| Nom scientifique | Nom français | Catégorie | Statut/rareté (sourcé) | Source |
+|---|---|---|---|---|
+| *Parnassius apollo* (Linnaeus, 1758) | Apollon | insecte | Espèce emblématique des montagnes européennes, en recul en France au XXe siècle ; le parc lui consacre une fiche dédiée (observations en vol signalées jusqu'à environ 4000 m d'altitude) | [Fiche Apollon (PNV)](https://vanoise-parcnational.fr/sites/vanoise-parcnational.fr/files/2024-06/Apollon.pdf) (consulté 2026-12-04) |
+| *Pinus sylvestris* L. | Pin sylvestre | arbre | Pinède à *Pinus sylvestris* identifiée comme habitat du parc (inventaire habitats, 1998) | [Fiche habitat ZNIEFF/INPN du territoire du parc](https://inpn.mnhn.fr/zone/znieff/820031312/tab/habitats) (consulté 2026-12-04) |
+| *Pyrrhocorax graculus* (Linnaeus, 1766) | Chocard à bec jaune | oiseau | Le parc lui consacre une fiche espèce dédiée (2024), décrivant ses mœurs grégaires et sa fidélité aux sites de nidification sur falaise | [Fiche Chocard à bec jaune 2024 (PNV)](https://vanoise-parcnational.fr/sites/vanoise-parcnational.fr/files/2024-06/Chocard%20%C3%A0%20bec%20jaune%202024.pdf) (consulté 2026-12-04) |
+| *Aquila chrysaetos* (Linnaeus, 1758) | Aigle royal | oiseau | Une vingtaine de couples fréquentent régulièrement le site Natura 2000 « La Vanoise » comme territoire de chasse | [Fiche site Natura 2000 FR8210032 — La Vanoise (INPN)](https://inpn.mnhn.fr/site/natura2000/FR8210032) (consulté 2026-12-04) |
+
+Limites : aucune essence franchement feuillue (au sens arbre à feuilles larges,
+caduques) trouvée pour ce parc d'altitude — *Pinus sylvestris* reste un conifère,
+mais apporte une 4ᵉ essence distincte des trois déjà présentes (mélèze, pin
+cembro, épicéa). Bouquetin et chamois documentés mais hors des 3 catégories du
+jeu.
+
+### Résumé pour intégration (`data/real/`)
+
+| Parc | Avant | Après | Espèces ajoutées |
+|---|---|---|---|
+| Port-Cros | 7 | 10 | Romulée de Florent, Dauphinelle de Requien, Courtilière provençale |
+| Vanoise | 7 | 11 | Apollon, Pin sylvestre, Chocard à bec jaune, Aigle royal |
+
+## Complément 2026-12-04 — Parc national des Cévennes et Calanques (complément espèces)
+
+Objectif : amener ces deux parcs (très orientés oiseaux dans la recherche initiale,
+section « Parcs nationaux (11) ») à 10-13 espèces en rééquilibrant vers les arbres
+et surtout les insectes, quasi absents des deux listes initiales.
+
+### Parc national des Cévennes — +2 espèces (8 → 10)
+
+Site officiel du parc (source de zone potentielle) : https://www.cevennes-parcnational.fr/
+
+| Nom scientifique | Nom français | Catégorie | Statut/rareté (sourcé) | Source |
+|---|---|---|---|---|
+| *Arcyptera microptera carpentieri* Azam, 1907 | Arcyptère cévenole | insecte | Espèce représentative officielle du parc (poster réseau « La Galerie du vivant », OFB/Parcs nationaux de France) ; sous-espèce endémique des Grands Causses languedociens, restreinte à la France | [Poster La Galerie du vivant — insectes](https://preprod4-pnf.parcsnationaux.fr/sites/parcsnationaux.fr/files/documents/downloads/poster_la-galerie-du-vivant_1-les-insectes_bat.pdf) (consulté 2026-12-04) |
+| *Fagus sylvatica* L., 1753 | Hêtre | arbre | 42 % du peuplement de la forêt domaniale de l'Aigoual (massif cévenol, au sein du parc), selon le document d'aménagement forestier | [Délibération d'aménagement de la forêt de l'Aigoual (PNC)](https://www3.cevennes-parcnational.fr/sites/cevennes-parcnational.fr/files/raa/delib_20170067_amenagement_foret_aigoual.pdf) (consulté 2026-12-04) |
+
+Limites : *Osmoderma eremita* (pique-prune) seulement annoncé comme sujet d'étude
+d'habitat dans le bilan faune-flore 2020 du parc, pas de présence confirmée — non
+retenu. *Lucanus cervus* (lucane cerf-volant) trouvé seulement via une fiche de parc
+voisin (Haut-Languedoc), pas de confirmation propre aux Cévennes — non retenu.
+*Abies alba* (sapin pectiné, 14 % du peuplement de l'Aigoual avec le sapin de
+Nordmann) aurait pu être ajouté mais écarté pour ne pas dupliquer deux arbres de la
+même forêt précise alors qu'un seul (le hêtre, largement dominant) suffit à l'objectif.
+
+### Parc national des Calanques — +4 espèces (6 → 10)
+
+Site officiel du parc (source de zone potentielle) : https://calanques-parcnational.fr/
+
+| Nom scientifique | Nom français | Catégorie | Statut/rareté (sourcé) | Source |
+|---|---|---|---|---|
+| *Pistacia lentiscus* L., 1753 | Lentisque | arbre/arbuste | 3340 occurrences GBIF dans un rayon de 20 km (quelques-unes anciennes, la majorité 1900-2026) — composant très abondant du maquis/garrigue calcaire | GBIF occurrence/search, geoDistance 20km (consulté 2026-12-04) |
+| *Arbutus unedo* L., 1753 | Arbousier | arbre/arbuste | 1005 occurrences GBIF dans un rayon de 20 km (majorité 1900-2026) | GBIF occurrence/search, geoDistance 20km (consulté 2026-12-04) |
+| *Charaxes jasius* (Linnaeus, 1767) | Pacha à deux queues (nymphale de l'arbousier) | insecte | 555 occurrences GBIF dans un rayon de 20 km (1885-2026) ; chenille inféodée à l'arbousier, présent dans le parc (ci-dessus) | GBIF occurrence/search, geoDistance 20km (consulté 2026-12-04) |
+| *Monticola solitarius* (Linnaeus, 1758) | Monticole bleu (merle bleu) | oiseau | Fiche espèce officielle du parc (falaises et îles) ; ~10 couples nicheurs recensés en 1991 sur les îles marseillaises (IBA BirdLife), LC | [Fiche « Monticole bleu » (PNCal)](https://calanques-parcnational.fr/fr/monticole-bleu) ; [BirdLife IBA factsheet](https://datazone.birdlife.org/site/factsheet/iles-marseillaises:-maire-jarron-jarre-riou-calseraigne-congloue-et-pomègues-iba-france/details) (consultés 2026-12-04) |
+
+Limites : *Arenaria provincialis* (Sabline de Provence), seule plante de l'annexe II
+Habitats-Faune-Flore du site Natura 2000 FR9301602, écartée car c'est une plante
+herbacée endémique, pas un arbre — ne correspond pas à la catégorie "feuille" du jeu
+(collectible-feuille = arbre à ce jour). Liste nominative complète des 57 espèces
+d'intérêt communautaire des 3 sites Natura 2000 du parc non trouvée en accès direct
+(document d'objectifs volumineux, tableaux non extraits ici) : une passe ultérieure
+avec accès à ces tableaux (notamment chiroptères et lépidoptères) enrichirait encore
+ce parc. *Tichodroma muraria* (tichodrome échelette) a une fiche officielle du parc
+mais sans effectif chiffré trouvé — non retenu par prudence (déjà présent par
+ailleurs dans data/real/ pour une autre zone alpine).
+
+Total après cette passe : Cévennes 10 espèces, Calanques 10 espèces.
+
+## Complément 2026-12-04 — Parc national de forêts (complément espèces)
+
+Ce parc n'avait qu'une seule espèce sourcée (Cigogne noire), marqué « très partiel,
+à compléter en priorité ». Recherche web uniquement (pas d'accès direct aux PDF du
+plan de gestion RI ni à la fiche INPN FR3500004, malgré plusieurs tentatives) : les
+espèces ci-dessous viennent de sources alternatives mais toutes officielles/vérifiées
+— rapport annuel du parc, enquête participative du parc, et fiche KBA/IBA du site
+« Forêt de Châtillon et environs », qui recoupe une partie du territoire du parc
+(massif de Châtillon).
+
+| Nom scientifique | Nom français | Catégorie | Statut/rareté (sourcé) | Source |
+|---|---|---|---|---|
+| *Picus canus* | Pic cendré | oiseau | Premier état des lieux des connaissances mené en 2024-2025 : 179 points d'écoute prospectés en forêt domaniale de Châtillon, espèce contactée sur 32 points + 10 contacts opportunistes | [Rapport d'activité 2024 du Parc national de forêts (PNFOR22)](https://forets-parcnational.fr/sites/forets-parcnational.fr/files/2025-12/PNFOR22-Rapport-activit%C3%A9-2024-251113_BD.pdf) (consulté 2026-12-04) |
+| *Accipiter gentilis* | Autour des palombes | oiseau | Premier bilan des connaissances sur le territoire du parc réalisé en 2024 (même rapport) | idem (consulté 2026-12-04) |
+| *Glaucidium passerinum* | Chouette chevêchette | oiseau | Premier bilan des connaissances sur le territoire du parc réalisé en 2024 (même rapport) | idem (consulté 2026-12-04) |
+| *Dryocopus martius* | Pic noir | oiseau | Présent dans la liste « autres espèces » du site « Forêt de Châtillon et environs », qui couvre le massif de Châtillon (cœur du parc) | [Fiche KBA — Forêt de Châtillon et environs (site 2185)](https://www.keybiodiversityareas.org/site/factsheet/2185/assessment) (consulté 2026-12-04) |
+| *Dendrocoptes medius* | Pic mar | oiseau | Idem, même fiche KBA (ex-ZICO FR141, critères historiques B2/C6) | idem (consulté 2026-12-04) |
+| *Aegolius funereus* | Chouette de Tengmalm | oiseau | Idem, même fiche KBA — espèce distincte de la Chouette chevêchette ci-dessus | idem (consulté 2026-12-04) |
+| *Euphydryas maturna* | Damier du frêne | insecte | Un des 5 papillons les plus menacés de France (UICN) ; enquête participative dédiée menée par le parc avec les Conservatoires d'espaces naturels de Champagne-Ardenne et de Bourgogne (2022-2023) pour cartographier sa répartition sur le territoire | [Enquête Damier du frêne — PNFOR/SHNA, 2022](https://papillons.pnaopie.fr/wp-content/uploads/2022/06/Enquete_damier_du_frene_pnfor-shna-2022.pdf) ; [Plaquette enquête 2023](https://www2.forets-parcnational.fr/sites/forets-parcnational.fr/files/2023-05/Plaquette%20enqu%C3%AAte%202023_v2.pdf) (consultés 2026-12-04) |
+| *Quercus robur* | Chêne pédonculé | arbre | Une des 16 essences les plus fréquentes recensées par le guide officiel des essences forestières du parc | [Guide des essences forestières du Parc national de forêts (PNFOR03-05)](https://www.forets-parcnational.fr/sites/forets-parcnational.fr/files/2023-10/PNFOR03-05-GUIDE-ESSENCES-FORESTIERES-BDEF.pdf) (consulté 2026-12-04) |
+| *Quercus petraea* | Chêne sessile | arbre | Idem, même guide officiel | idem (consulté 2026-12-04) |
+| *Fagus sylvatica* | Hêtre commun | arbre | Idem, même guide officiel — essence dominante des hêtraies-chênaies du parc | idem (consulté 2026-12-04) |
+
+Site officiel du parc (pour une future source de zone) : [forets-parcnational.fr](https://www.forets-parcnational.fr/) —
+établissement public, réutilisation des informations publiques (citation de la
+source requise, contenus éditoriaux/photographiques protégés non repris ici).
+
+Limites : pas d'accès direct au PDF du plan de gestion de la réserve intégrale
+(PNFOR09) ni à la fiche Natura 2000 FR3500004 dans cette recherche (recherche web
+seulement) — une passe ultérieure avec accès direct à ces documents compléterait
+probablement encore ce parc (lucane cerf-volant, grand capricorne et autres
+coléoptères saproxyliques évoqués comme plausibles pour ce type de forêt mais
+**non retenus**, faute de confirmation nominative pour ce parc précis). Pic noir,
+précédemment jugé « à vérifier » dans ce document, est maintenant confirmé via la
+fiche KBA. Cerf, chevreuil, sanglier et chat forestier mentionnés par le parc mais
+hors des 3 catégories du jeu.
+
+Total après cette passe : Parc national de forêts 11 espèces (1 existante + 10
+nouvelles : 6 oiseaux, 1 insecte, 3 arbres).
+
+## Complément 2026-12-04 — Parc national des Écrins (complément espèces)
+
+Parc le plus pauvre en données du document avec le Parc national de forêts avant
+cette passe (1 seule espèce : *Rosalia alpina*). Méthode : page officielle
+« Arbres et arbustes » du parc (ecrins-parcnational.fr) pour les essences, et
+surtout la **Stratégie scientifique du Parc national des Écrins** (document
+officiel validé par le conseil d'administration le 08/03/2013, PDF :
+https://www.parcsnationaux.fr/sites/parcsnationaux.fr/files/available_docs/strategie_scientifique_ecrins.pdf,
+consulté 2026-12-04), qui liste nommément les « oiseaux prioritaires de la ZPS
+Écrins » — citation exacte extraite du PDF (page « Connaissances biologiques et
+fonctionnelles des espèces ») :
+
+> « des oiseaux prioritaires de la ZPS Ecrins : le lagopède alpin (enjeux
+> prioritaires), l'aigle royal, la chevêchette d'Europe, la chouette de
+> Tengmalm, le crave à bec rouge, la gélinotte des bois, le gypaète barbu, la
+> perdrix bartavelle, le tétras-lyre, le vautour fauve (enjeux forts), le
+> circaète Jean-le-Blanc et le pic noir (enjeux faibles) […] d'espèces à
+> l'annexe II de la Directive Habitats […] la rosalie des Alpes »
+
+Ce même document reconfirme donc indépendamment la *Rosalia alpina* déjà en jeu
+pour ce parc (annexe II Directive Habitats, citée nommément pour la ZPS/le
+territoire Écrins), en plus de la source poster déjà citée.
+
+Tentative d'accès à l'atlas Biodiv'Écrins (biodiversite.ecrins-parcnational.fr,
+>500 000 observations, 4077 espèces) : un jeu de données ouvert existe
+(data.gouv.fr, « Description des espèces de faune et flore du Parc national des
+Écrins », licence CC-BY, fichiers CSV/JSON de 1,7-2,5 Mo) mais sans documentation
+de colonnes et sans confirmation d'un champ nom d'espèce exploitable dans le
+temps alloué à cette recherche — non exploité ici, piste pour une passe
+ultérieure avec extraction dédiée.
+
+Espèces ajoutées (4 arbres, 7 oiseaux) :
+
+| Nom scientifique | Nom français | Catégorie | Statut/rareté (sourcé) | Source |
+|---|---|---|---|---|
+| *Larix decidua* Mill., 1768 | Mélèze d'Europe | arbre | Profilé par la fiche officielle « Arbres et arbustes » du parc ; arbre pionnier d'altitude (description du parc) | [ecrins-parcnational.fr/.../meleze-deurope](https://www.ecrins-parcnational.fr/explorer-comprendre/flore/arbres-et-arbustes/meleze-deurope) (consulté 2026-12-04) |
+| *Pinus uncinata* Ramond ex DC., 1805 | Pin à crochets | arbre | Profilé par la fiche officielle « Arbres et arbustes » du parc ; prend le relais du pin sylvestre en altitude | [ecrins-parcnational.fr/.../pin-crochets](https://www.ecrins-parcnational.fr/explorer-comprendre/flore/arbres-et-arbustes/pin-crochets) (consulté 2026-12-04) |
+| *Pinus cembra* L., 1753 | Pin cembro | arbre | Profilé par la fiche officielle « Arbres et arbustes » du parc ; se rencontre de 1400 à 2500 m (espèce du subalpin supérieur, info générale non spécifique au parc) | [ecrins-parcnational.fr/.../pin-cembro](https://www.ecrins-parcnational.fr/explorer-comprendre/flore/arbres-et-arbustes/pin-cembro) (consulté 2026-12-04) |
+| *Fagus sylvatica* L., 1753 (déjà en jeu, autre zone) | Hêtre des forêts | arbre | Profilé par la fiche officielle « Arbres et arbustes » du parc | [ecrins-parcnational.fr/.../hetre-des-forets](https://www.ecrins-parcnational.fr/explorer-comprendre/flore/arbres-et-arbustes/hetre-des-forets) (consulté 2026-12-04) |
+| *Lagopus muta* (Montin, 1776) (déjà en jeu, autre zone) | Lagopède alpin | oiseau | Oiseau prioritaire de la ZPS Écrins, « enjeux prioritaires » (le plus élevé de la liste citée) | Stratégie scientifique PNE 2013 (ci-dessus) |
+| *Aquila chrysaetos* (Linnaeus, 1758) (déjà en jeu, autre zone) | Aigle royal | oiseau | Oiseau prioritaire de la ZPS Écrins ; comptages de population menés par le parc (mentionné en annexe méthodologique du même document) | Stratégie scientifique PNE 2013 (ci-dessus) |
+| *Alectoris graeca* (Meisner, 1804) | Perdrix bartavelle | oiseau | Oiseau « à enjeux forts » de la ZPS Écrins ; quasi menacée (NT) sur la liste rouge France des oiseaux nicheurs (2016), déclin ~20 % en moins de 15 ans | Stratégie scientifique PNE 2013 (ci-dessus) ; [Liste rouge France oiseaux nicheurs 2016 (UICN)](https://uicn.fr/wp-content/uploads/2016/09/Liste-rouge-Oiseaux-de-France-metropolitaine.pdf) (consulté 2026-12-04) |
+| *Lyrurus tetrix* (Linnaeus, 1758) (déjà en jeu, autre zone) | Tétras-lyre | oiseau | Oiseau « à enjeux forts » de la ZPS Écrins | Stratégie scientifique PNE 2013 (ci-dessus) |
+| *Gyps fulvus* (Hablizl, 1783) (déjà en jeu, autre zone) | Vautour fauve | oiseau | Oiseau « à enjeux forts » de la ZPS Écrins, bénéficiant d'un plan national d'actions | Stratégie scientifique PNE 2013 (ci-dessus) |
+| *Gypaetus barbatus* (Linnaeus, 1758) (déjà en jeu, autre zone) | Gypaète barbu | oiseau | Cité parmi les oiseaux prioritaires de la ZPS Écrins ; bénéficie par ailleurs d'un plan national d'actions (statut détaillé déjà sourcé pour d'autres zones) | Stratégie scientifique PNE 2013 (ci-dessus) |
+| *Circaetus gallicus* (J.F. Gmelin, 1788) (déjà en jeu, autre zone) | Circaète Jean-le-Blanc | oiseau | Oiseau prioritaire de la ZPS Écrins, « enjeux faibles » | Stratégie scientifique PNE 2013 (ci-dessus) |
+
+Limites : les pages espèces individuelles du parc (arbres) ne donnent pas de
+fréquence/abondance propre au parc (seulement une description générale de
+l'espèce) — statut noté en conséquence comme « profilé par la fiche officielle »
+plutôt qu'un chiffre d'abondance inventé. Chevêchette d'Europe, chouette de
+Tengmalm, crave à bec rouge, gélinotte des bois et pic noir sont nommément cités
+comme oiseaux prioritaires de la ZPS Écrins dans le même document mais **non
+retenus ici** faute de palier d'enjeu individuel clairement distingué dans
+l'extrait exploité (contrairement au lagopède alpin, au trio « enjeux forts » et
+au duo « enjeux faibles ») — bons candidats pour une passe ultérieure. Érable
+sycomore, genévrier nain, alisier blanc et rhododendron ferrugineux également
+profilés par la fiche « Arbres et arbustes » du parc mais non retenus (déjà 4
+arbres ajoutés, priorité donnée aux oiseaux pour cette passe). Aucun nouvel
+insecte trouvé au-delà de la rosalie des Alpes déjà en jeu — champ à
+rouvrir via l'atlas Biodiv'Écrins (voir ci-dessus).
+
+Total après cette passe : Parc national des Écrins 12 espèces (1 existante + 11
+nouvelles : 7 oiseaux, 4 arbres).
+
+## Complément 2026-12-03 — Parc national du Mercantour et des Pyrénées (complément espèces)
+
+Correction préalable : contrairement à ce qu'indiquait la section « Prochaines
+étapes » au moment de lancer cette recherche, le Parc national des Pyrénées
+avait déjà un insecte sourcé (*Parnassius apollo*, Apollon) — l'ajout ci-dessous
+porte donc sur l'équilibrage général des catégories, pas sur un manque total
+d'insecte.
+
+### Parc national du Mercantour — +4 espèces (6 → 10)
+
+Site officiel retenu pour une future source de zone :
+https://mercantour-parcnational.fr/
+
+| Nom scientifique | Nom français | Catégorie | Statut/rareté (sourcé) | Source |
+|---|---|---|---|---|
+| *Aquila chrysaetos* | Aigle royal | oiseau | 25-30 couples recensés (2019) ; selon le DOCOB (2007), la totalité du site est occupée par l'espèce ; 1965 occurrences GBIF dans un rayon de 20 km (France) | [Fiche ZPS FR9310035 (DREAL PACA/LPO PACA, 2019)](https://www.dre.paca.developpement-durable.gouv.fr/IMG/pdf/zps_fr9310035_mercantour_.pdf) ; comptage [GBIF](https://api.gbif.org/v1/occurrence/search?scientificName=Aquila%20chrysaetos&geoDistance=44.166667,7.083333,20km&country=FR) (consultés 2026-12-03) |
+| *Lyrurus tetrix* | Tétras lyre | oiseau | 500-1000 mâles chanteurs (fourchette haute 6700-9830 selon la fiche) ; en limite d'aire de répartition sur le site selon le DOCOB ; 2347 occurrences GBIF dans un rayon de 20 km | [Fiche ZPS FR9310035](https://www.dre.paca.developpement-durable.gouv.fr/IMG/pdf/zps_fr9310035_mercantour_.pdf) ; comptage [GBIF](https://api.gbif.org/v1/occurrence/search?scientificName=Lyrurus%20tetrix&geoDistance=44.166667,7.083333,20km&country=FR) (consultés 2026-12-03) |
+| *Lagopus muta* | Lagopède alpin | oiseau | Nicheur certain sur le site (fiche ZPS, qui le regroupe avec la perdrix bartavelle et le tétras-lyre) ; 337 occurrences GBIF dans un rayon de 20 km | [Fiche ZPS FR9310035](https://www.dre.paca.developpement-durable.gouv.fr/IMG/pdf/zps_fr9310035_mercantour_.pdf) ; comptage [GBIF](https://api.gbif.org/v1/occurrence/search?scientificName=Lagopus%20muta&geoDistance=44.166667,7.083333,20km&country=FR) (consultés 2026-12-03) |
+| *Parnassius apollo* | Apollon | insecte | Une des « 10 espèces emblématiques » officielles du parc (dépliant dédié) ; 1314 occurrences GBIF dans un rayon de 20 km | [Dépliant 10 espèces emblématiques du Mercantour](https://mercantour-parcnational.fr/sites/mercantour-parcnational.fr/files/2024-01/D%C3%A9pliant%2010%20Especes%20embl%C3%A9matiques%20du%20Mercantour.pdf) ; comptage [GBIF](https://api.gbif.org/v1/occurrence/search?scientificName=Parnassius%20apollo&geoDistance=44.166667,7.083333,20km&country=FR) (consultés 2026-12-03) |
+
+Limites : les comptages GBIF ci-dessus sont filtrés sur la France entière dans un
+rayon de 20 km autour du centre approximatif du parc, pas sur son périmètre
+officiel exact (parc étendu et fragmenté sur plusieurs massifs alpins) — voir
+la limite déjà documentée pour ce type de source dans data/AUDIT_SOURCES.md.
+Les PDF de la fiche ZPS et du dépliant officiel ont été lus via les extraits
+retournés par la recherche web (le serveur refuse l'accès direct en
+téléchargement, HTTP 403) ; les chiffres cités sont ceux que ces extraits
+donnent explicitement, aucun n'a été estimé ou arrondi.
+
+Total après cette passe : Parc national du Mercantour 10 espèces (6 existantes
++ 4 nouvelles : 3 oiseaux, 1 insecte).
+
+### Parc national des Pyrénées — +5 espèces (5 → 10)
+
+Site officiel retenu pour une future source de zone :
+https://www.pyrenees-parcnational.fr/
+
+| Nom scientifique | Nom français | Catégorie | Statut/rareté (sourcé) | Source |
+|---|---|---|---|---|
+| *Aquila chrysaetos* | Aigle royal | oiseau | Cité parmi les grands rapaces emblématiques du parc (dépliant officiel) ; 470 occurrences GBIF dans un rayon de 20 km (France) | [Dépliant officiel PNP](https://www3.pyrenees-parcnational.fr/sites/pyrenees-parcnational.fr/files/2024-12/PNP-FR-BD.pdf) ; comptage [GBIF](https://api.gbif.org/v1/occurrence/search?scientificName=Aquila%20chrysaetos&geoDistance=42.8275,-0.175833,20km&country=FR) (consultés 2026-12-03) |
+| *Gyps fulvus* | Vautour fauve | oiseau | Cité parmi les grands rapaces emblématiques du parc (dépliant officiel) ; 3033 occurrences GBIF dans un rayon de 20 km | [Dépliant officiel PNP](https://www3.pyrenees-parcnational.fr/sites/pyrenees-parcnational.fr/files/2024-12/PNP-FR-BD.pdf) ; comptage [GBIF](https://api.gbif.org/v1/occurrence/search?scientificName=Gyps%20fulvus&geoDistance=42.8275,-0.175833,20km&country=FR) (consultés 2026-12-03) |
+| *Neophron percnopterus* | Vautour percnoptère | oiseau | Suivi (reproduction/quiétude) cité parmi les priorités de suivi espèces du parc ; 175 occurrences GBIF dans un rayon de 20 km, période 1968-2026 | [Présentation suivi espèces du parc (2019)](https://www.pyrenees-parcnational.fr/sites/pyrenees-parcnational.fr/files/available_docs/cspnp_20191129_presentation_suivi_espece_et_longterme_mode_de_compatibilite.pdf) ; comptage [GBIF](https://api.gbif.org/v1/occurrence/search?scientificName=Neophron%20percnopterus&geoDistance=42.8275,-0.175833,20km&country=FR&facet=year&facetLimit=300) (consultés 2026-12-03) |
+| *Milvus milvus* | Milan royal | oiseau | Cité parmi le travail ornithologique du parc (bilan COP 2020) ; 1544 occurrences GBIF dans un rayon de 20 km, période 1975-2026 | [Bilan COP 2020 — PNP](https://www.pyrenees-parcnational.fr/sites/pyrenees-parcnational.fr/files/available_docs/bilan_cop_2020_-_parc_national_des_pyrenees.pdf) ; comptage [GBIF](https://api.gbif.org/v1/occurrence/search?scientificName=Milvus%20milvus&geoDistance=42.8275,-0.175833,20km&country=FR&facet=year&facetLimit=300) (consultés 2026-12-03) |
+| *Rosalia alpina* | Rosalie des Alpes | insecte | Protégée (annexe II directive Habitats 92/43/CEE) ; déjà utilisée comme espèce du Parc national des Écrins dans le jeu, présence confirmée ici aussi par 99 occurrences GBIF dans un rayon de 20 km, période ~2001-2026 | Comptage [GBIF](https://api.gbif.org/v1/occurrence/search?scientificName=Rosalia%20alpina&geoDistance=42.8275,-0.175833,20km&country=FR&facet=year&facetLimit=300) (consulté 2026-12-03) |
+
+Limites : les comptages GBIF ci-dessus sont filtrés sur la France entière dans
+un rayon de 20 km autour du centre approximatif du parc, pas sur son périmètre
+officiel exact. La mention du suivi du vautour percnoptère provient d'une
+présentation de 2019 sur les priorités de suivi du parc (groupée avec d'autres
+rapaces) ; le chiffre GBIF est le point de sourcing le plus solide pour cette
+espèce ici. Desman des Pyrénées, isard, marmotte des Alpes, loup et ours brun
+très documentés par le parc mais hors des 3 catégories du jeu (pas d'arbre
+feuillu supplémentaire trouvé au-delà des 3 déjà en jeu — hêtre, sapin pectiné,
+pin à crochets — dans le temps alloué à cette recherche).
+
+Total après cette passe : Parc national des Pyrénées 10 espèces (5 existantes
++ 5 nouvelles : 4 oiseaux, 1 insecte).

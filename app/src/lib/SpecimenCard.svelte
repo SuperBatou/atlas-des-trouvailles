@@ -9,7 +9,7 @@
     RARETE_CSS_VAR,
   } from './content';
   import { illustrationForCollectible } from './illustrations';
-  import { duplicateSellPrice, rareteRank } from './economy';
+  import { effectiveSellPrice, rareteRank } from './economy';
   import { game } from './gameState.svelte';
   import Icon from './Icon.svelte';
 
@@ -49,7 +49,7 @@
   const illustration = $derived(illustrationForCollectible(collectibleId));
   // Valeur de vente visible dès "claimed" : c'est justement sur le plan de travail,
   // avant rangement, que ce chiffre aide à décider ranger vs. vendre au comptoir.
-  const prixVente = $derived(duplicateSellPrice(rarete));
+  const prixVente = $derived(effectiveSellPrice(rarete, game.upgrades.expertiseLevel));
   // "claimed" recouvre deux cas très différents pour le joueur : le tout premier
   // exemplaire (à ranger, débloquera la fiche) ou un doublon d'une espèce déjà
   // rangée ailleurs (qui ne peut plus être rangé, seulement vendu). Le distinguer

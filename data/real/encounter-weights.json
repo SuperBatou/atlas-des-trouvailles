@@ -766,5 +766,677 @@
     "poidsLudique": 40,
     "rareteAffichee": "commun",
     "notes": "Poids provisoire, non calibré par simulation. 127 occurrences GBIF (1968-2026), rayon 15 km."
+  },
+  {
+    "id": "ew-gyps-fulvus-cevennes",
+    "occurrenceEstimateId": "occ-gyps-fulvus-cevennes",
+    "collectibleTypeId": "plume-vautour-fauve",
+    "poidsLudique": 15,
+    "rareteAffichee": "peu_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Réintroduit dans le parc depuis 1970, population suivie annuellement (bilan faune-flore 2022)."
+  },
+  {
+    "id": "ew-aquila-chrysaetos-cevennes",
+    "occurrenceEstimateId": "occ-aquila-chrysaetos-cevennes",
+    "collectibleTypeId": "plume-aigle-royal",
+    "poidsLudique": 6,
+    "rareteAffichee": "rare",
+    "notes": "Poids provisoire, non calibré par simulation. Seulement 3-4 couples à la création du parc (quasi disparu), situation depuis améliorée."
+  },
+  {
+    "id": "ew-aegypius-monachus-cevennes",
+    "occurrenceEstimateId": "occ-aegypius-monachus-cevennes",
+    "collectibleTypeId": "plume-vautour-moine",
+    "poidsLudique": 2,
+    "rareteAffichee": "tres_rare",
+    "notes": "Poids provisoire, non calibré par simulation. Réintroduit ; le parc porte une « responsabilité particulière » pour cette espèce (séminaire LIFE Gypconnect)."
+  },
+  {
+    "id": "ew-gypaetus-barbatus-cevennes",
+    "occurrenceEstimateId": "occ-gypaetus-barbatus-cevennes",
+    "collectibleTypeId": "plume-gypaete-barbu",
+    "poidsLudique": 1,
+    "rareteAffichee": "exceptionnel",
+    "notes": "Poids provisoire, non calibré par simulation. Catégorisé « menacé d'extinction », réintroduit dans le massif."
+  },
+  {
+    "id": "ew-turdus-torquatus-cevennes",
+    "occurrenceEstimateId": "occ-turdus-torquatus-cevennes",
+    "collectibleTypeId": "plume-merle-a-plastron",
+    "poidsLudique": 40,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire, non calibré par simulation. Espèce « phare » documentée par l'atlas officiel du parc (Biodiv'Cévennes)."
+  },
+  {
+    "id": "ew-aegolius-funereus-cevennes",
+    "occurrenceEstimateId": "occ-aegolius-funereus-cevennes",
+    "collectibleTypeId": "plume-chouette-de-tengmalm",
+    "poidsLudique": 6,
+    "rareteAffichee": "rare",
+    "notes": "Poids provisoire, non calibré par simulation. Présence citée dans un rapport ABC du parc (Saint-Privat-de-Vallongue)."
+  },
+  {
+    "id": "ew-circaetus-gallicus-cevennes",
+    "occurrenceEstimateId": "occ-circaetus-gallicus-cevennes",
+    "collectibleTypeId": "plume-circaete-jean-le-blanc",
+    "poidsLudique": 15,
+    "rareteAffichee": "peu_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Présence citée dans le même rapport ABC du parc."
+  },
+  {
+    "id": "ew-castanea-sativa-cevennes",
+    "occurrenceEstimateId": "occ-castanea-sativa-cevennes",
+    "collectibleTypeId": "feuille-chataignier",
+    "poidsLudique": 100,
+    "rareteAffichee": "tres_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Châtaigneraie cévenole sur 35 000 ha du parc, élément patrimonial majeur suivi."
+  },
+  {
+    "id": "ew-arcyptera-microptera-carpentieri-cevennes",
+    "occurrenceEstimateId": "occ-arcyptera-microptera-carpentieri-cevennes",
+    "collectibleTypeId": "insecte-arcyptere-cevenole",
+    "poidsLudique": 6,
+    "rareteAffichee": "rare",
+    "notes": "Poids provisoire, non calibré par simulation. Espèce représentative officielle du parc (poster réseau) ; sous-espèce endémique des Grands Causses languedociens."
+  },
+  {
+    "id": "ew-fagus-sylvatica-cevennes",
+    "occurrenceEstimateId": "occ-fagus-sylvatica-cevennes",
+    "collectibleTypeId": "feuille-hetre-des-forets",
+    "poidsLudique": 100,
+    "rareteAffichee": "tres_commun",
+    "notes": "Poids provisoire, non calibré par simulation. 42 % du peuplement de la forêt domaniale de l'Aigoual (massif cévenol, document d'aménagement ONF)."
+  },
+  {
+    "id": "ew-pinus-halepensis-calanques",
+    "occurrenceEstimateId": "occ-pinus-halepensis-calanques",
+    "collectibleTypeId": "feuille-pin-d-alep",
+    "poidsLudique": 100,
+    "rareteAffichee": "tres_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Arbre le plus abondant du massif, seul grand arbre naturel sur le calcaire pauvre et sec."
+  },
+  {
+    "id": "ew-quercus-ilex-calanques",
+    "occurrenceEstimateId": "occ-quercus-ilex-calanques",
+    "collectibleTypeId": "feuille-chene-vert",
+    "poidsLudique": 40,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire, non calibré par simulation. Forme la chênaie verte, habitat caractéristique décrit par le parc."
+  },
+  {
+    "id": "ew-juniperus-oxycedrus-calanques",
+    "occurrenceEstimateId": "occ-juniperus-oxycedrus-calanques",
+    "collectibleTypeId": "feuille-genevrier-cade",
+    "poidsLudique": 15,
+    "rareteAffichee": "peu_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Composant documenté de la garrigue/maquis du parc."
+  },
+  {
+    "id": "ew-hieraaetus-fasciatus-calanques",
+    "occurrenceEstimateId": "occ-hieraaetus-fasciatus-calanques",
+    "collectibleTypeId": "plume-aigle-de-bonelli",
+    "poidsLudique": 6,
+    "rareteAffichee": "rare",
+    "notes": "Poids provisoire, non calibré par simulation. Cité nommément parmi les espèces à enjeu du parc."
+  },
+  {
+    "id": "ew-garrulus-glandarius-calanques",
+    "occurrenceEstimateId": "occ-garrulus-glandarius-calanques",
+    "collectibleTypeId": "plume-geai-des-chenes",
+    "poidsLudique": 40,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire, non calibré par simulation. Mentionné dans le livret du sentier de Saint-Marcel (présence discrète mais fréquente)."
+  },
+  {
+    "id": "ew-saga-pedo-calanques",
+    "occurrenceEstimateId": "occ-saga-pedo-calanques",
+    "collectibleTypeId": "insecte-magicienne-dentelee",
+    "poidsLudique": 6,
+    "rareteAffichee": "rare",
+    "notes": "Poids provisoire, non calibré par simulation. Grande sauterelle protégée, citée dans la plaquette patrimoine officielle du parc."
+  },
+  {
+    "id": "ew-pistacia-lentiscus-calanques",
+    "occurrenceEstimateId": "occ-pistacia-lentiscus-calanques",
+    "collectibleTypeId": "feuille-lentisque",
+    "poidsLudique": 100,
+    "rareteAffichee": "tres_commun",
+    "notes": "Poids provisoire, non calibré par simulation. 3340 occurrences GBIF (1900-2026, majorité récente), rayon 20 km — composant très abondant du maquis/garrigue calcaire."
+  },
+  {
+    "id": "ew-arbutus-unedo-calanques",
+    "occurrenceEstimateId": "occ-arbutus-unedo-calanques",
+    "collectibleTypeId": "feuille-arbousier",
+    "poidsLudique": 100,
+    "rareteAffichee": "tres_commun",
+    "notes": "Poids provisoire, non calibré par simulation. 1005 occurrences GBIF (1900-2026, majorité récente), rayon 20 km."
+  },
+  {
+    "id": "ew-charaxes-jasius-calanques",
+    "occurrenceEstimateId": "occ-charaxes-jasius-calanques",
+    "collectibleTypeId": "insecte-pacha-a-deux-queues",
+    "poidsLudique": 40,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire, non calibré par simulation. 555 occurrences GBIF (1885-2026), rayon 20 km ; chenille inféodée à l'arbousier, présent dans le parc."
+  },
+  {
+    "id": "ew-monticola-solitarius-calanques",
+    "occurrenceEstimateId": "occ-monticola-solitarius-calanques",
+    "collectibleTypeId": "plume-monticole-bleu",
+    "poidsLudique": 6,
+    "rareteAffichee": "rare",
+    "notes": "Poids provisoire, non calibré par simulation. ~10 couples nicheurs recensés en 1991 sur les îles marseillaises (IBA BirdLife), LC mais localisé."
+  },
+  {
+    "id": "ew-puffinus-yelkouan-port-cros",
+    "occurrenceEstimateId": "occ-puffinus-yelkouan-port-cros",
+    "collectibleTypeId": "plume-puffin-yelkouan",
+    "poidsLudique": 40,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire, non calibré par simulation. Les îles du parc abritent environ 90 % de la population française de l'espèce."
+  },
+  {
+    "id": "ew-calonectris-diomedea-port-cros",
+    "occurrenceEstimateId": "occ-calonectris-diomedea-port-cros",
+    "collectibleTypeId": "plume-puffin-cendre",
+    "poidsLudique": 15,
+    "rareteAffichee": "peu_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Environ 25 % de la population française nicheuse sur les îles du parc."
+  },
+  {
+    "id": "ew-falco-peregrinus-port-cros",
+    "occurrenceEstimateId": "occ-falco-peregrinus-port-cros",
+    "collectibleTypeId": "plume-faucon-peregrin",
+    "poidsLudique": 15,
+    "rareteAffichee": "peu_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Îles citées comme refuge documenté de l'espèce."
+  },
+  {
+    "id": "ew-pinus-halepensis-port-cros",
+    "occurrenceEstimateId": "occ-pinus-halepensis-port-cros",
+    "collectibleTypeId": "feuille-pin-d-alep",
+    "poidsLudique": 100,
+    "rareteAffichee": "tres_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Composant dominant de la végétation insulaire (cartographie officielle 1967-1969)."
+  },
+  {
+    "id": "ew-olea-europaea-sylvestris-port-cros",
+    "occurrenceEstimateId": "occ-olea-europaea-sylvestris-port-cros",
+    "collectibleTypeId": "feuille-olivier-oleastre",
+    "poidsLudique": 40,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire, non calibré par simulation. Cortège végétal typique de l'île."
+  },
+  {
+    "id": "ew-phillyrea-angustifolia-port-cros",
+    "occurrenceEstimateId": "occ-phillyrea-angustifolia-port-cros",
+    "collectibleTypeId": "feuille-filaire-a-feuilles-etroites",
+    "poidsLudique": 40,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire, non calibré par simulation. Cortège végétal typique de l'île (idem olivier)."
+  },
+  {
+    "id": "ew-erica-arborea-port-cros",
+    "occurrenceEstimateId": "occ-erica-arborea-port-cros",
+    "collectibleTypeId": "feuille-bruyere-arborescente",
+    "poidsLudique": 40,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire, non calibré par simulation. Cortège végétal typique de l'île (idem olivier, filaire)."
+  },
+  {
+    "id": "ew-romulea-florentii-port-cros",
+    "occurrenceEstimateId": "occ-romulea-florentii-port-cros",
+    "collectibleTypeId": "feuille-romulee-de-florent",
+    "poidsLudique": 2,
+    "rareteAffichee": "tres_rare",
+    "notes": "Poids provisoire, non calibré par simulation. Vulnérable (liste rouge), enjeu « Très Fort » ; endémique varoise (Port-Cros, Levant, Cap Bénat)."
+  },
+  {
+    "id": "ew-staphisagria-requienii-port-cros",
+    "occurrenceEstimateId": "occ-staphisagria-requienii-port-cros",
+    "collectibleTypeId": "feuille-dauphinelle-de-requien",
+    "poidsLudique": 6,
+    "rareteAffichee": "rare",
+    "notes": "Poids provisoire, non calibré par simulation. Endémique stricte de l'archipel des îles d'Hyères (dont Port-Cros)."
+  },
+  {
+    "id": "ew-gryllotalpa-septemdecimchromosomica-port-cros",
+    "occurrenceEstimateId": "occ-gryllotalpa-septemdecimchromosomica-port-cros",
+    "collectibleTypeId": "insecte-courtiliere-provencale",
+    "poidsLudique": 2,
+    "rareteAffichee": "tres_rare",
+    "notes": "Poids provisoire, non calibré par simulation. Fort enjeu de conservation ; seulement 3 observations sur 2 communes (2016-2019) selon le portail biodiversité du parc."
+  },
+  {
+    "id": "ew-ciconia-nigra-parc-national-de-forets",
+    "occurrenceEstimateId": "occ-ciconia-nigra-parc-national-de-forets",
+    "collectibleTypeId": "plume-cigogne-noire",
+    "poidsLudique": 2,
+    "rareteAffichee": "tres_rare",
+    "notes": "Poids provisoire, non calibré par simulation. Espèce emblématique suivie dans la réserve intégrale d'Arc-Châteauvillain ; vulnérable (UICN) ; ~10 % de la population nicheuse française selon le parc."
+  },
+  {
+    "id": "ew-picus-canus-parc-national-de-forets",
+    "occurrenceEstimateId": "occ-picus-canus-parc-national-de-forets",
+    "collectibleTypeId": "plume-pic-cendre",
+    "poidsLudique": 15,
+    "rareteAffichee": "peu_commun",
+    "notes": "Poids provisoire, non calibré par simulation. 179 points d'écoute prospectés en 2024-2025, espèce contactée sur 32 points + 10 contacts opportunistes."
+  },
+  {
+    "id": "ew-accipiter-gentilis-parc-national-de-forets",
+    "occurrenceEstimateId": "occ-accipiter-gentilis-parc-national-de-forets",
+    "collectibleTypeId": "plume-autour-des-palombes",
+    "poidsLudique": 6,
+    "rareteAffichee": "rare",
+    "notes": "Poids provisoire, non calibré par simulation. Premier bilan des connaissances sur le territoire du parc réalisé en 2024."
+  },
+  {
+    "id": "ew-glaucidium-passerinum-parc-national-de-forets",
+    "occurrenceEstimateId": "occ-glaucidium-passerinum-parc-national-de-forets",
+    "collectibleTypeId": "plume-chouette-chevechette",
+    "poidsLudique": 6,
+    "rareteAffichee": "rare",
+    "notes": "Poids provisoire, non calibré par simulation. Premier bilan des connaissances sur le territoire du parc réalisé en 2024."
+  },
+  {
+    "id": "ew-dryocopus-martius-parc-national-de-forets",
+    "occurrenceEstimateId": "occ-dryocopus-martius-parc-national-de-forets",
+    "collectibleTypeId": "plume-pic-noir",
+    "poidsLudique": 15,
+    "rareteAffichee": "peu_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Présent dans la liste « autres espèces » du site KBA Forêt de Châtillon et environs (cœur du parc)."
+  },
+  {
+    "id": "ew-dendrocoptes-medius-parc-national-de-forets",
+    "occurrenceEstimateId": "occ-dendrocoptes-medius-parc-national-de-forets",
+    "collectibleTypeId": "plume-pic-mar",
+    "poidsLudique": 15,
+    "rareteAffichee": "peu_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Idem, fiche KBA (ex-ZICO FR141, critères historiques B2/C6)."
+  },
+  {
+    "id": "ew-aegolius-funereus-parc-national-de-forets",
+    "occurrenceEstimateId": "occ-aegolius-funereus-parc-national-de-forets",
+    "collectibleTypeId": "plume-chouette-de-tengmalm",
+    "poidsLudique": 6,
+    "rareteAffichee": "rare",
+    "notes": "Poids provisoire, non calibré par simulation. Idem, fiche KBA — espèce distincte de la Chouette chevêchette."
+  },
+  {
+    "id": "ew-euphydryas-maturna-parc-national-de-forets",
+    "occurrenceEstimateId": "occ-euphydryas-maturna-parc-national-de-forets",
+    "collectibleTypeId": "insecte-damier-du-frene",
+    "poidsLudique": 2,
+    "rareteAffichee": "tres_rare",
+    "notes": "Poids provisoire, non calibré par simulation. Un des 5 papillons les plus menacés de France (UICN) ; enquête participative dédiée du parc (2022-2023)."
+  },
+  {
+    "id": "ew-quercus-robur-parc-national-de-forets",
+    "occurrenceEstimateId": "occ-quercus-robur-parc-national-de-forets",
+    "collectibleTypeId": "feuille-chene-pedoncule",
+    "poidsLudique": 40,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire, non calibré par simulation. Une des 16 essences les plus fréquentes recensées par le guide officiel des essences forestières du parc."
+  },
+  {
+    "id": "ew-quercus-petraea-parc-national-de-forets",
+    "occurrenceEstimateId": "occ-quercus-petraea-parc-national-de-forets",
+    "collectibleTypeId": "feuille-chene-sessile",
+    "poidsLudique": 40,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire, non calibré par simulation. Idem, même guide officiel."
+  },
+  {
+    "id": "ew-fagus-sylvatica-parc-national-de-forets",
+    "occurrenceEstimateId": "occ-fagus-sylvatica-parc-national-de-forets",
+    "collectibleTypeId": "feuille-hetre-des-forets",
+    "poidsLudique": 100,
+    "rareteAffichee": "tres_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Essence dominante des hêtraies-chênaies du parc (guide officiel)."
+  },
+  {
+    "id": "ew-gypaetus-barbatus-vanoise",
+    "occurrenceEstimateId": "occ-gypaetus-barbatus-vanoise",
+    "collectibleTypeId": "plume-gypaete-barbu",
+    "poidsLudique": 1,
+    "rareteAffichee": "exceptionnel",
+    "notes": "Poids provisoire, non calibré par simulation. En danger (UICN France/Méditerranée) ; réintroduit, suivi prioritaire du parc."
+  },
+  {
+    "id": "ew-lyrurus-tetrix-vanoise",
+    "occurrenceEstimateId": "occ-lyrurus-tetrix-vanoise",
+    "collectibleTypeId": "plume-tetras-lyre",
+    "poidsLudique": 6,
+    "rareteAffichee": "rare",
+    "notes": "Poids provisoire, non calibré par simulation. Quasi menacé (NT), déclin — liste rouge France oiseaux nicheurs 2016."
+  },
+  {
+    "id": "ew-lagopus-muta-vanoise",
+    "occurrenceEstimateId": "occ-lagopus-muta-vanoise",
+    "collectibleTypeId": "plume-lagopede-alpin",
+    "poidsLudique": 6,
+    "rareteAffichee": "rare",
+    "notes": "Poids provisoire, non calibré par simulation. Quasi menacé (NT, reclassé depuis LC en 2016) ; protection renforcée (non chassable) depuis arrêté 2026."
+  },
+  {
+    "id": "ew-carabus-splendens-vanoise",
+    "occurrenceEstimateId": "occ-carabus-splendens-vanoise",
+    "collectibleTypeId": "insecte-carabe-splendide",
+    "poidsLudique": 15,
+    "rareteAffichee": "peu_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Espèce représentative officielle du parc (poster réseau) ; statut de rareté non trouvé."
+  },
+  {
+    "id": "ew-larix-decidua-vanoise",
+    "occurrenceEstimateId": "occ-larix-decidua-vanoise",
+    "collectibleTypeId": "feuille-meleze-d-europe",
+    "poidsLudique": 100,
+    "rareteAffichee": "tres_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Essence subalpine dominante (reconstitution paléoécologique, 9000 ans)."
+  },
+  {
+    "id": "ew-pinus-cembra-vanoise",
+    "occurrenceEstimateId": "occ-pinus-cembra-vanoise",
+    "collectibleTypeId": "feuille-pin-cembro",
+    "poidsLudique": 40,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire, non calibré par simulation. Essence subalpine documentée (étude incendies, intervalle moyen 236 ans)."
+  },
+  {
+    "id": "ew-picea-abies-vanoise",
+    "occurrenceEstimateId": "occ-picea-abies-vanoise",
+    "collectibleTypeId": "feuille-epicea-commun",
+    "poidsLudique": 100,
+    "rareteAffichee": "tres_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Essence résineuse dominante du massif ; vulnérabilité climatique signalée (scolytes en progression)."
+  },
+  {
+    "id": "ew-parnassius-apollo-vanoise",
+    "occurrenceEstimateId": "occ-parnassius-apollo-vanoise",
+    "collectibleTypeId": "insecte-apollon",
+    "poidsLudique": 15,
+    "rareteAffichee": "peu_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Espèce emblématique des montagnes européennes ; observations en vol signalées jusqu'à ~4000 m d'altitude."
+  },
+  {
+    "id": "ew-pinus-sylvestris-vanoise",
+    "occurrenceEstimateId": "occ-pinus-sylvestris-vanoise",
+    "collectibleTypeId": "feuille-pin-sylvestre",
+    "poidsLudique": 40,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire, non calibré par simulation. Pinède à Pinus sylvestris identifiée comme habitat du parc (inventaire habitats, 1998)."
+  },
+  {
+    "id": "ew-pyrrhocorax-graculus-vanoise",
+    "occurrenceEstimateId": "occ-pyrrhocorax-graculus-vanoise",
+    "collectibleTypeId": "plume-chocard-a-bec-jaune",
+    "poidsLudique": 40,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire, non calibré par simulation. Fiche espèce dédiée (2024) ; mœurs grégaires, fidélité aux sites de nidification sur falaise."
+  },
+  {
+    "id": "ew-aquila-chrysaetos-vanoise",
+    "occurrenceEstimateId": "occ-aquila-chrysaetos-vanoise",
+    "collectibleTypeId": "plume-aigle-royal",
+    "poidsLudique": 15,
+    "rareteAffichee": "peu_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Une vingtaine de couples fréquentent régulièrement le site Natura 2000 comme territoire de chasse."
+  },
+  {
+    "id": "ew-rosalia-alpina-ecrins",
+    "occurrenceEstimateId": "occ-rosalia-alpina-ecrins",
+    "collectibleTypeId": "insecte-rosalie-des-alpes",
+    "poidsLudique": 6,
+    "rareteAffichee": "rare",
+    "notes": "Poids provisoire, non calibré par simulation. Protégée (annexe II directive Habitats 92/43/CEE) ; liée aux vieux hêtres sénescents. Reconfirmée par la Stratégie scientifique PNE 2013."
+  },
+  {
+    "id": "ew-larix-decidua-ecrins",
+    "occurrenceEstimateId": "occ-larix-decidua-ecrins",
+    "collectibleTypeId": "feuille-meleze-d-europe",
+    "poidsLudique": 40,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire, non calibré par simulation. Profilé par la fiche officielle « Arbres et arbustes » du parc ; arbre pionnier d'altitude."
+  },
+  {
+    "id": "ew-pinus-uncinata-ecrins",
+    "occurrenceEstimateId": "occ-pinus-uncinata-ecrins",
+    "collectibleTypeId": "feuille-pin-a-crochets",
+    "poidsLudique": 40,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire, non calibré par simulation. Profilé par la fiche officielle du parc ; prend le relais du pin sylvestre en altitude."
+  },
+  {
+    "id": "ew-pinus-cembra-ecrins",
+    "occurrenceEstimateId": "occ-pinus-cembra-ecrins",
+    "collectibleTypeId": "feuille-pin-cembro",
+    "poidsLudique": 15,
+    "rareteAffichee": "peu_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Profilé par la fiche officielle du parc ; espèce du subalpin supérieur (1400-2500 m)."
+  },
+  {
+    "id": "ew-fagus-sylvatica-ecrins",
+    "occurrenceEstimateId": "occ-fagus-sylvatica-ecrins",
+    "collectibleTypeId": "feuille-hetre-des-forets",
+    "poidsLudique": 40,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire, non calibré par simulation. Profilé par la fiche officielle « Arbres et arbustes » du parc."
+  },
+  {
+    "id": "ew-lagopus-muta-ecrins",
+    "occurrenceEstimateId": "occ-lagopus-muta-ecrins",
+    "collectibleTypeId": "plume-lagopede-alpin",
+    "poidsLudique": 2,
+    "rareteAffichee": "tres_rare",
+    "notes": "Poids provisoire, non calibré par simulation. Oiseau prioritaire de la ZPS Écrins, « enjeux prioritaires » — le plus élevé de la liste citée par la Stratégie scientifique du parc."
+  },
+  {
+    "id": "ew-aquila-chrysaetos-ecrins",
+    "occurrenceEstimateId": "occ-aquila-chrysaetos-ecrins",
+    "collectibleTypeId": "plume-aigle-royal",
+    "poidsLudique": 6,
+    "rareteAffichee": "rare",
+    "notes": "Poids provisoire, non calibré par simulation. Oiseau prioritaire de la ZPS Écrins, « enjeux forts » ; comptages de population menés par le parc."
+  },
+  {
+    "id": "ew-alectoris-graeca-ecrins",
+    "occurrenceEstimateId": "occ-alectoris-graeca-ecrins",
+    "collectibleTypeId": "plume-perdrix-bartavelle",
+    "poidsLudique": 6,
+    "rareteAffichee": "rare",
+    "notes": "Poids provisoire, non calibré par simulation. Oiseau « à enjeux forts » de la ZPS Écrins ; quasi menacée (NT), déclin ~20 % en moins de 15 ans (UICN 2016)."
+  },
+  {
+    "id": "ew-lyrurus-tetrix-ecrins",
+    "occurrenceEstimateId": "occ-lyrurus-tetrix-ecrins",
+    "collectibleTypeId": "plume-tetras-lyre",
+    "poidsLudique": 6,
+    "rareteAffichee": "rare",
+    "notes": "Poids provisoire, non calibré par simulation. Oiseau « à enjeux forts » de la ZPS Écrins."
+  },
+  {
+    "id": "ew-gyps-fulvus-ecrins",
+    "occurrenceEstimateId": "occ-gyps-fulvus-ecrins",
+    "collectibleTypeId": "plume-vautour-fauve",
+    "poidsLudique": 6,
+    "rareteAffichee": "rare",
+    "notes": "Poids provisoire, non calibré par simulation. Oiseau « à enjeux forts » de la ZPS Écrins, bénéficiant d'un plan national d'actions."
+  },
+  {
+    "id": "ew-gypaetus-barbatus-ecrins",
+    "occurrenceEstimateId": "occ-gypaetus-barbatus-ecrins",
+    "collectibleTypeId": "plume-gypaete-barbu",
+    "poidsLudique": 6,
+    "rareteAffichee": "rare",
+    "notes": "Poids provisoire, non calibré par simulation. Cité parmi les oiseaux prioritaires de la ZPS Écrins ; bénéficie par ailleurs d'un plan national d'actions."
+  },
+  {
+    "id": "ew-circaetus-gallicus-ecrins",
+    "occurrenceEstimateId": "occ-circaetus-gallicus-ecrins",
+    "collectibleTypeId": "plume-circaete-jean-le-blanc",
+    "poidsLudique": 15,
+    "rareteAffichee": "peu_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Oiseau prioritaire de la ZPS Écrins, « enjeux faibles »."
+  },
+  {
+    "id": "ew-gypaetus-barbatus-mercantour",
+    "occurrenceEstimateId": "occ-gypaetus-barbatus-mercantour",
+    "collectibleTypeId": "plume-gypaete-barbu",
+    "poidsLudique": 1,
+    "rareteAffichee": "exceptionnel",
+    "notes": "Poids provisoire, non calibré par simulation. En danger (UICN France/Méditerranée) ; réintroduit en 1993, ~20 individus installés."
+  },
+  {
+    "id": "ew-parnassius-phoebus-mercantour",
+    "occurrenceEstimateId": "occ-parnassius-phoebus-mercantour",
+    "collectibleTypeId": "insecte-semi-apollon-des-alpes",
+    "poidsLudique": 15,
+    "rareteAffichee": "peu_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Présence documentée (sud-ouest des Alpes) ; statut national non trouvé."
+  },
+  {
+    "id": "ew-cicindela-gallica-mercantour",
+    "occurrenceEstimateId": "occ-cicindela-gallica-mercantour",
+    "collectibleTypeId": "insecte-cicindele-des-alpes",
+    "poidsLudique": 15,
+    "rareteAffichee": "peu_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Espèce représentative officielle du parc (poster réseau) ; statut de rareté non trouvé."
+  },
+  {
+    "id": "ew-pinus-cembra-mercantour",
+    "occurrenceEstimateId": "occ-pinus-cembra-mercantour",
+    "collectibleTypeId": "feuille-pin-cembro",
+    "poidsLudique": 15,
+    "rareteAffichee": "peu_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Essence du parc, 1400-2500 m (fiche officielle « arbres »)."
+  },
+  {
+    "id": "ew-larix-decidua-mercantour",
+    "occurrenceEstimateId": "occ-larix-decidua-mercantour",
+    "collectibleTypeId": "feuille-meleze-d-europe",
+    "poidsLudique": 100,
+    "rareteAffichee": "tres_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Essence dominante du parc, 1200-2400 m (fiche officielle « arbres »)."
+  },
+  {
+    "id": "ew-abies-alba-mercantour",
+    "occurrenceEstimateId": "occ-abies-alba-mercantour",
+    "collectibleTypeId": "feuille-sapin-pectine",
+    "poidsLudique": 40,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire, non calibré par simulation. Essence du parc, jusqu'à 45 m de hauteur (fiche officielle « arbres »)."
+  },
+  {
+    "id": "ew-aquila-chrysaetos-mercantour",
+    "occurrenceEstimateId": "occ-aquila-chrysaetos-mercantour",
+    "collectibleTypeId": "plume-aigle-royal",
+    "poidsLudique": 100,
+    "rareteAffichee": "tres_commun",
+    "notes": "Poids provisoire, non calibré par simulation. 25-30 couples recensés (2019) ; totalité du site occupée (DOCOB 2007) ; 1965 occurrences GBIF sur 20 km."
+  },
+  {
+    "id": "ew-lyrurus-tetrix-mercantour",
+    "occurrenceEstimateId": "occ-lyrurus-tetrix-mercantour",
+    "collectibleTypeId": "plume-tetras-lyre",
+    "poidsLudique": 100,
+    "rareteAffichee": "tres_commun",
+    "notes": "Poids provisoire, non calibré par simulation. 500-1000 mâles chanteurs (fourchette haute 6700-9830) ; 2347 occurrences GBIF sur 20 km."
+  },
+  {
+    "id": "ew-lagopus-muta-mercantour",
+    "occurrenceEstimateId": "occ-lagopus-muta-mercantour",
+    "collectibleTypeId": "plume-lagopede-alpin",
+    "poidsLudique": 40,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire, non calibré par simulation. Nicheur certain sur le site (fiche ZPS) ; 337 occurrences GBIF sur 20 km."
+  },
+  {
+    "id": "ew-parnassius-apollo-mercantour",
+    "occurrenceEstimateId": "occ-parnassius-apollo-mercantour",
+    "collectibleTypeId": "insecte-apollon",
+    "poidsLudique": 100,
+    "rareteAffichee": "tres_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Une des « 10 espèces emblématiques » officielles du parc ; 1314 occurrences GBIF sur 20 km."
+  },
+  {
+    "id": "ew-tetrao-urogallus-pyrenees",
+    "occurrenceEstimateId": "occ-tetrao-urogallus-pyrenees",
+    "collectibleTypeId": "plume-grand-tetras",
+    "poidsLudique": 6,
+    "rareteAffichee": "rare",
+    "notes": "Poids provisoire, non calibré par simulation. Vulnérable (VU, liste rouge France 2022) ; endémique du massif pyrénéen en France ; protégé depuis arrêté 2026."
+  },
+  {
+    "id": "ew-parnassius-apollo-pyrenees",
+    "occurrenceEstimateId": "occ-parnassius-apollo-pyrenees",
+    "collectibleTypeId": "insecte-apollon",
+    "poidsLudique": 15,
+    "rareteAffichee": "peu_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Présence en sous-bois documentée par le parc ; LC national mais statuts montagnards régionaux nettement plus défavorables."
+  },
+  {
+    "id": "ew-pinus-uncinata-pyrenees",
+    "occurrenceEstimateId": "occ-pinus-uncinata-pyrenees",
+    "collectibleTypeId": "feuille-pin-a-crochets",
+    "poidsLudique": 40,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire, non calibré par simulation. Essence caractéristique de l'étage subalpin (1600-2200 m) ; vallée d'Aure = plus hautes pinèdes à crochets d'Europe."
+  },
+  {
+    "id": "ew-fagus-sylvatica-pyrenees",
+    "occurrenceEstimateId": "occ-fagus-sylvatica-pyrenees",
+    "collectibleTypeId": "feuille-hetre-des-forets",
+    "poidsLudique": 40,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire, non calibré par simulation. Hêtraie-sapinière documentée, 900-1700 m versant nord."
+  },
+  {
+    "id": "ew-abies-alba-pyrenees",
+    "occurrenceEstimateId": "occ-abies-alba-pyrenees",
+    "collectibleTypeId": "feuille-sapin-pectine",
+    "poidsLudique": 40,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire, non calibré par simulation. Hêtraie-sapinière, idem."
+  },
+  {
+    "id": "ew-aquila-chrysaetos-pyrenees",
+    "occurrenceEstimateId": "occ-aquila-chrysaetos-pyrenees",
+    "collectibleTypeId": "plume-aigle-royal",
+    "poidsLudique": 40,
+    "rareteAffichee": "commun",
+    "notes": "Poids provisoire, non calibré par simulation. Cité parmi les grands rapaces emblématiques du parc ; 470 occurrences GBIF sur 20 km."
+  },
+  {
+    "id": "ew-gyps-fulvus-pyrenees",
+    "occurrenceEstimateId": "occ-gyps-fulvus-pyrenees",
+    "collectibleTypeId": "plume-vautour-fauve",
+    "poidsLudique": 100,
+    "rareteAffichee": "tres_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Cité parmi les grands rapaces emblématiques du parc ; 3033 occurrences GBIF sur 20 km."
+  },
+  {
+    "id": "ew-neophron-percnopterus-pyrenees",
+    "occurrenceEstimateId": "occ-neophron-percnopterus-pyrenees",
+    "collectibleTypeId": "plume-vautour-percnoptere",
+    "poidsLudique": 15,
+    "rareteAffichee": "peu_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Suivi cité parmi les priorités de suivi espèces du parc ; 175 occurrences GBIF (1968-2026), rayon 20 km."
+  },
+  {
+    "id": "ew-milvus-milvus-pyrenees",
+    "occurrenceEstimateId": "occ-milvus-milvus-pyrenees",
+    "collectibleTypeId": "plume-milan-royal",
+    "poidsLudique": 100,
+    "rareteAffichee": "tres_commun",
+    "notes": "Poids provisoire, non calibré par simulation. Cité dans le bilan COP 2020 du parc ; 1544 occurrences GBIF (1975-2026), rayon 20 km."
+  },
+  {
+    "id": "ew-rosalia-alpina-pyrenees",
+    "occurrenceEstimateId": "occ-rosalia-alpina-pyrenees",
+    "collectibleTypeId": "insecte-rosalie-des-alpes",
+    "poidsLudique": 6,
+    "rareteAffichee": "rare",
+    "notes": "Poids provisoire, non calibré par simulation. Protégée (annexe II directive Habitats) ; déjà utilisée comme espèce des Écrins ; 99 occurrences GBIF (~2001-2026), rayon 20 km."
   }
 ]

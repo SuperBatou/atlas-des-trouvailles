@@ -61,5 +61,61 @@
     "region": "Bretagne",
     "type": "forêt domaniale (ONF)",
     "sourceId": "src-broceliande-onf-amenagement"
+  },
+  {
+    "id": "zone-cevennes",
+    "nom": "Parc national des Cévennes",
+    "region": "Occitanie / Auvergne-Rhône-Alpes",
+    "type": "parc national",
+    "sourceId": "src-cevennes-site-officiel"
+  },
+  {
+    "id": "zone-calanques",
+    "nom": "Parc national des Calanques",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "type": "parc national",
+    "sourceId": "src-calanques-site-officiel"
+  },
+  {
+    "id": "zone-port-cros",
+    "nom": "Parc national de Port-Cros",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "type": "parc national",
+    "sourceId": "src-portcros-site-officiel"
+  },
+  {
+    "id": "zone-parc-national-de-forets",
+    "nom": "Parc national de forêts",
+    "region": "Bourgogne-Franche-Comté / Grand Est",
+    "type": "parc national",
+    "sourceId": "src-pnfor-site-officiel"
+  },
+  {
+    "id": "zone-vanoise",
+    "nom": "Parc national de la Vanoise",
+    "region": "Auvergne-Rhône-Alpes",
+    "type": "parc national",
+    "sourceId": "src-vanoise-site-officiel"
+  },
+  {
+    "id": "zone-ecrins",
+    "nom": "Parc national des Écrins",
+    "region": "Auvergne-Rhône-Alpes / Provence-Alpes-Côte d'Azur",
+    "type": "parc national",
+    "sourceId": "src-ecrins-site-officiel"
+  },
+  {
+    "id": "zone-mercantour",
+    "nom": "Parc national du Mercantour",
+    "region": "Provence-Alpes-Côte d'Azur",
+    "type": "parc national",
+    "sourceId": "src-mercantour-site-officiel"
+  },
+  {
+    "id": "zone-pyrenees",
+    "nom": "Parc national des Pyrénées",
+    "region": "Occitanie / Nouvelle-Aquitaine",
+    "type": "parc national",
+    "sourceId": "src-pyrenees-site-officiel"
   }
 ]

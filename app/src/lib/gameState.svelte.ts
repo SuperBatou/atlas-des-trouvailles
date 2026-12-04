@@ -22,7 +22,6 @@ import {
   autoExpeditionIntervalMs,
   autoOpenUpgradeCost,
   autoOpenIntervalMs,
-  duplicateSellPrice,
   rareteRank,
   weightedDraw,
   applyRarityLuckBoost,
@@ -33,6 +32,10 @@ import {
   BOOSTER_SKIP_COST,
   expeditionClickReductionMs,
   EXPEDITION_CLICK_COOLDOWN_MS,
+  expertiseUpgradeCost,
+  effectiveSellPrice,
+  pisteUpgradeCost,
+  PISTE_MAX_LEVEL,
 } from './economy';
 import { ACHIEVEMENTS, QUESTS, type ProgressionSnapshot } from './progression';
 import type { SaveDataV1, Placement, Expedition, Draw, Upgrades, LooseFind, GameStats } from './types';
@@ -93,6 +96,8 @@ function defaultSaveData(): SaveDataV1 {
       autoSellLevel: 0,
       autoSellEnabled: false,
       boosterSkipUnlocked: false,
+      expertiseLevel: 0,
+      pisteLevel: 0,
     },
     expeditions: [],
     pendingReveal: null,
@@ -134,6 +139,8 @@ export class GameState {
     autoSellLevel: 0,
     autoSellEnabled: false,
     boosterSkipUnlocked: false,
+    expertiseLevel: 0,
+    pisteLevel: 0,
   });
   expeditions = $state<Expedition[]>([]);
   // Horodatage du dernier clic d'accélération par expédition (anti-double-clic
@@ -305,6 +312,8 @@ export class GameState {
       autoOpenLevel: 0,
       loupeLevel: 0,
       boosterSkipUnlocked: false,
+      expertiseLevel: 0,
+      pisteLevel: 0,
       ...saved.upgrades,
       autoSellLevel,
     };
@@ -550,7 +559,7 @@ export class GameState {
   }
 
   private creditSale(collectibleId: string, logVerb: string) {
-    const price = duplicateSellPrice(rareteOf(collectibleId));
+    const price = effectiveSellPrice(rareteOf(collectibleId), this.upgrades.expertiseLevel);
     this.money += price;
     this.stats = {
       ...this.stats,
@@ -673,6 +682,27 @@ export class GameState {
     this.upgrades = { ...this.upgrades, loupeLevel: this.upgrades.loupeLevel + 1 };
     this.countUpgradePurchase();
     this.log = [`Loupe de recherche améliorée (niveau ${this.upgrades.loupeLevel}).`, ...this.log].slice(0, 20);
+    this.save();
+  }
+
+  buyPisteUpgrade() {
+    if (this.upgrades.pisteLevel >= PISTE_MAX_LEVEL) return;
+    const cost = pisteUpgradeCost(this.upgrades.pisteLevel);
+    if (this.money < cost) return;
+    this.money -= cost;
+    this.upgrades = { ...this.upgrades, pisteLevel: this.upgrades.pisteLevel + 1 };
+    this.countUpgradePurchase();
+    this.log = [`Carnet de pistes amélioré (niveau ${this.upgrades.pisteLevel}).`, ...this.log].slice(0, 20);
+    this.save();
+  }
+
+  buyExpertiseUpgrade() {
+    const cost = expertiseUpgradeCost(this.upgrades.expertiseLevel);
+    if (this.money < cost) return;
+    this.money -= cost;
+    this.upgrades = { ...this.upgrades, expertiseLevel: this.upgrades.expertiseLevel + 1 };
+    this.countUpgradePurchase();
+    this.log = [`Carnet d'expertise amélioré (niveau ${this.upgrades.expertiseLevel}).`, ...this.log].slice(0, 20);
     this.save();
   }
 

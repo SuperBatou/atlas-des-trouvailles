@@ -20,6 +20,14 @@
     { id: 'zone-volcans-auvergne', nom: "Volcans d'Auvergne", lat: 45.65, lng: 2.966667 },
     { id: 'zone-landes-de-gascogne', nom: 'Landes de Gascogne', lat: 44.489722, lng: -0.790556 },
     { id: 'zone-broceliande', nom: 'Brocéliande', lat: 48.019, lng: -2.169 },
+    { id: 'zone-cevennes', nom: 'Cévennes', lat: 44.2, lng: 3.4 },
+    { id: 'zone-calanques', nom: 'Calanques', lat: 43.209444, lng: 5.449167 },
+    { id: 'zone-port-cros', nom: 'Port-Cros', lat: 43.004167, lng: 6.395278 },
+    { id: 'zone-parc-national-de-forets', nom: 'Parc national de forêts', lat: 47.9, lng: 4.83 },
+    { id: 'zone-vanoise', nom: 'Vanoise', lat: 45.3333, lng: 6.83333 },
+    { id: 'zone-ecrins', nom: 'Écrins', lat: 44.855833, lng: 6.263611 },
+    { id: 'zone-mercantour', nom: 'Mercantour', lat: 44.166667, lng: 7.083333 },
+    { id: 'zone-pyrenees', nom: 'Pyrénées', lat: 42.8275, lng: -0.175833 },
   ] as const;
   const ZONES = ZONE_PINS.map((z) => {
     const total = collectiblesForZone(z.id).length;

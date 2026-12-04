@@ -25,6 +25,13 @@ import {
   loupeDecoyReduction,
   LOUPE_MAX_LEVEL,
   expeditionClickReductionMs,
+  expertiseUpgradeCost,
+  expertiseSellMultiplier,
+  effectiveSellPrice,
+  pisteUpgradeCost,
+  pisteSpotBonus,
+  pisteRespawnChance,
+  PISTE_MAX_LEVEL,
 } from './economy';
 
 describe('weightedDraw', () => {
@@ -175,6 +182,40 @@ describe('loupe de recherche (fouille à la main)', () => {
     expect(loupeSpotBonus(LOUPE_MAX_LEVEL + 10)).toBe(LOUPE_MAX_LEVEL);
     expect(loupeDecoyReduction(0)).toBe(0);
     expect(loupeDecoyReduction(LOUPE_MAX_LEVEL + 10)).toBeLessThanOrEqual(LOUPE_MAX_LEVEL);
+  });
+});
+
+describe('carnet de pistes (points de recherche manuelle)', () => {
+  it("le coût d'amélioration croît avec le niveau", () => {
+    expect(pisteUpgradeCost(0)).toBeLessThan(pisteUpgradeCost(1));
+  });
+
+  it('le bonus de points et la chance de réapparition sont plafonnés au niveau max', () => {
+    expect(pisteSpotBonus(PISTE_MAX_LEVEL)).toBe(PISTE_MAX_LEVEL);
+    expect(pisteSpotBonus(PISTE_MAX_LEVEL + 10)).toBe(PISTE_MAX_LEVEL);
+    expect(pisteRespawnChance(0)).toBe(0);
+    expect(pisteRespawnChance(PISTE_MAX_LEVEL)).toBeLessThanOrEqual(0.5);
+    expect(pisteRespawnChance(100)).toBeLessThanOrEqual(0.5);
+  });
+
+  it('la chance de réapparition croît avec le niveau', () => {
+    expect(pisteRespawnChance(1)).toBeLessThan(pisteRespawnChance(2));
+  });
+});
+
+describe('carnet d’expertise (valeur de vente)', () => {
+  it("le coût d'amélioration croît avec le niveau", () => {
+    expect(expertiseUpgradeCost(0)).toBeLessThan(expertiseUpgradeCost(1));
+  });
+
+  it('le multiplicateur vaut 1 sans amélioration et croît avec le niveau', () => {
+    expect(expertiseSellMultiplier(0)).toBe(1);
+    expect(expertiseSellMultiplier(1)).toBeGreaterThan(expertiseSellMultiplier(0));
+  });
+
+  it('le prix effectif suit le multiplicateur', () => {
+    expect(effectiveSellPrice('commun', 0)).toBe(duplicateSellPrice('commun'));
+    expect(effectiveSellPrice('commun', 1)).toBeGreaterThan(duplicateSellPrice('commun'));
   });
 });
 

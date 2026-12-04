@@ -21,6 +21,12 @@
     AUTO_SELL_MAX_LEVEL,
     RARETE_ORDER_LIST,
     BOOSTER_SKIP_COST,
+    pisteUpgradeCost,
+    PISTE_MAX_LEVEL,
+    pisteSpotBonus,
+    pisteRespawnChance,
+    expertiseUpgradeCost,
+    expertiseSellMultiplier,
   } from './economy';
   import { RARETE_LABEL } from './content';
   import Icon from './Icon.svelte';
@@ -54,6 +60,13 @@
       .join(', ')
   );
   const autoSellNextLabel = $derived(RARETE_LABEL[RARETE_ORDER_LIST[game.upgrades.autoSellLevel]]);
+
+  const nextPisteCost = $derived(pisteUpgradeCost(game.upgrades.pisteLevel));
+  const pisteSpotBonusNow = $derived(pisteSpotBonus(game.upgrades.pisteLevel));
+  const pisteRespawnChanceNow = $derived(Math.round(pisteRespawnChance(game.upgrades.pisteLevel) * 100));
+
+  const nextExpertiseCost = $derived(expertiseUpgradeCost(game.upgrades.expertiseLevel));
+  const expertiseMultiplierNow = $derived(expertiseSellMultiplier(game.upgrades.expertiseLevel).toFixed(2));
 </script>
 
 <section class="card">
@@ -145,6 +158,26 @@
       <p class="muted">Niveau maximum atteint.</p>
     {/if}
   </section>
+
+  <section class="card item item-piste">
+    <span class="item-icon"><Icon name="map" size={24} /></span>
+    <h3>Carnet de pistes</h3>
+    {#if game.upgrades.pisteLevel > 0}
+      <p class="muted">
+        Niveau {game.upgrades.pisteLevel} · +{pisteSpotBonusNow} point{pisteSpotBonusNow > 1 ? 's' : ''} de départ
+        et {pisteRespawnChanceNow}% de chance qu'un nouveau apparaisse après chaque clic.
+      </p>
+    {:else}
+      <p class="muted">Plus de points dès le début d'une scène, et une chance qu'un nouveau apparaisse à chaque clic.</p>
+    {/if}
+    {#if game.upgrades.pisteLevel < PISTE_MAX_LEVEL}
+      <button disabled={game.money < nextPisteCost} onclick={() => game.buyPisteUpgrade()}>
+        <Icon name="coin" size={16} /> Améliorer — {nextPisteCost}
+      </button>
+    {:else}
+      <p class="muted">Niveau maximum atteint.</p>
+    {/if}
+  </section>
 </div>
 
 <h3 class="category-banner"><Icon name="repeat" size={18} /> Automatisation</h3>
@@ -204,6 +237,20 @@
         <Icon name="coin" size={16} /> Débloquer — {BOOSTER_SKIP_COST}
       </button>
     {/if}
+  </section>
+</div>
+
+<h3 class="category-banner"><Icon name="coin" size={18} /> Commerce</h3>
+<div class="grid">
+  <section class="card item item-expertise">
+    <span class="item-icon"><Icon name="coin" size={24} /></span>
+    <h3>Carnet d'expertise</h3>
+    <p class="muted">
+      Niveau {game.upgrades.expertiseLevel} · multiplie la valeur de vente des doublons par ×{expertiseMultiplierNow}.
+    </p>
+    <button disabled={game.money < nextExpertiseCost} onclick={() => game.buyExpertiseUpgrade()}>
+      <Icon name="coin" size={16} /> Améliorer — {nextExpertiseCost}
+    </button>
   </section>
 </div>
 
@@ -275,6 +322,12 @@
   }
   .item-booster-skip {
     --item-color: var(--vert-tendre-dark);
+  }
+  .item-piste {
+    --item-color: var(--rarete-peu-commun);
+  }
+  .item-expertise {
+    --item-color: var(--ambre-dark);
   }
   .item-icon {
     display: inline-flex;

@@ -605,5 +605,333 @@
     "classification": "Aves > Strigiformes > Strigidae > Strix",
     "codeTaxref": null,
     "sourceId": "gbif-occ-strix-aluco-broceliande"
+  },
+  {
+    "id": "gyps-fulvus",
+    "nomScientifique": "Gyps fulvus (Hablizl, 1783)",
+    "nomFrancais": "Vautour fauve",
+    "classification": "Aves > Accipitriformes > Accipitridae > Gyps",
+    "codeTaxref": null,
+    "sourceId": "src-cevennes-bilan-ff-2022"
+  },
+  {
+    "id": "aquila-chrysaetos",
+    "nomScientifique": "Aquila chrysaetos (Linnaeus, 1758)",
+    "nomFrancais": "Aigle royal",
+    "classification": "Aves > Accipitriformes > Accipitridae > Aquila",
+    "codeTaxref": null,
+    "sourceId": "src-cevennes-guide-rapaces"
+  },
+  {
+    "id": "aegypius-monachus",
+    "nomScientifique": "Aegypius monachus (Linnaeus, 1766)",
+    "nomFrancais": "Vautour moine",
+    "classification": "Aves > Accipitriformes > Accipitridae > Aegypius",
+    "codeTaxref": null,
+    "sourceId": "src-cevennes-life-gypconnect-lpo"
+  },
+  {
+    "id": "gypaetus-barbatus",
+    "nomScientifique": "Gypaetus barbatus (Linnaeus, 1758)",
+    "nomFrancais": "Gypaète barbu",
+    "classification": "Aves > Accipitriformes > Accipitridae > Gypaetus",
+    "codeTaxref": null,
+    "sourceId": "src-cevennes-life-gypconnect-lpo"
+  },
+  {
+    "id": "aegolius-funereus",
+    "nomScientifique": "Aegolius funereus (Linnaeus, 1758)",
+    "nomFrancais": "Chouette de Tengmalm",
+    "classification": "Aves > Strigiformes > Strigidae > Aegolius",
+    "codeTaxref": null,
+    "sourceId": "src-cevennes-rapport-abc"
+  },
+  {
+    "id": "circaetus-gallicus",
+    "nomScientifique": "Circaetus gallicus (J.F. Gmelin, 1788)",
+    "nomFrancais": "Circaète Jean-le-Blanc",
+    "classification": "Aves > Accipitriformes > Accipitridae > Circaetus",
+    "codeTaxref": null,
+    "sourceId": "src-cevennes-rapport-abc"
+  },
+  {
+    "id": "arcyptera-microptera-carpentieri",
+    "nomScientifique": "Arcyptera microptera carpentieri Azam, 1907",
+    "nomFrancais": "Arcyptère cévenole",
+    "classification": "Insecta > Orthoptera > Acrididae > Arcyptera",
+    "codeTaxref": null,
+    "sourceId": "src-pnf-poster-galerie-vivant-insectes"
+  },
+  {
+    "id": "quercus-ilex",
+    "nomScientifique": "Quercus ilex L., 1753",
+    "nomFrancais": "Chêne vert",
+    "classification": "Equisetopsida > Fagales > Fagaceae > Quercus",
+    "codeTaxref": null,
+    "sourceId": "src-calanques-chenaie-verte"
+  },
+  {
+    "id": "juniperus-oxycedrus",
+    "nomScientifique": "Juniperus oxycedrus L., 1753",
+    "nomFrancais": "Genévrier cade",
+    "classification": "Equisetopsida > Pinales > Cupressaceae > Juniperus",
+    "codeTaxref": null,
+    "sourceId": "src-calanques-garrigue-maquis"
+  },
+  {
+    "id": "hieraaetus-fasciatus",
+    "nomScientifique": "Hieraaetus fasciatus (Vieillot, 1822)",
+    "nomFrancais": "Aigle de Bonelli",
+    "classification": "Aves > Accipitriformes > Accipitridae > Hieraaetus",
+    "codeTaxref": null,
+    "sourceId": "src-calanques-faune-terrestre"
+  },
+  {
+    "id": "saga-pedo",
+    "nomScientifique": "Saga pedo (Pallas, 1771)",
+    "nomFrancais": "Magicienne dentelée",
+    "classification": "Insecta > Orthoptera > Tettigoniidae > Saga",
+    "codeTaxref": null,
+    "sourceId": "src-calanques-plaquette-patrimoine-2016"
+  },
+  {
+    "id": "pistacia-lentiscus",
+    "nomScientifique": "Pistacia lentiscus L., 1753",
+    "nomFrancais": "Lentisque",
+    "classification": "Equisetopsida > Sapindales > Anacardiaceae > Pistacia",
+    "codeTaxref": null,
+    "sourceId": "gbif-occ-pistacia-lentiscus-calanques"
+  },
+  {
+    "id": "arbutus-unedo",
+    "nomScientifique": "Arbutus unedo L., 1753",
+    "nomFrancais": "Arbousier",
+    "classification": "Equisetopsida > Ericales > Ericaceae > Arbutus",
+    "codeTaxref": null,
+    "sourceId": "gbif-occ-arbutus-unedo-calanques"
+  },
+  {
+    "id": "charaxes-jasius",
+    "nomScientifique": "Charaxes jasius (Linnaeus, 1767)",
+    "nomFrancais": "Pacha à deux queues",
+    "classification": "Insecta > Lepidoptera > Nymphalidae > Charaxes",
+    "codeTaxref": null,
+    "sourceId": "gbif-occ-charaxes-jasius-calanques"
+  },
+  {
+    "id": "monticola-solitarius",
+    "nomScientifique": "Monticola solitarius (Linnaeus, 1758)",
+    "nomFrancais": "Monticole bleu",
+    "classification": "Aves > Passeriformes > Muscicapidae > Monticola",
+    "codeTaxref": null,
+    "sourceId": "src-calanques-monticole-bleu"
+  },
+  {
+    "id": "puffinus-yelkouan",
+    "nomScientifique": "Puffinus yelkouan (Acerbi, 1827)",
+    "nomFrancais": "Puffin yelkouan",
+    "classification": "Aves > Procellariiformes > Procellariidae > Puffinus",
+    "codeTaxref": null,
+    "sourceId": "src-portcros-dp-officiel"
+  },
+  {
+    "id": "calonectris-diomedea",
+    "nomScientifique": "Calonectris diomedea (Scopoli, 1769)",
+    "nomFrancais": "Puffin cendré",
+    "classification": "Aves > Procellariiformes > Procellariidae > Calonectris",
+    "codeTaxref": null,
+    "sourceId": "src-portcros-dp-officiel"
+  },
+  {
+    "id": "olea-europaea-sylvestris",
+    "nomScientifique": "Olea europaea var. sylvestris (Mill.) Lehr",
+    "nomFrancais": "Olivier (oléastre)",
+    "classification": "Equisetopsida > Lamiales > Oleaceae > Olea",
+    "codeTaxref": null,
+    "sourceId": "src-portcros-flore-terrestre"
+  },
+  {
+    "id": "phillyrea-angustifolia",
+    "nomScientifique": "Phillyrea angustifolia L., 1753",
+    "nomFrancais": "Filaire à feuilles étroites",
+    "classification": "Equisetopsida > Lamiales > Oleaceae > Phillyrea",
+    "codeTaxref": null,
+    "sourceId": "src-portcros-flore-terrestre"
+  },
+  {
+    "id": "erica-arborea",
+    "nomScientifique": "Erica arborea L., 1753",
+    "nomFrancais": "Bruyère arborescente",
+    "classification": "Equisetopsida > Ericales > Ericaceae > Erica",
+    "codeTaxref": null,
+    "sourceId": "src-portcros-flore-terrestre"
+  },
+  {
+    "id": "romulea-florentii",
+    "nomScientifique": "Romulea florentii Moret",
+    "nomFrancais": "Romulée de Florent",
+    "classification": "Equisetopsida > Asparagales > Iridaceae > Romulea",
+    "codeTaxref": null,
+    "sourceId": "src-portcros-romulee-florent"
+  },
+  {
+    "id": "staphisagria-requienii",
+    "nomScientifique": "Staphisagria requienii (DC.) Spach",
+    "nomFrancais": "Dauphinelle de Requien",
+    "classification": "Equisetopsida > Ranunculales > Ranunculaceae > Delphinium",
+    "codeTaxref": null,
+    "sourceId": "src-portcros-flore-vasculaire"
+  },
+  {
+    "id": "gryllotalpa-septemdecimchromosomica",
+    "nomScientifique": "Gryllotalpa septemdecimchromosomica Ortiz, 1958",
+    "nomFrancais": "Courtilière provençale",
+    "classification": "Insecta > Orthoptera > Gryllotalpidae > Gryllotalpa",
+    "codeTaxref": null,
+    "sourceId": "src-portcros-courtiliere-provencale"
+  },
+  {
+    "id": "picus-canus",
+    "nomScientifique": "Picus canus Gmelin, 1788",
+    "nomFrancais": "Pic cendré",
+    "classification": "Aves > Piciformes > Picidae > Picus",
+    "codeTaxref": null,
+    "sourceId": "src-pnfor-rapport-activite-2024"
+  },
+  {
+    "id": "accipiter-gentilis",
+    "nomScientifique": "Accipiter gentilis (Linnaeus, 1758)",
+    "nomFrancais": "Autour des palombes",
+    "classification": "Aves > Accipitriformes > Accipitridae > Accipiter",
+    "codeTaxref": null,
+    "sourceId": "src-pnfor-rapport-activite-2024"
+  },
+  {
+    "id": "glaucidium-passerinum",
+    "nomScientifique": "Glaucidium passerinum (Linnaeus, 1758)",
+    "nomFrancais": "Chouette chevêchette",
+    "classification": "Aves > Strigiformes > Strigidae > Glaucidium",
+    "codeTaxref": null,
+    "sourceId": "src-pnfor-rapport-activite-2024"
+  },
+  {
+    "id": "dendrocoptes-medius",
+    "nomScientifique": "Dendrocoptes medius (Linnaeus, 1758)",
+    "nomFrancais": "Pic mar",
+    "classification": "Aves > Piciformes > Picidae > Dendrocoptes",
+    "codeTaxref": null,
+    "sourceId": "src-pnfor-kba-chatillon"
+  },
+  {
+    "id": "euphydryas-maturna",
+    "nomScientifique": "Euphydryas maturna (Linnaeus, 1758)",
+    "nomFrancais": "Damier du frêne",
+    "classification": "Insecta > Lepidoptera > Nymphalidae > Euphydryas",
+    "codeTaxref": null,
+    "sourceId": "src-pnfor-enquete-damier-frene"
+  },
+  {
+    "id": "lyrurus-tetrix",
+    "nomScientifique": "Lyrurus tetrix (Linnaeus, 1758)",
+    "nomFrancais": "Tétras-lyre",
+    "classification": "Aves > Galliformes > Phasianidae > Lyrurus",
+    "codeTaxref": null,
+    "sourceId": "src-vanoise-liste-rouge-oiseaux-2016"
+  },
+  {
+    "id": "lagopus-muta",
+    "nomScientifique": "Lagopus muta (Montin, 1776)",
+    "nomFrancais": "Lagopède alpin",
+    "classification": "Aves > Galliformes > Phasianidae > Lagopus",
+    "codeTaxref": null,
+    "sourceId": "src-vanoise-liste-rouge-oiseaux-2016"
+  },
+  {
+    "id": "carabus-splendens",
+    "nomScientifique": "Carabus splendens Dejean, 1826",
+    "nomFrancais": "Carabe splendide",
+    "classification": "Insecta > Coleoptera > Carabidae > Carabus",
+    "codeTaxref": null,
+    "sourceId": "src-pnf-poster-galerie-vivant-insectes"
+  },
+  {
+    "id": "larix-decidua",
+    "nomScientifique": "Larix decidua Mill., 1768",
+    "nomFrancais": "Mélèze d'Europe",
+    "classification": "Equisetopsida > Pinales > Pinaceae > Larix",
+    "codeTaxref": null,
+    "sourceId": "src-vanoise-travaux-scientifiques-2009"
+  },
+  {
+    "id": "pinus-cembra",
+    "nomScientifique": "Pinus cembra L., 1753",
+    "nomFrancais": "Pin cembro",
+    "classification": "Equisetopsida > Pinales > Pinaceae > Pinus",
+    "codeTaxref": null,
+    "sourceId": "src-vanoise-travaux-scientifiques-2009"
+  },
+  {
+    "id": "pyrrhocorax-graculus",
+    "nomScientifique": "Pyrrhocorax graculus (Linnaeus, 1766)",
+    "nomFrancais": "Chocard à bec jaune",
+    "classification": "Aves > Passeriformes > Corvidae > Pyrrhocorax",
+    "codeTaxref": null,
+    "sourceId": "src-vanoise-fiche-chocard"
+  },
+  {
+    "id": "rosalia-alpina",
+    "nomScientifique": "Rosalia alpina (Linnaeus, 1758)",
+    "nomFrancais": "Rosalie des Alpes",
+    "classification": "Insecta > Coleoptera > Cerambycidae > Rosalia",
+    "codeTaxref": null,
+    "sourceId": "src-ecrins-rosalie-alpine"
+  },
+  {
+    "id": "pinus-uncinata",
+    "nomScientifique": "Pinus uncinata Ramond ex DC., 1805",
+    "nomFrancais": "Pin à crochets",
+    "classification": "Equisetopsida > Pinales > Pinaceae > Pinus",
+    "codeTaxref": null,
+    "sourceId": "src-ecrins-arbres-arbustes"
+  },
+  {
+    "id": "alectoris-graeca",
+    "nomScientifique": "Alectoris graeca (Meisner, 1804)",
+    "nomFrancais": "Perdrix bartavelle",
+    "classification": "Aves > Galliformes > Phasianidae > Alectoris",
+    "codeTaxref": null,
+    "sourceId": "src-ecrins-strategie-scientifique-2013"
+  },
+  {
+    "id": "parnassius-phoebus",
+    "nomScientifique": "Parnassius phoebus (Fabricius, 1793)",
+    "nomFrancais": "Semi-Apollon des Alpes",
+    "classification": "Insecta > Lepidoptera > Papilionidae > Parnassius",
+    "codeTaxref": null,
+    "sourceId": "src-mercantour-butterflies-europe"
+  },
+  {
+    "id": "cicindela-gallica",
+    "nomScientifique": "Cicindela gallica Brullé, 1834",
+    "nomFrancais": "Cicindèle des Alpes",
+    "classification": "Insecta > Coleoptera > Carabidae > Cicindela",
+    "codeTaxref": null,
+    "sourceId": "src-pnf-poster-galerie-vivant-insectes"
+  },
+  {
+    "id": "tetrao-urogallus",
+    "nomScientifique": "Tetrao urogallus Linnaeus, 1758",
+    "nomFrancais": "Grand Tétras",
+    "classification": "Aves > Galliformes > Phasianidae > Tetrao",
+    "codeTaxref": null,
+    "sourceId": "src-pyrenees-avis-cnpn-grand-tetras"
+  },
+  {
+    "id": "neophron-percnopterus",
+    "nomScientifique": "Neophron percnopterus (Linnaeus, 1758)",
+    "nomFrancais": "Vautour percnoptère",
+    "classification": "Aves > Accipitriformes > Accipitridae > Neophron",
+    "codeTaxref": null,
+    "sourceId": "src-pyrenees-suivi-especes-2019"
   }
 ]
